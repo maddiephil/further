@@ -2,7 +2,8 @@
    Keep this import AFTER the versioned onboarding styles so changes do not
    depend on accidental cascade ordering. */
 :root {
-  --further-selected-lime: #d4df25; /* opaque, consistent selection accent */
+  --further-selected-lime: rgb(212 223 37 / 50%); /* translucent fill, not text opacity */
+  --further-selected-lime-on-white: #eaef92; /* equivalent tint on white */
 }
 
 /* All four app shells use the same clickable orange SVG wordmark. The image

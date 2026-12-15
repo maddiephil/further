@@ -34,14 +34,15 @@ export default function HomePage({ onNavigate }) {
           {/* The artwork and the clipped tap targets are separate: cropping a
               button itself would cut off the Illustrator's curved outlines. */}
           {HOME_ACTIONS.map(({ id, asset }) => (
-            <img
-              key={`art-${id}`}
-              className={`further-landing__sticker further-landing__sticker--${id}`}
-              src={asset}
-              alt=""
-              aria-hidden="true"
-              draggable="false"
-            />
+            <picture key={`art-${id}`}>
+              <img
+                className={`further-landing__sticker further-landing__sticker--${id}`}
+                src={asset}
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              />
+            </picture>
           ))}
           {HOME_ACTIONS.map(({ id, label }) => (
             <button

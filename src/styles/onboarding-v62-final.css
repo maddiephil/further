@@ -1,5 +1,5 @@
 /* Further responsive finish — loaded after v59–v61. All changes are presentation-only. */
-:root { --further-accent-lime: #d4df25; }
+:root { --further-accent-lime: var(--further-selected-lime-on-white); }
 
 /* Keep the pace control and all highlighted mileage treatments on one accent. */
 .travel-wizard .travel-pace-field input#travel-pace[type="range"] { accent-color: var(--further-accent-lime) !important; }

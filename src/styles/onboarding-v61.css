@@ -2,7 +2,7 @@
  * The earlier cascade and install checks were fragile. Do not reintroduce
  * conflicting per-page top or footer rules after this file.
  */
-:root { --further-highlight-lime: #d4df25; }
+:root { --further-highlight-lime: var(--further-selected-lime); }
 
 @media screen and (max-width: 700px) {
   /* Camera-safe top rhythm: the route setup is the visual reference.
@@ -57,19 +57,21 @@ html body .travel-wizard .travel-pace-field input#travel-pace[type="range"] {
   -webkit-appearance: none !important;
   appearance: none !important;
   background: linear-gradient(to right,
-    #d4df25 0%, #d4df25 var(--pace-progress, 36%),
+    var(--further-selected-lime-on-white) 0%, var(--further-selected-lime-on-white) var(--pace-progress, 36%),
     #505050 var(--pace-progress, 36%), #505050 100%) !important;
-  accent-color: #d4df25 !important;
+  accent-color: var(--further-selected-lime-on-white) !important;
   border-radius: 999px !important;
 }
 html body .travel-wizard .travel-pace-field input#travel-pace[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none !important;
   appearance: none !important;
-  background: #d4df25 !important;
+  background: var(--further-selected-lime-on-white) !important;
+  border: 2px solid #103f2b !important;
   border-radius: 50% !important;
 }
 html body .travel-wizard .travel-pace-field input#travel-pace[type="range"]::-moz-range-thumb {
-  background: #d4df25 !important;
+  background: var(--further-selected-lime-on-white) !important;
+  border: 2px solid #103f2b !important;
   border-radius: 50% !important;
 }
 

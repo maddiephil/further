@@ -567,3 +567,38 @@ html body .app-layout :is(
     padding-top:calc(var(--further-desktop-title-y) - var(--further-desktop-header-h)) !important;
   }
 }
+
+
+/* Desktop background: one opaque, near-white lime tint (~3% lime over white).
+   Identical color on nested shells prevents translucent layers accumulating. */
+@media screen and (min-width:1024px) {
+  html body .app-layout--home,
+  html body .app-layout--home .workspace,
+  html body .app-layout--home .workspace > .topbar,
+  html body .app-layout--home .further-landing,
+  html body .app-layout:not(.app-layout--home) .workspace,
+  html body .app-layout:not(.app-layout--home) .workspace > .topbar,
+  html body .app-layout:not(.app-layout--home) .workspace > .content {
+    background-color: #fefef8 !important;
+  }
+}
+
+
+/* v89 — desktop home Medications sticker: scale the whole original SVG up
+   slightly so the label matches the visual size of the other home stickers. */
+@media screen and (min-width:1024px) {
+  html body .app-layout--home .further-landing__sticker--medications,
+  html body .app-layout--home .further-landing__action--medications {
+    width: 46% !important;
+    left: -1.5% !important;
+    top: 9.5% !important;
+  }
+}
+
+/* Wide navigation uses the same 50%-on-white appearance as the mobile bar.
+   An opaque backing prevents dark green sidebar paint from darkening the tint. */
+@media screen and (min-width:701px) {
+  html body .app-layout > aside.sidebar > nav.side-nav > button.side-link:is(.is-active,:hover) {
+    background:var(--further-selected-lime-on-white) !important;
+  }
+}
