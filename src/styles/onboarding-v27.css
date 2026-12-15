@@ -1,0 +1,101 @@
+/* Further v27 — focused capstone iteration; imported AFTER older onboarding styles.
+   Dunbar Tall stays on display headings. Buttons return to readable body font. */
+
+/* Buttons use the same readable body type as the surrounding UI, not display Dunbar. */
+#root .app-layout .workspace button {
+  font-family: "DM Sans", Arial, sans-serif !important;
+  font-weight: 700;
+}
+/* Back and Next have no arrow icons; keep the labels succinct and accessible. */
+.mobile-med-wizard .wizard-back,
+.mobile-med-wizard .wizard-next,
+.travel-wizard .travel-back,
+.travel-wizard .travel-next,
+.access-map-direct .guided-primary,
+.access-map-direct .guided-outline,
+.access-map-direct .guided-text-btn {
+  font-size: 16px !important;
+  line-height: 1.25;
+  letter-spacing: 0 !important;
+}
+.travel-wizard .travel-next,
+.mobile-med-wizard .wizard-back,
+.mobile-med-wizard .wizard-next { text-transform: uppercase; }
+
+/* Two distinct color palettes. Keep the original artwork green in gallery. */
+.svg-badge-picker__palette { width: 100%; margin: 0 0 12px; }
+.svg-badge-picker__palette-heading {
+  color: #123e2a;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.svg-badge-picker__swatch.is-white { box-shadow: inset 0 0 0 1.5px #b6c5b9; }
+.svg-badge-picker__swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #264b39; }
+.svg-badge-picker__swatch.is-white[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #b6c5b9, 0 0 0 2px #fff, 0 0 0 4px #264b39; }
+/* Bigger badge preview, centered. The gallery options stay compact. */
+.svg-badge-picker__hero { min-height: 260px; }
+.svg-badge-picker__hero .med-badge--large { width: min(100%, 345px); height: 260px; }
+@media (max-width: 600px) {
+  .mobile-med-wizard--badge .svg-badge-picker__hero { min-height: 215px !important; }
+  .mobile-med-wizard--badge .svg-badge-picker__hero .med-badge--large {
+    width: min(100%, 315px) !important; height: 230px !important;
+  }
+  .mobile-med-wizard--badge .wizard-header p { display: none !important; }
+  .svg-badge-picker__colors { justify-content: space-between; gap: 5px; }
+  .svg-badge-picker__swatch { width: clamp(35px, 10vw, 44px); height: clamp(35px, 10vw, 44px); flex: 0 0 clamp(35px, 10vw, 44px); }
+}
+
+/* Collapsible medication review groups replace long exposed key/value lists. */
+.wizard-review-sections { display: grid; gap: 12px; width: 100%; }
+.wizard-review-section { border: 1.5px solid #a5beab; border-radius: 15px; background: #fff; overflow: hidden; }
+.wizard-review-section > summary { padding: 17px 19px; cursor: pointer; font-size: 17px; font-weight: 700; color: #103f2b; }
+.wizard-review-section[open] > summary { background: #eef5e5; }
+.wizard-review-section dl { margin: 0; padding: 8px 17px 15px; display: grid; gap: 0; }
+.wizard-review-section dl > div { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid #e4ece5; line-height: 1.4; font-size: 16px; }
+.wizard-review-section dl > div:last-child { border: 0; }
+.wizard-review-section dt { color: #526a5b; }
+.wizard-review-section dd { margin: 0; color: #123e2a; text-align: right; font-weight: 700; max-width: 62%; overflow-wrap: anywhere; }
+.wizard-review-storage { padding: 6px 18px 18px; margin: 0; font-size: 16px; line-height: 1.45; }
+.wizard-review-badge .med-badge--large { width: min(70vw, 260px); height: 225px; }
+.wizard-review-note { color: #58705d; font-size: 16px; }
+
+/* A shorter fixed-proportion trail map so users see dropdowns and draggable pins together.
+   The SVG stays in its original viewBox, preserving point alignment. */
+.pct-route-map { width: min(100%, 194px); margin: 0 auto; }
+.pct-route-map__canvas { position: relative; width: 100%; }
+.pct-route-map__canvas svg { width: 100%; height: auto; display: block; }
+.pct-route-handle { width: 46px; height: 46px; font-size: 17px; }
+@media (max-width: 480px) {
+  .pct-route-fields { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px; }
+  .pct-route-fields label { font-size: 14px; }
+  .pct-route-fields select { min-height: 48px; font-size: 14px; padding: 8px 6px; }
+  .pct-route-selector { gap: 11px; }
+  .pct-route-map { width: min(100%, 177px); }
+  .pct-route-help { margin-top: 2px; }
+}
+
+/* Planning page: big badge, bold medication title and two choices, no gray filler. */
+.travel-page--medications .travel-medication-row .med-badge { width: 92px; height: 92px; flex: 0 0 92px; }
+.travel-page--medications .travel-medication-row { min-height: 105px; }
+.travel-page--medications .travel-medication-row strong { font-size: 22px; }
+.travel-plan-hero { display: grid; place-items: center; gap: 10px; padding: 12px 0 0; }
+.travel-plan-hero .med-badge--large { width: min(76vw, 245px); height: 220px; }
+.travel-plan-hero > strong { color: #123e2a; font-size: 25px; }
+.travel-page--medicine-plan .travel-medicine-lead { color: #203e2d; font-size: 16px; line-height: 1.4; margin: 0; }
+.travel-page--medicine-plan .travel-access-cards { gap: 12px; }
+.travel-page--medicine-plan .travel-access-card { border: 1.5px solid #96b79e; border-radius: 16px; padding: 18px; }
+.travel-page--medicine-plan .travel-access-card h2 { font-size: 20px; line-height: 1.25; color: #103e29; }
+.travel-page--medicine-plan .travel-access-card p { color: #2a4a35; font-size: 16px; line-height: 1.4; }
+.travel-page--medicine-plan .travel-access-card .travel-secondary-button { width: 100%; margin-top: 8px; }
+.travel-page--medicine-plan .travel-plan-primary { background: #103e29; color: white; border-color: #103e29; }
+.travel-plan-why { border: 1.5px solid #c0d1c1; border-radius: 14px; padding: 15px; font-size: 16px; }
+.travel-plan-why summary { font-size: 16px; font-weight: 700; cursor: pointer; }
+.travel-plan-why p { margin: 10px 0 0; line-height: 1.5; }
+
+/* No extra intermediate Access Planning panels. */
+.access-mobile-flow { display: block !important; }
+.access-map-direct { width: 100%; }
+.access-map-direct .guided-planner { max-width: 780px; margin: 0 auto; }
+.access-map-direct .guided-planner h2 { font-family: "dunbar-tall", "Arial Black", sans-serif; font-weight: 800; text-transform: uppercase; }

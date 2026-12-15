@@ -1,0 +1,81 @@
+/* Further v34 — Figma badge controls and subtle replaceable print texture. */
+.svg-badge-picker__palette { width:100%; max-width:430px; margin:0 0 13px; }
+.svg-badge-picker__palette-heading { font-weight:700; font-size:16px; color:#1c4030; text-align:left; margin:0 0 6px; text-transform:none; }
+.svg-badge-picker__colors { justify-content:space-evenly; gap:clamp(8px,2vw,15px); margin:0; }
+/* The button remains 48px high for touch; only its visible paint is hexagonal. */
+.svg-badge-picker .svg-badge-picker__swatch,
+.svg-badge-picker .svg-badge-picker__swatch[aria-pressed="true"] {
+  width:clamp(45px,12vw,58px); height:clamp(45px,12vw,58px);
+  min-height:44px; flex:0 1 58px; aspect-ratio:1;
+  border:0; border-radius:0 !important;
+  background:transparent !important;
+  clip-path:none; box-shadow:none !important; filter:none;
+  position:relative; isolation:isolate; appearance:none;
+}
+/* Figma-like color tiles: keep the FULL square keyboard/touch target, while
+   the painted tile alone is hexagonal. There is no circle, check, or ring. */
+.svg-badge-picker .svg-badge-picker__swatch::before {
+  content:""; position:absolute; inset:0; background:var(--badge-option-color);
+  clip-path:polygon(50% 1%,93% 25%,93% 75%,50% 99%,7% 75%,7% 25%);
+}
+.svg-badge-picker .svg-badge-picker__swatch:focus-visible { outline:3px solid #103e2d !important; outline-offset:4px; }
+.svg-badge-picker__inverse-row { width:100%; max-width:430px; display:flex; align-items:center; gap:12px; justify-content:flex-start; padding:4px 0 12px; cursor:pointer; }
+.svg-badge-picker__inverse-label { color:#153a28; font-size:16px; font-weight:700; }
+.svg-badge-picker__inverse-input {position:absolute;width:1px;height:1px;opacity:0;}
+.svg-badge-picker__inverse-switch { width:49px;height:28px;border:1.5px solid #274c39;border-radius:18px; background:#f8faf7;display:inline-flex; align-items:center; padding:3px; transition:background .15s; }
+.svg-badge-picker__inverse-switch::after {content:"";display:block;width:20px;height:20px;border-radius:50%;background:#274c39;transition:transform .15s;}
+.svg-badge-picker__inverse-input:checked + .svg-badge-picker__inverse-switch {background:#274c39;}
+.svg-badge-picker__inverse-input:checked + .svg-badge-picker__inverse-switch::after {background:#d6de50;transform:translateX(20px);}
+.svg-badge-picker__inverse-input:focus-visible + .svg-badge-picker__inverse-switch {outline:3px solid #de5935;outline-offset:3px;}
+.svg-badge-picker__texture-row {display:flex;align-items:center;gap:10px;width:100%;max-width:430px;margin:1px auto 13px;color:#274c39;font-weight:700;cursor:pointer;}
+.svg-badge-picker__texture-row input {accent-color:#274c39;width:18px;height:18px;}
+.svg-badge-picker__contrast-note {font-size:13px;color:#813b21;line-height:1.4;max-width:430px; margin:0 0 10px;}
+/* Map roughness is compiled into pct-map-v34.svg under the land.
+   This leaves the land, route, controls and stop markers clean. To replace
+   the water texture, update public/textures/map-distress.png and run:
+   node scripts/build-map-texture.mjs */
+.pct-route-selector .pct-route-handle {z-index:2;}
+.guided-planner .guided-map-frame {isolation:isolate;}
+@media (max-width:600px) {
+  .svg-badge-picker__palette {max-width:100%;}
+  .svg-badge-picker__inverse-row, .svg-badge-picker__texture-row {max-width:100%;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .svg-badge-picker__inverse-switch,.svg-badge-picker__inverse-switch::after {transition:none;}
+}
+
+/* v34.3 — restore the ORIGINAL Dunbar Tall Extra Bold display hierarchy.
+   The Adobe Fonts web project must include Dunbar Tall Extra Bold (weight 800),
+   and its licensed embed link must be present in index.html. This stylesheet
+   applies the face; it does not bundle or download proprietary font files.
+   An optional local name is also supported for machines with a licensed,
+   locally available Extra Bold face. */
+@font-face {
+  font-family: "Further Dunbar Local Extra Bold";
+  src: local("Dunbar Tall Extra Bold"), local("Dunbar Tall ExtraBold"), local("DunbarTall-ExtraBold");
+  font-style: normal;
+  font-weight: 800;
+}
+/* Main page questions and hero headings, NOT form labels and body text. */
+.further-landing .further-landing__intro h1,
+.workspace .section-heading h1,
+.workspace .travel-wizard .travel-title,
+.workspace .mobile-med-wizard .wizard-header h2,
+.workspace .access-wizard h1,
+.workspace .guided-planner > h2,
+.workspace .review-export__intro h1,
+.workspace .wizard-review-badge > strong {
+  font-family: var(--further-display-font) !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: -.028em;
+}
+
+/* Reusable access-planning page titles (nested within their panels). */
+.workspace .guided-planner .guided-desktop-map-layout > h2,
+.workspace .guided-planner .guided-detail-top h2 {
+  font-family: var(--further-display-font) !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+}

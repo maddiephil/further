@@ -1,0 +1,612 @@
+/* ======================================================================
+   FURTHER — TRAVEL WIZARD
+   ======================================================================
+   This file styles ONLY the Your Trip / Travel setup flow.
+   Edit the shared palette in styles/design-tokens.css instead.
+
+   Sections:
+     1. Wizard shell + progress
+     2. Shared inputs, buttons and field notes
+     3. Trail selection
+     4. Route map and campsite editing
+     5. Dates, pace and duration
+     6. Medication selection and access cards
+     7. Small-screen layouts
+   ====================================================================== */
+
+/* 1. Wizard shell ------------------------------------------------------ */
+
+.travel-wizard {
+  --travel-border: #91b29d;
+  --travel-muted: #62766b;
+  --travel-soft: #f0f5e8;
+
+  width: min(100%, 880px);
+  min-height: min(790px, calc(100dvh - 190px));
+  margin-inline: auto;
+  padding: 12px 0 30px;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-ink);
+}
+
+.travel-wizard-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.travel-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: var(--touch-target);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #12241a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.travel-back:hover { color: var(--color-moss); }
+.travel-back:focus-visible { outline: 3px solid var(--color-coral); outline-offset: 5px; }
+.travel-flower { color: var(--color-coral); }
+
+.travel-progress {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--travel-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.25px;
+}
+
+.travel-progress-rail {
+  height: 5px;
+  margin: 10px 0 30px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e8efe4;
+}
+
+.travel-progress-rail > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-moss);
+  transition: width 200ms ease;
+}
+
+.travel-title {
+  margin: 0 0 22px;
+  color: #11291b;
+  font-size: clamp(29px, 4vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.4px;
+}
+
+.travel-title:focus { outline: none; }
+
+.travel-page {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+  flex: 1;
+}
+
+.travel-intro,
+.travel-medicine-lead {
+  margin: 0;
+  color: #2e4234;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.travel-quiet-note {
+  margin: 0;
+  color: var(--travel-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* 2. Shared inputs, buttons and field notes ---------------------------- */
+
+.travel-field { display: grid; gap: 9px; min-width: 0; }
+
+.travel-field > label,
+.travel-pace-field > label {
+  color: var(--color-forest);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.travel-field input,
+.travel-field textarea,
+.travel-coordinates input,
+.travel-camp-row input {
+  width: 100%;
+  min-width: 0;
+  min-height: 49px;
+  padding: 11px 14px;
+  border: 1px solid var(--travel-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.travel-field textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.travel-field input:focus,
+.travel-field textarea:focus,
+.travel-coordinates input:focus,
+.travel-camp-row input:focus {
+  outline: 3px solid rgb(255 105 75 / 25%);
+  border-color: var(--color-moss);
+}
+
+.travel-field-hint {
+  margin: 0;
+  color: var(--travel-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.travel-validation {
+  margin: 0;
+  color: #9c382c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.travel-secondary-button,
+.travel-next {
+  min-height: var(--touch-target);
+  padding: 11px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1.5px solid var(--color-forest-light);
+  border-radius: 10px;
+  background: white;
+  color: var(--color-forest);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.travel-secondary-button:hover,
+.travel-next:hover:not(:disabled) { background: var(--travel-soft); }
+.travel-secondary-button.is-active { background: var(--travel-soft); }
+.travel-next:disabled { cursor: not-allowed; opacity: 0.45; }
+
+.travel-bottom-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding: 32px 0 8px;
+}
+
+.travel-next { min-width: 175px; }
+.travel-bottom-actions--subtle .travel-secondary-button { width: auto; }
+
+/* 3. Trail selection --------------------------------------------------- */
+
+.travel-trail-choices { display: grid; gap: 12px; }
+
+.travel-trail-choice {
+  min-height: 72px;
+  width: 100%;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1.5px solid var(--travel-border);
+  border-radius: var(--radius-medium);
+  background: white;
+  color: var(--color-forest);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.travel-trail-choice > span { display: grid; gap: 4px; }
+.travel-trail-choice strong { font-size: 16px; font-weight: 700; }
+.travel-trail-choice small { font-size: 12px; color: var(--travel-muted); }
+.travel-trail-choice svg { color: var(--color-moss); flex-shrink: 0; }
+.travel-trail-choice:hover { border-color: var(--color-moss); }
+.travel-trail-choice.is-selected { background: var(--travel-soft); border-color: var(--color-moss); }
+
+/* 4. Route map and campsite editing ----------------------------------- */
+
+.travel-route-map {
+  border: 1px solid var(--travel-border);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  background: #eef5eb;
+}
+
+.travel-map-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: #f7faf5;
+  color: var(--color-forest);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.travel-map-heading select {
+  min-width: 0;
+  width: auto;
+  max-width: 175px;
+  margin-left: auto;
+  padding: 6px;
+  border: 1px solid var(--travel-border);
+  border-radius: 7px;
+  background: white;
+  color: var(--color-forest);
+  font-size: 12px;
+}
+
+/* Route editing is touch-friendly and lives above the same shared map. */
+.travel-map-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  background: #f7faf5;
+  border-top: 1px solid var(--travel-border);
+}
+
+.travel-map-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 6px;
+  border: 1px solid var(--travel-border);
+  border-radius: 9px;
+  background: white;
+  color: var(--color-forest);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.travel-map-tools button:hover,
+.travel-map-tools button.is-active {
+  background: #eaf2dd;
+  border-color: var(--color-moss);
+}
+
+.travel-map-tools button:focus-visible {
+  outline: 3px solid var(--color-coral);
+  outline-offset: 2px;
+}
+
+.travel-map-tools button.is-active svg { color: var(--color-moss); }
+
+.travel-route-map .map-surface,
+.travel-route-map .map-placeholder { height: 430px; }
+.travel-route-map .map-bottom-note { font-size: 10px; }
+.travel-route-map .map-floating-guide { font-size: 11px; }
+
+.travel-pin-summary {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--travel-border);
+  border-radius: var(--radius-medium);
+  background: #f7faf5;
+}
+
+.travel-pin-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.travel-pin-summary-row > span { display: grid; gap: 3px; }
+.travel-pin-summary-row strong { font-size: 12px; }
+.travel-pin-summary-row small { color: var(--travel-muted); font-size: 11px; }
+.travel-pin-summary-row > button {
+  min-height: 36px;
+  padding: 5px 9px;
+  border: 1px solid var(--travel-border);
+  border-radius: 7px;
+  background: white;
+  color: var(--color-forest);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.travel-map-unavailable {
+  min-height: 220px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: 28px 18px;
+  border: 1px solid var(--travel-border);
+  border-radius: var(--radius-medium);
+  background: #f3f6ee;
+  text-align: center;
+}
+
+.travel-map-unavailable svg { color: var(--color-moss); }
+.travel-map-unavailable strong { font-size: 17px; }
+.travel-map-unavailable p { margin: 0; max-width: 360px; font-size: 13px; color: var(--travel-muted); }
+
+.travel-route-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.travel-campsite-area { border: 1px solid var(--travel-border); border-radius: var(--radius-medium); }
+
+.travel-disclosure {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 50px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: var(--radius-medium);
+  background: white;
+  color: var(--color-forest);
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.travel-disclosure > span { display: flex; align-items: center; gap: 9px; }
+.travel-campsite-content { display: grid; gap: 12px; padding: 12px 14px 15px; border-top: 1px solid var(--color-stroke); }
+.travel-coordinates { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+.travel-coordinates input { padding-inline: 10px; }
+.travel-coordinates .travel-secondary-button { padding-inline: 12px; }
+.travel-camp-row { display: grid; grid-template-columns: 1.4fr 1fr 90px 90px auto; align-items: center; gap: 9px; }
+.travel-camp-row > button { width: 44px; height: 44px; border: none; background: #fff1eb; color: #963825; border-radius: 8px; cursor: pointer; }
+
+/* 5. Dates, pace and duration ----------------------------------------- */
+
+.travel-pace-field { display: grid; gap: 13px; padding-top: 4px; }
+.travel-pace-field strong { font-size: 20px; color: var(--color-forest); text-align: center; }
+.travel-pace-field input[type="range"] { width: 100%; accent-color: var(--color-lime); cursor: pointer; }
+.travel-pace-range { display: flex; justify-content: space-between; font-size: 12px; color: var(--travel-muted); }
+
+.travel-duration-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid #d7e3d2;
+  border-radius: var(--radius-medium);
+  background: #f4f7ef;
+}
+
+.travel-duration-panel svg { color: var(--color-moss); flex-shrink: 0; }
+.travel-duration-panel div { display: grid; gap: 5px; }
+.travel-duration-panel strong { font-size: 14px; }
+.travel-duration-panel small { font-size: 12px; line-height: 1.5; color: var(--travel-muted); }
+
+/* 6. Medication selection and access cards ---------------------------- */
+
+.travel-medication-list { display: grid; gap: 10px; }
+
+.travel-medication-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 81px;
+  padding: 10px 16px;
+  border: 1px solid var(--travel-border);
+  border-radius: var(--radius-medium);
+  background: white;
+  color: var(--color-forest);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.travel-medication-row > span:first-child { display: grid; gap: 3px; margin-right: auto; }
+.travel-medication-row strong { font-size: 16px; }
+.travel-medication-row small { font-size: 12px; color: var(--travel-muted); }
+.travel-medication-row > svg { flex-shrink: 0; color: var(--color-moss); }
+.travel-medication-row:hover { background: var(--travel-soft); }
+
+.travel-empty-medication {
+  display: grid;
+  justify-items: start;
+  gap: 13px;
+  padding: 24px;
+  background: #f5f8f3;
+  border-radius: var(--radius-medium);
+}
+
+.travel-empty-medication p { margin: 0; font-size: 13px; color: var(--travel-muted); }
+.travel-storage-note { display: flex; align-items: flex-start; gap: 9px; margin: 0; color: var(--travel-muted); font-size: 13px; }
+.travel-storage-note svg { flex-shrink: 0; }
+.travel-access-cards { display: grid; gap: 13px; }
+
+.travel-access-card {
+  display: grid;
+  justify-items: start;
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid var(--travel-border);
+  border-radius: var(--radius-medium);
+  background: white;
+}
+
+.travel-access-card h2 { margin: 0; font-size: 18px; line-height: 1.35; }
+.travel-access-card p { margin: 0; font-size: 13px; color: var(--travel-muted); line-height: 1.5; }
+.travel-plan-notes { width: 100%; display: grid; gap: 13px; border-top: 1px solid var(--color-stroke); padding-top: 14px; }
+
+/* 7. Small-screen layouts --------------------------------------------- */
+
+@media (max-width: 600px) {
+  /* Guided setup uses its own back button and no bottom tab bar. */
+  .app-layout--travel .sidebar,
+  .workspace--travel .topbar { display: none; }
+
+  .workspace--travel .content {
+    padding: 22px 22px calc(32px + env(safe-area-inset-bottom));
+    max-width: var(--mobile-content-max);
+    min-height: 100dvh;
+    margin: 0 auto;
+  }
+
+  .travel-wizard {
+    min-height: calc(100dvh - 54px - env(safe-area-inset-bottom));
+    padding: 0;
+  }
+
+  .travel-wizard-topbar { margin-bottom: 26px; }
+  .travel-back span { display: none; }
+  .travel-progress-rail { margin-bottom: 26px; }
+  .travel-title { font-size: clamp(26px, 7vw, 32px); margin-bottom: 21px; }
+  .travel-trail-choice { min-height: 60px; }
+  .travel-trail-choice strong { font-size: 15px; }
+  .travel-route-map .map-surface,
+  .travel-route-map .map-placeholder { height: min(56dvh, 480px); min-height: 325px; }
+  .travel-map-tools button { font-size: 11px; }
+  .travel-map-tools button svg { width: 15px; height: 15px; }
+  .travel-route-fields { grid-template-columns: 1fr; }
+  .travel-camp-row { grid-template-columns: 1fr 1fr auto; }
+  .travel-camp-row input:nth-child(1) { grid-column: 1 / 3; }
+  .travel-camp-row input:nth-child(3),
+  .travel-camp-row input:nth-child(4) { min-width: 0; }
+  .travel-camp-row button { grid-column: 3; grid-row: 1; }
+  .travel-map-heading { flex-wrap: wrap; }
+  .travel-access-card { padding: 17px; }
+  .travel-bottom-actions { padding-top: 34px; padding-bottom: 14px; }
+  .travel-next { min-width: 150px; }
+}
+
+@media (max-width: 360px) {
+  .travel-coordinates { grid-template-columns: 1fr 1fr; }
+  .travel-coordinates .travel-secondary-button { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .travel-progress-rail > span { transition: none; }
+}
+/* v13: readable mobile body text, especially in the medication planning step. */
+@media (max-width: 700px) {
+  .travel-wizard .travel-quiet-note,
+  .travel-wizard .travel-field-hint,
+  .travel-wizard .travel-trail-choice small,
+  .travel-wizard .travel-medication-row small,
+  .travel-wizard .travel-access-card p,
+  .travel-wizard .travel-duration-panel small,
+  .travel-wizard .travel-empty-medication p { font-size: 16px; line-height: 1.48; }
+  .travel-wizard .travel-medication-row strong,
+  .travel-wizard .travel-trail-choice strong { font-size: 16px; }
+}
+
+/* ======================================================================
+   v25 — BOLD MOBILE-FIRST ROUTE DESIGN
+   Applies to guided Your Trip screens; does not override other app pages.
+   ====================================================================== */
+.travel-wizard {
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.travel-wizard .travel-title {
+  font-family: "dunbar-tall", "Arial Black", Impact, sans-serif;
+  font-weight: 800; /* Dunbar Tall Extra Bold when present in Adobe Fonts kit */
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  font-size: clamp(34px, 6vw, 51px);
+  margin-bottom: 32px;
+}
+
+/* Progress number stays legible; ornamental eyebrow removed. */
+.travel-wizard .travel-progress {
+  justify-content: flex-end;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.travel-wizard .travel-trail-choice,
+.travel-wizard .travel-next,
+.travel-wizard .travel-field > label,
+.travel-wizard .travel-pace-field > label {
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+.travel-wizard .travel-trail-choice strong { font-size: 20px; font-weight: 700; }
+.travel-wizard .travel-trail-choice small { font-size: 16px; line-height: 1.3; }
+.travel-wizard .travel-trail-choice:disabled,
+.travel-wizard .travel-trail-choice:disabled:hover {
+  background: #eceeeb;
+  border-color: #ccd3cd;
+  color: #89948e;
+  cursor: not-allowed;
+}
+.travel-wizard .travel-trail-choice:disabled strong { color: #7e8982; }
+.travel-wizard .travel-trail-choice:disabled:focus-visible { outline: 2px solid #8c9a90; }
+
+@media (max-width: 600px) {
+  .travel-wizard .travel-title {
+    font-size: clamp(33px, 8.5vw, 42px);
+    line-height: 1.02;
+    margin-bottom: 28px;
+  }
+  .travel-wizard .travel-trail-choice { min-height: 76px; padding: 18px 20px; }
+  .travel-wizard .travel-trail-choice strong { font-size: 19px; }
+  .travel-wizard .travel-trail-choice small { font-size: 16px; }
+}
+
+/* v25 follow-up: streamlined required trip dates and pace screen. */
+.travel-wizard .travel-page--timing { gap: 25px; }
+.travel-wizard .travel-page--timing .travel-field > label,
+.travel-wizard .travel-page--timing .travel-pace-field > label {
+  color: #103f2b;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.travel-wizard .travel-page--timing .travel-field input[type="date"] {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #103f2b;
+  min-height: 56px;
+}
+.travel-wizard .travel-page--timing .travel-pace-field strong {
+  color: #103f2b;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+.travel-wizard .travel-page--timing .travel-validation {
+  font-size: 16px;
+  color: #a43928;
+}

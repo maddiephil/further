@@ -1,0 +1,167 @@
+/* Further v58 — review/export clarity and consistent text-link edits.
+   Loaded last to avoid accumulating another conflicting rule in old sheets. */
+
+/* Short, actionable care-team instruction lives at the top, not after the
+   disclosure panels. It remains visible in printed/PDF plans. */
+.review-export .review-export__intro p {
+  font-size: clamp(16px, 3.8vw, 18px);
+  line-height: 1.45;
+  color: #365441;
+  margin-bottom: 17px;
+}
+
+/* Headings carry their own identity—no decorative icons beside them. */
+.review-export .review-export__card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px !important;
+}
+.review-export .review-export__card-heading h2 {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: clamp(19px, 4.6vw, 23px);
+  line-height: 1.22;
+}
+.review-export .review-export__access-pace .review-export__card-heading h2 {
+  font-size: clamp(19px, 4.6vw, 23px) !important;
+}
+.review-export .review-export__pace-intro {
+  font-size: clamp(15.5px, 3.9vw, 17px);
+  line-height: 1.47;
+  color: #365441;
+  margin: 0 0 14px;
+}
+
+/* An Edit action is always a plain, underlined link, not a small secondary
+   box/button. Contextual ARIA labels distinguish sections for screen readers. */
+.workspace :is(.further-edit-link,
+  .review-export__card-heading button,
+  .review-export__edit-inline,
+  .wizard-review-section .wizard-review-edit,
+  .medication-saved-overview__content > button,
+  .travel-trip-overview__top > button,
+  .medicine-item .edit-word) {
+  color: #274c39 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: "DM Sans", Arial, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 750 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 4px !important;
+  text-transform: none !important;
+  cursor: pointer;
+}
+.workspace :is(.further-edit-link, .review-export__card-heading button,
+  .review-export__edit-inline, .wizard-review-section .wizard-review-edit,
+  .travel-trip-overview__top > button) {
+  padding: 5px 2px !important;
+  min-height: 40px !important;
+  min-width: 40px;
+}
+.workspace :is(.further-edit-link,.review-export__card-heading button,
+  .review-export__edit-inline,.wizard-review-section .wizard-review-edit,
+  .travel-trip-overview__top > button):focus-visible {
+  outline: 3px solid #145c87 !important;
+  outline-offset: 3px;
+  border-radius: 4px !important;
+}
+/* Preserve prior alignment of the Edit link at the far right of header rows. */
+.review-export .review-export__card-heading .further-edit-link,
+.review-export .review-export__disclosure-body .review-export__edit-inline {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+.review-export .review-export__card-heading button {white-space: nowrap;}
+
+/* Stop cards: larger visual badges and legible summary without wasting space. */
+.review-export .review-export__stop {
+  border-radius: 10px;
+  margin: 10px 0;
+}
+.review-export .review-export__stop-preview {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  padding: 12px 13px 1px !important;
+}
+.review-export .review-export__stop-badges {
+  flex: 0 0 70px !important;
+  width: 70px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3px;
+}
+.review-export .review-export__stop-badges .med-badge {
+  width: 70px !important;
+  height: 70px !important;
+  flex: 0 0 70px !important;
+  display: block;
+}
+.review-export .review-export__stop-badges .med-badge__svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.review-export .review-export__stop-summary {
+  display: grid;
+  align-content: start;
+  gap: 3px !important;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.review-export .review-export__stop-summary > strong {
+  font-size: clamp(16px, 4.25vw, 19px);
+  font-weight: 750;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+.review-export .review-export__stop-summary > span {
+  font-size: clamp(15px, 3.9vw, 17px);
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+.review-export .review-export__stop-pace {
+  font-size: clamp(13.5px, 3.5vw, 15px);
+  line-height: 1.25;
+  padding: 5px 8px;
+  margin-top: 3px;
+}
+/* A single bottom row, not a second inset card. Keep a 44px tap target. */
+.review-export .review-export__stop-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: calc(100% - 26px);
+  margin: 2px 13px 3px !important;
+  padding: 7px 0 !important;
+  min-height: 44px;
+  border: 0;
+  border-top: 1px solid #dce7db;
+  border-radius: 0;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.review-export .review-export__stop-toggle svg {flex: 0 0 auto;}
+.review-export .review-export__stop-content {padding: 10px 13px 12px;}
+
+@media (max-width: 370px) {
+  .review-export .review-export__stop-badges {width: 62px;flex-basis: 62px !important;}
+  .review-export .review-export__stop-badges .med-badge {
+    width: 62px !important;height: 62px !important;flex-basis: 62px !important;
+  }
+  .review-export .review-export__stop-preview {gap: 9px !important;padding-inline: 11px !important;}
+}
+
+@media print {
+  .review-export .review-export__stop-toggle {display: none !important;}
+}

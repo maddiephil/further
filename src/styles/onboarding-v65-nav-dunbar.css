@@ -1,0 +1,39 @@
+/* Further v65 — one mobile footer across ALL app states, and one display face.
+   Loaded last so earlier onboarding styles cannot create per-page variants. */
+/* Page and section DISPLAY headings only; preserve Dunbar Text for explanatory
+   copy, form questions, input labels, and option text. */
+html body .app-layout :is(
+  .further-landing__intro h1,
+  .section-heading h1,
+  .mobile-med-wizard .wizard-header h2,
+  .travel-wizard .travel-title,
+  .access-wizard h1,
+  .guided-planner > h2,
+  .guided-planner .guided-detail-top h2,
+  .guided-planner .guided-desktop-map-layout > h2,
+  .review-export__intro h1,
+  .medication-saved-overview h1,
+  .wizard-review-badge > strong
+) {
+  font-family: var(--further-display-font) !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  font-synthesis: none;
+  text-transform: uppercase !important;
+}
+
+@media screen and (max-width:700px) {
+  /* The sidebar is the ONE shared React navigation on Home and all flow steps. */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  html body .app-layout .workspace > .topbar {display:none !important;}
+}

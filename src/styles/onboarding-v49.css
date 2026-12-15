@@ -1,0 +1,106 @@
+/* Further v49 — compact schedule, insurance, route, and pharmacy refinements.
+   Load last. Preserve accessibility, touch targets, and underlying data. */
+:root { --radius-small:10px; --radius-medium:10px; --radius-large:10px; }
+
+/* Standard rectangular panels use a 10px Figma radius; circles/hexagons keep
+   their own geometry. */
+.workspace :is(.wizard-panel input, .wizard-panel select, .wizard-actions button,
+  .travel-page input, .travel-page select, .travel-bottom-actions button,
+  .review-export__card, .review-export__stop, .guided-card, .guided-outline,
+  .guided-primary, .guided-map-frame, .insurance-exact-plan,
+  .insurance-profile-field input, .insurance-profile-suggestions) { border-radius:10px !important; }
+
+/* The selected schedule must be just as legible as its initial placeholder. */
+.med-schedule .med-schedule__trigger {
+  font:800 clamp(19px,4.3vw,23px)/1.25 "DM Sans",Arial,sans-serif !important;
+  min-height:54px;padding:11px 15px;border-radius:10px;
+}
+.med-schedule .med-schedule__options{gap:0;padding:2px;border-radius:10px}
+.med-schedule .med-schedule__option{border-radius:10px;min-height:46px}
+.med-schedule .med-schedule__option strong{font-size:clamp(16px,3.7vw,19px)}
+
+/* Six calendar rows now use less whitespace without shrinking legibility. */
+.med-schedule .med-schedule__calendar{gap:4px;padding:9px 10px 8px;border-radius:10px}
+.med-schedule .med-schedule__calendar-heading button{width:40px;height:40px}
+.med-schedule .med-schedule__calendar-grid{grid-auto-rows:42px;gap:0}
+.med-schedule .med-schedule__calendar-weekdays{grid-auto-rows:24px}
+.med-schedule .med-schedule__calendar-day{min-height:42px;height:42px;font-size:15px}
+.med-schedule .med-schedule__calendar-date{height:32px;width:32px}
+.med-schedule .med-schedule__daypart-row{padding:5px;gap:5px;border-radius:10px}
+.med-schedule .med-schedule__daypart{min-height:48px;padding:5px;border-radius:10px}
+.med-schedule .med-schedule__daypart svg{width:23px;height:23px}
+.med-schedule .med-schedule__dayparts{gap:6px}
+
+/* Visually attach suggestions to the text input, but don't change its native
+   typing, keyboard, or selection behavior. */
+.insurance-profile-autocomplete:has(> .insurance-profile-suggestions) > input{
+  border-bottom-left-radius:0 !important;border-bottom-right-radius:0 !important;
+  border-bottom-color:transparent;
+}
+.insurance-profile-autocomplete > .insurance-profile-suggestions{
+  top:calc(100% - 1px);border-radius:0 0 10px 10px !important;
+  margin:0 !important;padding-top:0 !important;box-shadow:0 12px 22px #1635221a;
+}
+
+/* Endpoint selectors come BEFORE the route map, on every screen size. */
+.pct-route-selector{display:flex !important;flex-direction:column !important;gap:11px !important}
+.pct-route-selector > .pct-route-summary{order:0 !important}
+.pct-route-selector > .pct-route-fields{order:1 !important}
+.pct-route-selector > .pct-route-map-stage{order:2 !important}
+.pct-route-selector .pct-route-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+.pct-route-selector .pct-route-fields select{border-radius:10px !important;min-height:52px}
+@media(max-width:380px){.pct-route-selector .pct-route-fields{gap:7px !important}.pct-route-selector .pct-route-fields select{font-size:16px !important}}
+
+/* Mandatory disabled Next buttons remain disabled; any enabled one is green. */
+.workspace :is(.wizard-next,.travel-next,.guided-primary,.review-export__primary):not(:disabled){
+  background:#103f2b !important;color:#fff !important;border-color:#103f2b !important;
+}
+.workspace :is(.wizard-next,.travel-next,.guided-primary,.review-export__primary):disabled{
+  background:#96aa9e !important;color:#fff !important;border-color:#96aa9e !important;cursor:not-allowed;
+}
+
+/* Trip date mismatch is a concise contextual note, not a large modal. */
+.travel-duration-warning,.guided-duration-warning{padding:12px 14px !important;border-radius:10px !important;margin:10px 0 !important}
+.travel-duration-warning > strong,.guided-duration-warning > strong{
+  font:800 clamp(19px,4.4vw,24px)/1.05 "dunbar-tall","Further Dunbar Local Extra Bold","Arial Black",sans-serif !important;
+  letter-spacing:-.025em !important;
+}
+.travel-duration-warning p,.guided-duration-warning p{font-size:15px !important;line-height:1.4 !important;margin:8px 0 10px !important}
+.travel-duration-warning button,.guided-duration-warning button{border-radius:10px !important;min-height:45px !important}
+
+/* A gentle colored affordance tells the user the medication opens its access plan. */
+.travel-page--medications .travel-medication-row{
+  background:#eaf3db !important;border-radius:10px !important;
+}
+.travel-page--medications .travel-medication-row:hover,
+.travel-page--medications .travel-medication-row:focus-visible{background:#deedc4 !important}
+
+/* The mile is useful primary information, not a highlighted badge. */
+.guided-planner .guided-option-card .guided-distance{
+  background:transparent !important;border:0 !important;
+  border-radius:0 !important;padding:0 !important;margin:2px 0 !important;
+  font-weight:750 !important;color:#274c39 !important;order:3;
+}
+.guided-planner .guided-option-card .guided-option-kind{order:4;align-self:flex-start;border-radius:10px !important}
+.guided-planner .guided-option-card .guided-option-nav{order:0;min-height:43px !important}
+.guided-planner .guided-option-card > h3{order:1}
+.guided-planner .guided-option-card > p{order:2}
+.guided-planner .guided-option-nav > div{gap:9px}
+.guided-planner .guided-option-nav button{
+  width:47px !important;height:47px !important;min-width:47px !important;min-height:47px !important;
+  padding:6px !important;border-radius:10px !important;
+}
+.guided-planner .guided-option-nav button svg{width:21px;height:21px}
+.guided-planner .guided-option-nav button:disabled{opacity:.36 !important}
+
+/* Keep exported summaries scannable; detailed addresses live in View Details. */
+.review-export .review-export__stop-preview{padding-bottom:5px}
+
+/* Extra rectangular surfaces which had explicit legacy radii. The artwork's
+   circular and rounded-hex geometry is intentionally left alone. */
+.workspace :is(.pct-route-map,.travel-trip-overview,.travel-medication-row,
+ .travel-duration-warning,.guided-duration-warning,.guided-help-dialog,
+ .med-schedule__calendar,.guided-option-card,.review-export__stop-toggle,
+ .review-export__stop-pace,.travel-trail-choice,.travel-secondary-button) {
+  border-radius:10px !important;
+}

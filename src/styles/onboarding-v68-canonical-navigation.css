@@ -1,0 +1,299 @@
+/* Further v68: single source of truth for the mobile bottom navigation.
+   Mobile nav styling in earlier stylesheets has been retired.
+   Same logo, dimensions and icon positions on every route and wizard step. */
+@media screen and (max-width: 700px) {
+  html body .app-layout > aside.sidebar {
+    display: flex !important;
+    position: fixed !important;
+    inset: auto 0 0 !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 8px !important;
+    background: #fff !important;
+    border: 0 !important;
+    border-top: 1px solid #cddbd0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    z-index: 120 !important;
+  }
+  html body .app-layout > aside.sidebar > .brand.further-logo-button {
+    display: flex !important;
+    order: 0 !important;
+    flex: 0 0 clamp(106px, 28vw, 160px) !important;
+    width: clamp(106px, 28vw, 160px) !important;
+    min-width: 0 !important;
+    max-width: 160px !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  html body .app-layout > aside.sidebar > .brand.further-logo-button > img.brand-logo-image {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 38px !important;
+    object-fit: contain !important;
+  }
+  html body .app-layout > aside.sidebar > nav.side-nav {
+    display: grid !important;
+    order: 1 !important;
+    flex: 1 1 0 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    justify-items: stretch !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 56px !important;
+    gap: clamp(4px, 1.2vw, 10px) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html body .app-layout > aside.sidebar > nav.side-nav > button.side-link {
+    display: flex !important;
+    flex: initial !important;
+    flex-direction: row !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 54px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  html body .app-layout > aside.sidebar > nav.side-nav > button.side-link.is-active {
+    background: #e9ef9e !important;
+  }
+  html body .app-layout > aside.sidebar > nav.side-nav > button.side-link > .side-link-label,
+  html body .app-layout > aside.sidebar > nav.side-nav > button.side-link > .step-count { display: none !important; }
+  html body .app-layout > aside.sidebar > nav.side-nav > button.side-link > .side-link-icon {
+    display: grid !important;
+    place-items: center !important;
+    margin: 0 !important;
+  }
+  html body .app-layout > aside.sidebar > nav.side-nav > button.side-link > .side-link-icon svg {
+    display: block !important;
+    width: 26px !important;
+    height: 26px !important;
+  }
+  html body .app-layout > aside.sidebar > :is(.sidebar-section-title, .sidebar-bottom) { display: none !important; }
+  html body .app-layout .workspace > .topbar { display: none !important; }
+}
+
+/* v70: one mobile progress-to-title spacing token, taken from the
+   "Where are you planning to go?" screen. All medication steps (including
+   Badge) and all travel steps use the same gap below their progress rails.
+   This sits alongside the shared nav rules so later screens cannot regress. */
+@media screen and (max-width: 700px) {
+  html body .app-layout {
+    --mobile-progress-title-gap: 30px;
+  }
+
+  /* v73 — The route wizard is the reference for progress + title position.
+     Older styles added the medication offset on <main> and an additional
+     step-0 offset inside TravelWizard, so the two did not actually align.
+     Use one inset for both, then remove the trail wizard's extra inset.
+     This applies only where a progress rail exists, not Home/Review. */
+  html body .app-layout {
+    --further-mobile-progress-top: calc(24px + clamp(44px, 6svh, 62px) + 12px);
+    --further-mobile-question-size: 18px;
+    --further-mobile-question-control-gap: 12px;
+  }
+  html body .app-layout--medications .workspace > .content:has(.mobile-med-wizard),
+  html body .app-layout--travel .workspace > .content:has(.travel-wizard) {
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--further-mobile-progress-top)) !important;
+  }
+  /* Match medication and route rails by measuring the actual first child:
+     the medication header and travel wizard both begin flush with the
+     same <main> top inset, on every wizard step. */
+  html body .app-layout--medications .mobile-med-wizard .wizard-header {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  /* Previously, .wizard-panel contributed another 8px after the question
+     while trip fields relied on their own label/control gap. Keep only a
+     12px gap after the medication prompt, then 12px per field. */
+  html body .app-layout--medications .mobile-med-wizard:not(.mobile-med-wizard--badge) .wizard-panel {
+    padding-top: 0 !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard .mobile-field,
+  html body .app-layout--medications .mobile-med-wizard .med-schedule__field,
+  html body .app-layout--medications .mobile-med-wizard .wizard-name-formulation .med-product-field {
+    gap: var(--further-mobile-question-control-gap) !important;
+  }
+  /* The autocomplete field is already a .mobile-field grid with a 12px gap.
+     Its old 12px label margin doubled the space before the name input.
+     Remove that extra margin so this matches the formulation select. */
+  html body .app-layout--medications .mobile-med-wizard .medication-autocomplete > label {
+    margin-bottom: 0 !important;
+  }
+  /* Insurance header: both lines use the same Dunbar Tall Extra Bold display
+     face and weight as every other medication-step title. The nested span is
+     an intentional line break, NOT a separate body-text style. */
+  html body .app-layout--medications .mobile-med-wizard .wizard-header #wizard-title,
+  html body .app-layout--medications .mobile-med-wizard .wizard-header #wizard-title .wizard-title-next-line {
+    font-family: var(--further-display-font, "dunbar-tall", "Further Dunbar Local Extra Bold", "Arial Black", Impact, sans-serif) !important;
+    font-weight: 800 !important;
+    font-style: normal !important;
+    text-transform: uppercase !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard .wizard-header #wizard-title .wizard-title-next-line {
+    display: block;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: inherit !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard .wizard-progress,
+  html body .app-layout--travel .travel-wizard .travel-progress-rail {
+    margin: 0 0 var(--mobile-progress-title-gap) !important;
+    height: 5px;
+  }
+  /* The first three trip steps already have Back/Next buttons at the bottom,
+     so the duplicate top Back bar should not push the progress rail down. */
+  html body .app-layout--travel .travel-wizard:is(
+    .travel-wizard--step-0, .travel-wizard--step-1, .travel-wizard--step-2
+  ) {
+    padding-top: 0 !important;
+  }
+  html body .app-layout--travel .travel-wizard:is(
+    .travel-wizard--step-0, .travel-wizard--step-1, .travel-wizard--step-2
+  ) > .travel-wizard-topbar {
+    display: none !important;
+    margin: 0 !important;
+  }
+
+  /* Match the question text hierarchy and gap to its control in both wizards.
+     Keep the display titles Dunbar; these are DM Sans body prompts. */
+  html body .app-layout--medications .mobile-med-wizard .wizard-header > p,
+  html body .app-layout--travel .travel-wizard .travel-page--timing :is(
+    .travel-field, .travel-pace-field
+  ) > label {
+    font-family: "DM Sans", Arial, sans-serif !important;
+    font-size: var(--further-mobile-question-size) !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+    color: #103f2b !important;
+  }
+  html body .app-layout--travel .travel-wizard .travel-page--timing .travel-field {
+    gap: var(--further-mobile-question-control-gap) !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard .med-schedule :is(
+    .med-schedule__dayparts, .med-schedule__duration
+  ) {
+    gap: var(--further-mobile-question-control-gap) !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard .med-schedule__section-label {
+    font-size: 17px !important;
+    line-height: 1.3 !important;
+    color: #103f2b !important;
+  }
+
+  /* Keep badge editor title spacing identical to the other wizard steps. */
+  html body .app-layout--medications .mobile-med-wizard--badge .wizard-header {
+    padding-top: 0 !important;
+    padding-bottom: 12px !important;
+  }
+
+  /* Review has no progress rail. Position its title at the corresponding
+     heading height without inserting a decorative or fake progress bar. */
+  html body .app-layout .workspace > .content:has(> .review-export) {
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(108px, 14svh, 128px)) !important;
+  }
+  html body .app-layout .review-export .review-export__intro > p {
+    color: #103f2b !important;
+  }
+  html body .app-layout .review-export .review-export__intro h1 {
+    color: #103f2b !important; /* Shared dark-green heading; retain Dunbar Tall Extra Bold. */
+    font-family: var(--further-display-font) !important;
+    font-size: clamp(34px, 8.5vw, 42px) !important;
+    font-weight: 800 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -.025em !important;
+  }
+}
+
+
+/* v72: Keep the badge wizard's Back and Next buttons fully above the
+   fixed mobile navigation. Only compact its vertical gaps on short phones;
+   do not reduce the badge artwork, color swatch touch targets, or nav size. */
+@media screen and (max-width: 700px) and (max-height: 900px) {
+  html body .app-layout--medications .mobile-med-wizard--badge .svg-badge-picker__carousel {
+    margin: 0 auto 8px !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard--badge .svg-badge-picker__palette {
+    margin: 2px auto 4px !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard--badge .svg-badge-picker__inverse-group {
+    margin: 8px auto 4px !important;
+    gap: 5px !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard--badge .wizard-actions {
+    margin-top: 8px !important;
+    padding: 5px 0 7px !important;
+  }
+}
+
+/* v80 — Consistent on-page text color, excluding the illustrated Home screen.
+   Use one text ink for ordinary headings, body text, labels and editable fields.
+   Primary buttons, selected pills, error states, navigation, badge art, icons
+   and intentionally disabled controls retain their existing contrast colors. */
+html body .app-layout:not(.app-layout--home) .workspace > .content {
+  --further-text-ink: #103f2b;
+  --color-ink: var(--further-text-ink);
+  --color-text-subtle: var(--further-text-ink);
+  color: var(--further-text-ink);
+}
+
+/* Text content only — do not force a color on all descendants. In particular,
+   filled dark-green action buttons must continue to use white lettering. */
+html body .app-layout:not(.app-layout--home) .workspace > .content :is(
+  h1, h2, h3, h4, h5, h6,
+  p:not([role="alert"]):not(.med-formulation-feedback):not(.review-export__notice),
+  label:not(.is-disabled), legend, dt, dd, time,
+  .field-label, .field-hint, .eyebrow,
+  .med-schedule__section-label, .wizard-header > p,
+  .review-export__journey-row > span,
+  .review-export__journey-value > strong,
+  .review-export__stop-summary,
+  .travel-title, .travel-description
+) {
+  color: var(--further-text-ink) !important;
+}
+
+/* Entered values and selectable form options, including medication names,
+   formulations, dates, insurance fields, and editable export details. */
+html body .app-layout:not(.app-layout--home) .workspace > .content :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select, textarea
+):not(:disabled) {
+  color: var(--further-text-ink) !important;
+  caret-color: var(--further-text-ink);
+}
+html body .app-layout:not(.app-layout--home) .workspace > .content :is(input, textarea)::placeholder {
+  color: var(--further-text-ink);
+  opacity: .66;
+}

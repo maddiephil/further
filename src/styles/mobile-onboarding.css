@@ -1,0 +1,471 @@
+/*
+ * FURTHER — MOBILE MEDICATION ONBOARDING
+ * ======================================
+ * This is the first mobile-first screen implementation.
+ *
+ * The original desktop form is preserved in App.jsx. On screens up to
+ * 600px wide we show a guided, step-by-step version instead.
+ *
+ * Edit brand colors in design-tokens.css, not in this file.
+ */
+
+/* Hide the phone-specific form on tablet and desktop. */
+.mobile-med-flow,
+.mobile-brand {
+  display: none;
+}
+
+/* Shared utility for descriptive text meant for screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A larger version of the existing reusable medication badge. */
+.med-badge--large {
+  width: 126px;
+  height: 126px;
+  flex: 0 0 126px;
+}
+
+.med-badge--large span {
+  font-size: 25px;
+}
+
+/* Only use these layout overrides for narrow phone screens. */
+@media (max-width: 600px) {
+  body {
+    background: var(--color-surface);
+  }
+
+  /* -------- A. APP SHELL -------- */
+  .app-layout {
+    background: var(--color-surface);
+  }
+
+  .topbar {
+    height: 68px;
+    padding: 0 24px;
+    border-bottom: 1px solid #edf0eb;
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--color-forest);
+  }
+
+  .mobile-brand svg {
+    color: var(--color-coral);
+  }
+
+  .mobile-brand strong {
+    font: 800 21px Manrope, sans-serif;
+    letter-spacing: -1px;
+  }
+
+  .mobile-brand strong span {
+    color: var(--color-coral);
+  }
+
+  .topbar-breadcrumbs {
+    display: none;
+  }
+
+  .content {
+    padding: 22px 22px 126px;
+    max-width: var(--mobile-content-max);
+  }
+
+  /* Navigation sits at the bottom on phones, leaving room for the form. */
+  .sidebar {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: var(--color-surface);
+    color: var(--color-forest);
+    border-top: 1px solid var(--color-stroke);
+    box-shadow: 0 -8px 30px rgb(7 53 31 / 5%);
+    z-index: 40;
+  }
+
+  .sidebar .brand {
+    display: none;
+  }
+
+  .side-nav {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .side-link {
+    flex: 1;
+    min-width: 0;
+    min-height: 56px;
+    padding: 7px 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: var(--radius-medium);
+    color: var(--color-text-subtle);
+    font-size: 10px;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .side-link > span:nth-child(2) {
+    display: block;
+    max-width: 84px;
+    overflow-wrap: break-word;
+  }
+
+  .side-link > span.step-count {
+    display: none;
+  }
+
+  .side-link:hover {
+    background: #edf4df;
+  }
+
+  .side-link.is-active {
+    color: var(--color-forest);
+    background: #edf4df;
+  }
+
+  .side-link-icon,
+  .side-link.is-active .side-link-icon {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+
+  /* -------- B. MEDICATION SCREEN SHELL -------- */
+  .desktop-med-intro,
+  .desktop-med-editor {
+    display: none;
+  }
+
+  .mobile-med-flow {
+    display: block;
+  }
+
+  .mobile-med-wizard form {
+    display: flex;
+    flex-direction: column;
+    min-height: max(535px, calc(100dvh - 240px));
+  }
+
+  .wizard-header {
+    padding: var(--space-2) 0 var(--space-6);
+  }
+
+  .wizard-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .wizard-eyebrow,
+  .wizard-counter {
+    font: 800 10px Manrope, sans-serif;
+    letter-spacing: 1.5px;
+  }
+
+  .wizard-eyebrow {
+    color: #b44d35;
+  }
+
+  .wizard-counter {
+    color: var(--color-text-subtle);
+  }
+
+  .wizard-progress {
+    height: 5px;
+    margin: 13px 0 31px;
+    overflow: hidden;
+    background: #edf1e8;
+    border-radius: 999px;
+  }
+
+  .wizard-progress span {
+    display: block;
+    height: 100%;
+    background: var(--color-moss);
+    border-radius: inherit;
+    transition: width 180ms ease;
+  }
+
+  .wizard-header h2 {
+    margin: 0 0 9px;
+    color: #172b1f;
+    font: 800 clamp(26px, 7vw, 32px)/1.18 Manrope, sans-serif;
+    letter-spacing: -1.2px;
+  }
+
+  .wizard-header p {
+    margin: 0;
+    color: #48594e;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .wizard-panel {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* -------- C. INPUTS & SELECTABLE OPTIONS -------- */
+  .wizard-fields {
+    display: grid;
+    gap: 24px;
+  }
+
+  .mobile-field {
+    display: grid;
+    gap: 9px;
+  }
+
+  .mobile-field label,
+  .wizard-color-label {
+    color: var(--color-forest);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .mobile-field input,
+  .mobile-field select {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    border: 1.5px solid #91b29d;
+    border-radius: var(--radius-small);
+    font-size: 16px; /* avoids Safari zooming on focus */
+  }
+
+  .mobile-field-hint {
+    margin: 0;
+    color: var(--color-text-subtle);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .wizard-choices {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .wizard-choice {
+    min-height: 54px;
+    padding: 13px 16px;
+    background: var(--color-surface);
+    color: var(--color-forest);
+    border: 1.5px solid #91b29d;
+    border-radius: var(--radius-small);
+    text-align: left;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .wizard-choice.is-selected {
+    background: #eff5e4;
+    border-color: var(--color-moss);
+    font-weight: 700;
+  }
+
+  .wizard-choice.is-selected svg {
+    color: var(--color-forest);
+  }
+
+  .wizard-note {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    margin: var(--space-5) 0 0;
+    padding: 13px;
+    color: #46604b;
+    background: #f2f6eb;
+    border-radius: var(--radius-medium);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .wizard-note svg {
+    flex-shrink: 0;
+  }
+
+  /* -------- D. BADGE BUILDER -------- */
+  .wizard-badge-builder {
+    display: grid;
+    justify-items: center;
+    gap: 40px;
+    padding: 16px 0;
+  }
+
+  .wizard-badge-builder .mobile-field {
+    width: 100%;
+  }
+
+  .wizard-color-picker {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    padding: 14px 10px;
+    border: 1px solid #91b29d;
+    border-radius: var(--radius-medium);
+  }
+
+  .wizard-color {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: var(--swatch-color);
+    color: white;
+    display: grid;
+    place-items: center;
+  }
+
+  .wizard-color.is-selected {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  /* -------- E. REVIEW SCREEN -------- */
+  .wizard-review-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 16px;
+    font: 800 19px Manrope, sans-serif;
+  }
+
+  .wizard-review dl {
+    margin: 0;
+  }
+
+  .wizard-review dl > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 11px 2px;
+    border-bottom: 1px solid #e5eee3;
+  }
+
+  .wizard-review dt {
+    color: var(--color-text-subtle);
+    font-size: 12px;
+  }
+
+  .wizard-review dd {
+    margin: 0;
+    max-width: 65%;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  /* -------- F. PREVIOUS/NEXT CONTROLS -------- */
+  .wizard-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 26px 0 22px;
+    margin-top: auto;
+  }
+
+  .wizard-back,
+  .wizard-next {
+    min-height: 48px;
+    padding: 10px 20px;
+    border-radius: var(--radius-small);
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+  }
+
+  .wizard-back {
+    margin-right: auto;
+    background: var(--color-surface);
+    color: var(--color-forest);
+    border: 1px solid #91b29d;
+  }
+
+  .wizard-next {
+    min-width: 128px;
+    background: var(--color-forest);
+    color: white;
+    border: 1px solid var(--color-forest);
+  }
+
+  .wizard-next:disabled {
+    opacity: 0.45;
+  }
+
+  /* Focus mode: hide the desktop medicine kit and Plan Trip CTA on phones.
+     Both stay available on wider desktop layouts. */
+  .medication-overview {
+    display: none !important;
+  }
+
+  .page-bottom {
+    gap: 12px;
+  }
+
+  .page-bottom .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* Comfortable tap sizes for smaller interactive controls. */
+  .icon-button {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wizard-progress span {
+    transition: none;
+  }
+}
+
+/* v25 — the main medication step headings follow the bold Home-page display type. */
+@media (max-width: 600px) {
+  body .mobile-med-wizard .wizard-header h2,
+  body .mobile-med-wizard--badge .wizard-header h2 {
+    font-family: "dunbar-tall", "Arial Black", Impact, sans-serif;
+    font-weight: 800;
+    font-size: clamp(35px, 9.6vw, 46px);
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+  }
+}

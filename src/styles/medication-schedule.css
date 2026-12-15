@@ -1,0 +1,365 @@
+/* ================================================================
+   FURTHER — COMPACT MEDICATION SCHEDULE (v5)
+
+   This file styles ONLY MedicationSchedule.jsx.
+   Shared colors, radii, and spacing are in design-tokens.css.
+
+   Sections:
+     1. Layout and the collapsed schedule picker
+     2. Options revealed when the picker is opened
+     3. Contextual weekly/daypart choices
+     4. Monthly date picker / calendar preview
+     5. Duration and cycle inputs
+     6. Accessibility and narrow screens
+   ================================================================ */
+
+/* 1. Overall layout + schedule trigger -------------------------- */
+.med-schedule {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+.med-schedule__frequency {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.med-schedule__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: 13px 16px;
+  background: var(--color-surface);
+  color: var(--color-forest);
+  border: 1.5px solid #91b29d;
+  border-radius: var(--radius-medium);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.med-schedule__trigger svg {
+  color: var(--color-moss);
+  flex: none;
+  transition: transform 160ms ease;
+}
+
+.med-schedule__trigger.is-open svg {
+  transform: rotate(180deg);
+}
+
+/* 2. Collapsible schedule-type list ----------------------------- */
+.med-schedule__options {
+  display: grid;
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-medium);
+  box-shadow: 0 8px 22px rgba(7, 53, 31, 0.08);
+}
+
+.med-schedule__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-forest);
+  text-align: left;
+  cursor: pointer;
+}
+
+.med-schedule__option + .med-schedule__option {
+  border-top: 1px solid #e8eee7;
+}
+
+.med-schedule__option > span {
+  display: grid;
+  gap: 4px;
+}
+
+.med-schedule__option strong {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.med-schedule__option small {
+  color: var(--color-text-subtle);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.med-schedule__option svg {
+  color: var(--color-moss);
+  flex: none;
+}
+
+.med-schedule__option:hover,
+.med-schedule__option.is-selected {
+  background: #eff5e6;
+}
+
+/* 3. Weekly picker + optional dayparts -------------------------- */
+.med-schedule__detail,
+.med-schedule__dayparts,
+.med-schedule__duration {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.med-schedule__section-label {
+  color: var(--color-forest);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.med-schedule__section-label small {
+  color: var(--color-text-subtle);
+  font-weight: 400;
+}
+
+.med-schedule__caption {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.med-schedule__week,
+.med-schedule__daypart-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid #91b29d;
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+}
+
+.med-schedule__weekday {
+  min-width: 0;
+  min-height: 42px;
+  padding: 6px 0;
+  color: var(--color-forest);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.med-schedule__weekday.is-selected,
+.med-schedule__daypart.is-selected {
+  background: #eff5e6;
+  color: var(--color-forest);
+  border-color: var(--color-moss);
+}
+
+.med-schedule__daypart-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.med-schedule__daypart {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 7px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-forest);
+  cursor: pointer;
+}
+
+.med-schedule__daypart span {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 4. Compact monthly calendar ---------------------------------- */
+.med-schedule__calendar {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #a9c1ad;
+  border-radius: var(--radius-medium);
+  background: #f8faf5;
+}
+
+.med-schedule__calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.med-schedule__calendar-heading strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-forest);
+  font-size: 13px;
+}
+
+.med-schedule__calendar-heading > div {
+  display: flex;
+  gap: 2px;
+}
+
+.med-schedule__calendar-heading button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-forest);
+  cursor: pointer;
+}
+
+/*
+ * Keep a full 44px tap target for accessibility, but draw a much
+ * smaller 32px selection circle inside it. Fixed row heights prevent
+ * wide mobile screens from creating oversized calendar cells.
+ */
+.med-schedule__calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 44px;
+  gap: 2px;
+}
+
+.med-schedule__calendar-weekdays {
+  grid-auto-rows: 30px;
+}
+
+.med-schedule__calendar-weekdays span {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--color-text-subtle);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.med-schedule__calendar-day {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  color: var(--color-forest);
+  border: 0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+button.med-schedule__calendar-day {
+  cursor: pointer;
+}
+
+.med-schedule__calendar-date {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+
+.med-schedule__calendar-day.is-selected .med-schedule__calendar-date {
+  background: var(--color-lime);
+  border-color: var(--color-moss);
+}
+
+/* 5. Duration, interval, and cyclical fields -------------------- */
+.med-schedule__date-grid,
+.med-schedule__cycle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.med-schedule__field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: var(--color-forest);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.med-schedule__field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 8px 9px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid #91b29d;
+  border-radius: var(--radius-small);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.med-schedule__inline-number {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 14px;
+}
+
+.med-schedule__inline-number input {
+  max-width: 100px;
+}
+
+.med-schedule__error {
+  margin: 0;
+  color: #ad3d32;
+  font-size: 12px;
+}
+
+/* 6. Accessibility + smallest phones --------------------------- */
+.med-schedule button:focus-visible,
+.med-schedule input:focus-visible {
+  outline: 3px solid var(--color-coral);
+  outline-offset: 2px;
+}
+
+@media (max-width: 360px) {
+  .med-schedule__calendar {
+    padding: var(--space-2);
+  }
+
+  .med-schedule__date-grid,
+  .med-schedule__cycle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .med-schedule__calendar-date {
+    width: 30px;
+    height: 30px;
+  }
+}

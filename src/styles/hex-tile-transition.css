@@ -1,0 +1,37 @@
+/* v48: home-screen-scale, flush boardgame hexagons with a connected orange trail. */
+.further-hex-transition {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 2147483000;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+  animation: further-tiles-exit 850ms linear both;
+}
+.further-hex-transition__tile {
+  position: absolute;
+  opacity: 0;
+  transform: scale(.84);
+  transform-origin: center;
+  animation: further-tile-drop 105ms cubic-bezier(.19,.8,.26,1) var(--hex-delay) both;
+  will-change: opacity, transform;
+}
+.further-hex-transition__tile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@keyframes further-tile-drop {
+  0% { opacity: 0; transform: scale(.84); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes further-tiles-exit {
+  0%, 72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .further-hex-transition { display: none; animation: none; }
+  .further-hex-transition__tile { animation: none; }
+}

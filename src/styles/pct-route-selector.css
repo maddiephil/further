@@ -1,0 +1,46 @@
+.pct-route-selector{display:grid;gap:16px;font-size:16px;max-width:660px;margin:auto;color:#103f2b}
+.pct-route-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.pct-route-fields label{display:grid;gap:8px;font-size:16px;font-weight:750}
+.pct-route-fields select{width:100%;min-width:0;min-height:48px;border:1.5px solid #94b69e;border-radius:11px;background:#fff;color:#103f2b;font:inherit;padding:8px 11px}
+.pct-route-summary{display:grid;gap:4px;margin:0;font-size:16px;line-height:1.4}
+.pct-route-summary strong{font-size:19px}.pct-route-summary span{color:#607568}
+.pct-route-map{width:min(100%,355px);background:#286b87;margin:0 auto;border:1.5px solid #95b59e;border-radius:14px;overflow:hidden}
+.pct-route-map svg{width:100%;height:auto;display:block;user-select:none}
+
+.pct-route-help{font-size:16px!important;color:#65786a;margin:0}
+@media(max-width:480px){.pct-route-fields{grid-template-columns:1fr}}
+
+/* v25: let touch drags move markers instead of scrolling the document.
+   This only affects gestures that START on the map; the page scrolls normally
+   when swiping above or below it. */
+/* Only draggable HTML handles block touch scrolling; the map stays scrollable. */
+.pct-route-map { position: relative; }
+.pct-route-map svg { pointer-events: none; }
+.pct-route-handle {
+  position: absolute;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  color: #fff;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+.pct-route-handle:active { cursor: grabbing; }
+.pct-route-handle:focus-visible { outline: 4px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px #264b39; }
+.pct-route-fields label { font-family: "DM Sans", Arial, sans-serif; font-weight: 700; }
+.pct-route-fields select { font-size: 16px; font-weight: 700; }
+.pct-route-summary strong { font-family: "DM Sans", Arial, sans-serif; font-size: 21px; font-weight: 700; }
+.pct-route-summary span { font-size: 16px; }
+.pct-route-help { font-size: 16px; line-height: 1.4; }

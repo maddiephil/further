@@ -1,0 +1,21 @@
+/* v64: Align access-map pages with the medication wizard opening height.
+   Mobile only; do not alter map rendering, stop selectors or desktop layout. */
+@media screen and (max-width:700px) {
+  html body .app-layout .guided-planner:is(.guided-planner--map, .guided-planner--detail) {
+    padding-top: clamp(66px, 9svh, 84px) !important;
+  }
+  /* Same headline typography as Schedule, Refills, and Design Your Badge.
+     Long map titles may wrap naturally; never clip or stretch the map. */
+  html body .app-layout .guided-planner--map > h2 {
+    font-family: var(--further-display-font) !important;
+    font-size: clamp(34px, 8.5vw, 42px) !important;
+    font-weight: 800 !important;
+    font-style: normal !important;
+    font-synthesis: none;
+    text-transform: uppercase !important;
+    letter-spacing: -.025em !important;
+    line-height: 1.02 !important;
+    margin: 0 0 14px !important;
+    overflow-wrap: normal;
+  }
+}

@@ -1,0 +1,68 @@
+/*
+ * PCT access-point planner — mobile-first.
+ * These styles are isolated from the existing TravelWizard/Medications UI.
+ */
+.pct-access-planner { display:grid;gap:17px;max-width:1220px;margin:0 auto 30px; }
+.pct-planner-head { display:flex;align-items:flex-start;gap:14px;justify-content:space-between; }
+.pct-planner-head h2 {font:800 clamp(20px,2.4vw,27px)/1.2 Manrope, sans-serif;color:#133c26;margin:5px 0 8px;letter-spacing:-.02em;}
+.pct-planner-head p {margin:0;color:#526c5d;font-size:14px;line-height:1.5;max-width:560px;}
+.pct-planner-eyebrow {font-size:11px;font-weight:800;letter-spacing:.10em;color:#bd573e;}
+.pct-source-chip {border:1px solid #cddfcf;padding:9px 11px;border-radius:99px;color:#27553a;background:#f1f7ed;font-size:11px;font-weight:700;white-space:nowrap;}
+.pct-window-tools {display:grid;grid-template-columns:minmax(150px,.65fr) minmax(260px,1.35fr);gap:12px;}
+.pct-window-tools label {display:grid;gap:7px;font-size:12px;font-weight:800;color:#264b39;}
+.pct-window-tools label > span {display:flex;align-items:center;gap:7px;}
+.pct-window-tools input,.pct-window-tools select {background:#fff;border:1px solid #9ab69f;border-radius:12px;width:100%;min-width:0;height:46px;padding:0 12px;color:#244b34;font:600 13px Manrope,sans-serif;}
+.pct-method-note {font-size:12px;color:#617468;line-height:1.6;margin:0;}
+.pct-map-stage {position:relative;background:#e5f1e6;border:1px solid #b5d1b7;border-radius:18px;overflow:hidden;min-height:530px;}
+.pct-map-stage .map-surface,.pct-map-stage .map-placeholder {height:530px;min-height:530px;}
+.pct-map-stage .map-bottom-note {bottom:9px;max-width:calc(100% - 22px);font-size:9px;}
+.pct-map-card {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:min(330px,calc(100% - 38px));max-height:85%;overflow:auto;background:#fff;padding:19px 20px;border:1px solid #8bad96;border-radius:14px;box-shadow:0 8px 40px #133b2840;}
+.pct-card-steps {display:flex;justify-content:space-between;align-items:center;margin:-6px -8px 7px;color:#637c6d;font-size:11px;font-weight:800;}
+.pct-card-steps button {display:grid;place-items:center;width:39px;height:40px;border:none;background:transparent;color:#1e573a;cursor:pointer;}
+.pct-type-line {display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;font-weight:750;color:#3c7850;}
+.pct-type-line span:first-child {background:#edf6e8;border-radius:999px;padding:5px 10px;}
+.pct-map-card h3 {font:800 23px/1.18 Manrope,sans-serif;margin:12px 0 8px;color:#0b3320;}
+.pct-map-card .pct-name {color:#315441;font-size:13px;line-height:1.4;display:block;}
+.pct-map-card p {margin:8px 0 0;color:#4b5e53;line-height:1.5;font-size:12px;white-space:pre-wrap;}
+.pct-map-card .pct-review-note {color:#5a6b60;font-size:11px;}
+.pct-map-card .pct-map-precision {display:flex;gap:6px;align-items:start;background:#f2f6ec;padding:8px 10px;border-radius:9px;color:#536958;}
+.pct-map-precision svg {flex:0 0 auto;}
+.pct-select-stop {width:100%;min-height:45px;margin-top:14px;border:1px solid #628d6e;border-radius:11px;background:#fff;color:#17462c;font:800 13px Manrope,sans-serif;display:flex;justify-content:center;align-items:center;gap:7px;cursor:pointer;}
+.pct-select-stop:hover {background:#eaf4e3;}
+.pct-browse-header {display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.pct-browse-header h3 {font:800 17px Manrope,sans-serif;margin:0;color:#163c28;}
+.pct-access-search {display:flex;align-items:center;gap:6px;padding:0 10px;background:#fff;border:1px solid #c0d6c1;border-radius:11px;min-width:180px;}
+.pct-access-search input {height:42px;width:190px;min-width:0;background:none;border:none;outline:none;font-size:12px;color:#244632;}
+.pct-access-list {display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;max-height:370px;overflow:auto;}
+.pct-access-list-row {display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:13px 12px;border:1px solid #cfdfd1;border-radius:11px;background:#fff;min-height:74px;cursor:pointer;color:#244a32;}
+.pct-access-list-row.is-current {border-color:#4e815a;background:#f4f8ef;}
+.pct-access-list-row > div {display:grid;gap:5px;min-width:0;}
+.pct-access-list-row strong {font-size:13px;}
+.pct-access-list-row span {font-size:11px;color:#697c6d;}
+.pct-access-list-row > span {display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.pct-show-all {border:0;background:none;padding:8px 0;color:#236044;font-weight:800;font-size:13px;justify-self:start;text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
+.pct-empty {padding:20px;color:#677d6c;line-height:1.5;}
+.pct-safety-note {display:flex;gap:9px;padding:13px;border-radius:12px;background:#eef4e6;color:#31563e;font-size:12px;line-height:1.55;}
+.pct-safety-note svg {flex:0 0 auto;margin-top:2px;}
+.pct-safety-note p {margin:0;}
+.pct-footer {display:flex;align-items:center;justify-content:space-between;gap:12px;color:#53745c;font-size:12px;}
+/* Don't suggest we know a business's exact position: all PCT area pins are approximate. */
+.map-pin--access-pharmacy {background:#275e42;color:white;}
+.map-pin--access-post_office {background:#a5bf59;color:#173e28;}
+.map-pin--access-mail_host {background:#d99552;color:#183f29;}
+@media(max-width:700px) {
+  .pct-access-planner {gap:13px;margin:0 0 16px;}
+  .pct-planner-head {display:block;}
+  .pct-source-chip {display:inline-block;margin-top:11px;}
+  .pct-window-tools {grid-template-columns:1fr;}
+  .pct-window-tools input,.pct-window-tools select {font-size:14px;}
+  .pct-map-stage,.pct-map-stage .map-surface,.pct-map-stage .map-placeholder {min-height:590px;height:590px;}
+  .pct-map-card {top:46%;width:min(310px,calc(100% - 28px));padding:14px 16px;}
+  .pct-browse-header {flex-wrap:wrap;}
+  .pct-access-search {width:100%;}
+  .pct-access-search input {width:100%;}
+  .pct-access-list {grid-template-columns:1fr 1fr;max-height:260px;}
+  .pct-footer .btn {min-height:45px;font-size:12px;}
+}
+@media(max-width:390px) { .pct-access-list {grid-template-columns:1fr;} }
+@media(prefers-reduced-motion:reduce){ .pct-map-card {transition:none;} }

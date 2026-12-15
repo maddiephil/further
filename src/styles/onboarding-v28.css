@@ -1,0 +1,102 @@
+/* Further v28 — consistent mobile-first typography and compact layouts.
+   Only display headings and standalone BACK/NEXT actions use Dunbar Tall.
+   All ordinary labels, tabs, cards, body text and other buttons use DM Sans. */
+:root { --f28-forest:#103d29; --f28-sage:#eaf1e3; --f28-stroke:#97b5a0; }
+.workspace, .sidebar, .further-landing {font-family:"DM Sans",Arial,sans-serif!important;}
+.workspace :is(p,span,small,strong,label,legend,summary,dt,dd,button,a,li,th,td,input,select,textarea,h3,h4,h5,h6),
+.sidebar :is(p,span,small,strong,label,button) {font-family:"DM Sans",Arial,sans-serif!important;}
+.workspace h2 {font-family:"DM Sans",Arial,sans-serif!important;}
+/* Only true large display headings use Dunbar. */
+.workspace :is(.travel-title,.wizard-header h2,.guided-planner > h2,.review-export__intro h1,.section-heading h1),
+.further-landing .further-landing__intro h1,
+.workspace .wizard-review-badge > strong {font-family:"dunbar-tall","Arial Black",sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:-.028em;}
+.workspace :is(.wizard-back,.wizard-next,.travel-back,.travel-next),
+.workspace .guided-map-nav .guided-outline,
+.workspace :is(.guided-back-button,.guided-next-button) {font-family:"dunbar-tall","Arial Black",sans-serif!important;font-weight:800!important;text-transform:uppercase;}
+.workspace :is(p,div,section,article,ul,dl,span,small,button,label,input,select,textarea) {min-width:0;}
+/* Progress is the only step indicator; reclaim the former subtitle space. */
+.mobile-med-wizard .wizard-header {padding-top:0!important;padding-bottom:12px!important;}
+.mobile-med-wizard .wizard-progress {margin:0 0 18px!important;}
+.mobile-med-wizard .wizard-panel {padding-top:8px!important;}
+.travel-wizard {padding-top:0!important;}
+.travel-wizard .travel-wizard-topbar {margin-bottom:8px!important;}
+.travel-wizard .travel-progress-rail {margin:4px 0 21px!important;}
+.travel-wizard .travel-title {margin-bottom:21px!important;}
+/* Schedule: icons convey three dayparts, with accessible names retained on buttons. */
+.med-schedule__daypart-row .med-schedule__daypart {display:flex;justify-content:center;align-items:center;min-height:64px;}
+.med-schedule__daypart-row .med-schedule__daypart svg {width:28px;height:28px;}
+/* Badge preview and controls sit higher. */
+.mobile-med-wizard--badge .wizard-header {padding-bottom:3px!important;}
+.mobile-med-wizard--badge .wizard-panel {padding-top:0!important;}
+.mobile-med-wizard--badge .svg-badge-picker__hero {min-height:178px!important;}
+.mobile-med-wizard--badge .svg-badge-picker__hero .med-badge--large {height:190px!important;width:min(100%,280px)!important;}
+.mobile-med-wizard--badge .svg-badge-picker__palette {margin-bottom:7px;}
+/* Review medication: medication name aligns with accordion left edge. */
+.mobile-med-wizard .wizard-review {display:grid;gap:11px;}
+.mobile-med-wizard .wizard-review-badge {display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important;padding:0!important;}
+.mobile-med-wizard .wizard-review-badge .med-badge--large {align-self:center;width:170px!important;height:145px!important;flex:0 0 auto!important;}
+.mobile-med-wizard .wizard-review-badge > strong {font-size:clamp(30px,8vw,45px)!important;line-height:1.1;margin:4px 0 13px!important;text-align:left;width:100%;}
+.wizard-review-section .wizard-review-edit {display:block;margin:8px 16px 4px auto;padding:7px 9px;border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;color:#1f5c3f;font:600 16px/1.3 "DM Sans",Arial,sans-serif!important;cursor:pointer;}
+/* Compact route map: same proportional SVG, no stretched geography, smaller handles.
+   The canvas is centered inside a full-width frame, so the map doesn't look like
+   a lone skinny tile and its button coordinates stay synced with the path. */
+.pct-route-selector {width:100%;max-width:650px;}
+.pct-route-map {width:100%!important;max-width:420px!important;height:398px!important;display:flex;align-items:center;justify-content:center;margin:0 auto!important;border-radius:18px;background:#cee2bc!important;overflow:hidden;}
+.pct-route-map__canvas {position:relative!important;width:171px!important;max-width:100%;flex:0 0 auto;}
+.pct-route-map__canvas svg {display:block;width:100%;height:auto;}
+.pct-route-handle {width:32px!important;height:32px!important;font:700 13px/1 "DM Sans",Arial,sans-serif!important;box-shadow:0 1px 3px #103d2940;}
+.pct-route-handle:focus-visible {outline:3px solid #fff;outline-offset:2px;}
+.pct-route-summary {overflow-wrap:anywhere;}
+.pct-route-fields select {font-family:"DM Sans",Arial,sans-serif!important;font-size:16px!important;font-weight:650!important;}
+.pct-route-fields label {font-size:16px!important;}
+/* Trip Overview is a single card above the medication list, not on the medication-specific page. */
+.travel-trip-overview {border:1.5px solid var(--f28-stroke);border-radius:18px;background:#fff;padding:17px 19px;display:grid;gap:7px;}
+.travel-trip-overview__top {display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.travel-trip-overview h2 {font-size:17px;font-weight:800;letter-spacing:.05em;color:#b84d32;margin:0;}
+.travel-trip-overview__top button {padding:6px 11px;min-height:40px;border:1.5px solid var(--f28-stroke);border-radius:9px;background:white;color:var(--f28-forest);font-weight:700;}
+.travel-trip-overview > strong {font-size:21px;line-height:1.2;}
+.travel-trip-overview p {font-size:16px;line-height:1.35;margin:0;overflow-wrap:anywhere;}
+.travel-page--medications .travel-medication-row .med-badge {width:110px!important;height:110px!important;flex:0 0 110px!important;}
+.travel-page--medications .travel-medication-row {min-height:120px!important;gap:16px!important;}
+.travel-page--medications .travel-medication-row strong {font-size:23px!important;}
+.travel-plan-med-row {display:flex;align-items:center;gap:13px;padding:2px 0 5px;}
+.travel-plan-med-row .med-badge {width:76px;height:76px;flex:0 0 76px;}
+.travel-plan-med-row > div {display:grid;gap:3px;}
+.travel-plan-med-row strong {font-size:23px;}
+.travel-plan-med-row span {font-size:16px;color:#526c5c;}
+.travel-plan-inline-details {border:1px solid #b5cbb6;border-radius:12px;padding:11px 13px;margin:13px 0;}
+.travel-plan-inline-details summary {font-size:16px;font-weight:700;cursor:pointer;}
+.travel-plan-inline-details button {margin-top:12px;}
+/* Local map key is independent of the map artwork, never attached to a pin. */
+.guided-legend {display:flex;gap:9px;align-items:center;justify-content:flex-end;min-height:38px;font-size:16px;font-weight:600;color:var(--f28-forest);}
+.guided-legend-dot {width:16px;height:16px;border:2px solid #264b39;background:white;border-radius:50%;flex:0 0 16px;}
+.guided-review-list {display:grid;gap:13px;margin-bottom:17px;}
+.guided-review-list .guided-card {margin:0;}
+.guided-review-stop h3 {font-size:22px;}
+.guided-review-stop p {font-size:16px!important;}
+.guided-information-button {margin-top:12px;width:100%;}
+.guided-information-page {display:grid;gap:6px;}
+.guided-information-page p {font-size:16px!important;}
+@media(max-width:600px){
+ .review-export {padding:3px 0 20px!important;}
+ .pct-route-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ .pct-route-map{height:365px!important;}
+ .pct-route-map__canvas{width:153px!important;}
+ .wizard-review-section > summary {font-size:16px!important;}
+}
+
+/* The final submit says ADD MEDICATION / SAVE CHANGES, not NEXT, so it uses DM Sans. */
+.workspace .mobile-med-wizard .wizard-next[data-submit="true"] {font-family:"DM Sans",Arial,sans-serif!important;}
+
+/* v29 — compact Enbrel planning page, with no duplicate badge or heading. */
+.travel-page--medicine-plan .travel-plan-hero {gap:4px;padding:0;}
+.travel-page--medicine-plan .travel-plan-hero .med-badge--large {height:190px;}
+.travel-page--medicine-plan .travel-medicine-lead {margin:1px 0 6px;line-height:1.35;}
+.travel-page--medicine-plan .travel-access-card--main {gap:10px;padding:15px 17px;}
+.travel-page--medicine-plan .travel-plan-med-row {padding:0;}
+.travel-page--medicine-plan .travel-plan-med-row strong {font-size:22px;}
+.travel-page--medicine-plan .travel-access-count {font-size:18px;font-weight:700;}
+.travel-page--medicine-plan .travel-plan-why {width:100%;border:1px solid #a8c4ac;border-radius:12px;padding:11px 13px;margin:1px 0 0;background:#f7faf5;}
+.travel-page--medicine-plan .travel-plan-why summary {font-size:17px;font-weight:700;cursor:pointer;}
+.travel-page--medicine-plan .travel-plan-why p {font-size:16px;line-height:1.45;margin:10px 0 0;}
+.travel-page--medicine-plan .travel-access-card--main .travel-plan-primary {min-height:56px;margin-top:4px;}

@@ -1,0 +1,83 @@
+/* Further v43 — map paint repair, medication overview and export spacing.
+   Scoped overrides follow the historical version sheets. */
+
+/* The land illustration and labels now live in ONE SVG. In older versions
+   an independently painted blue marker SVG covered the map artwork. */
+.pct-route-selector .pct-route-map__canvas > svg.pct-route-map__artwork,
+.travel-page--route .pct-route-selector .pct-route-map__canvas > svg.pct-route-map__artwork {
+  display:block !important;
+  position:relative !important;
+  width:100% !important;
+  height:100% !important;
+  background:transparent !important;
+  pointer-events:none;
+}
+.pct-route-selector .pct-route-map,
+.pct-route-selector .pct-route-map__canvas {background:#256485 !important;}
+.pct-route-selector .pct-route-map__canvas > svg.pct-route-map__markers {display:none !important;}
+.pct-route-selector > .pct-route-summary {order:0 !important;margin:0 !important;}
+.pct-route-selector > .pct-route-summary strong {margin:0 !important;}
+.pct-route-selector > .pct-route-fields {order:1 !important;}
+.pct-route-selector > .pct-route-map-stage {order:2 !important;}
+.pct-route-selector {gap:9px !important;}
+
+/* The medication library card uses the same large right-aligned badge as
+   Enbrel Access on Your Trip. Avoid the old small-badge left-column rule. */
+.medication-saved-overview__item {
+  display:flex !important;align-items:center !important;
+  justify-content:space-between !important;
+  width:100% !important;min-height:clamp(125px,24vw,164px) !important;
+  gap:clamp(10px,3vw,18px) !important;
+  padding:clamp(13px,3vw,20px) !important;
+}
+.medication-saved-overview__content {order:0;flex:1 1 auto;min-width:0 !important;gap:3px !important;}
+.medication-saved-overview__content h2 {margin:0 !important;line-height:1.14 !important;}
+.medication-saved-overview__content p {font-size:clamp(14px,3.4vw,17px) !important;line-height:1.25 !important;margin:0 !important;}
+.medication-saved-overview__content button {padding:3px 0 !important;min-height:30px !important;margin:0 !important;}
+.medication-saved-overview__item > .med-badge--large,
+.medication-saved-overview__item > .med-badge {
+  order:1 !important;
+  width:clamp(102px,27vw,148px) !important;
+  height:clamp(102px,27vw,148px) !important;
+  flex:0 0 clamp(102px,27vw,148px) !important;
+  align-self:center !important;
+  margin:0 !important;
+}
+.medication-saved-overview__item > .med-badge .med-badge__svg {width:100%;height:100%;object-fit:contain;}
+
+/* Each journey endpoint gets a dedicated row with its own label and date. */
+.review-export__journey {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  gap:0 !important;
+  margin:5px 0 16px !important;
+}
+.review-export__journey > div {padding:10px 0;min-width:0;}
+.review-export__journey > div + div {border-top:1px solid #e2eae1;}
+.review-export__journey span {margin-bottom:5px !important;}
+.review-export__journey strong {font-size:clamp(17px,4vw,20px);line-height:1.28;overflow-wrap:normal;}
+.review-export__journey p {margin:3px 0 0 !important;}
+
+/* Stop information is always visible; the dropdown button comes BELOW it. */
+.review-export__stop-preview {padding:14px 14px 5px;}
+.review-export__stop-summary {display:grid;gap:5px;min-width:0;}
+.review-export__stop-summary strong {font-size:17px;}
+.review-export__stop-toggle {
+  width:calc(100% - 28px);
+  margin:2px 14px 12px;
+  padding:9px 2px;
+  min-height:44px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:transparent;border:0;border-top:1px solid #dce7db;
+  color:#274c39;font:800 14px/1.2 "DM Sans",Arial,sans-serif;
+  cursor:pointer;text-align:left;
+}
+.review-export__stop-toggle svg {transition:transform 160ms ease;}
+.review-export__stop-toggle[aria-expanded="true"] svg {transform:rotate(180deg);}
+.review-export__stop-toggle:focus-visible {outline:3px solid #145c87;outline-offset:2px;border-radius:4px;}
+.review-export__stop-content[hidden] {display:none !important;}
+.review-export__stop-content:not([hidden]) {display:grid;}
+@media print {
+  .review-export__stop-toggle {display:none !important;}
+  .review-export__stop-content[hidden] {display:grid !important;}
+}

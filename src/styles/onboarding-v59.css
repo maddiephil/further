@@ -1,0 +1,134 @@
+/* Further v59 — mobile spacing, consistent footer, lime slider and export type.
+   Keep this stylesheet last in main.jsx. Desktop layout is unchanged. */
+
+/* Pace slider: use the same yellow-green as selected UI, not a muted olive.
+   --pace-progress reflects the current value within its 5–30 miles/day range. */
+.travel-wizard .travel-pace-field input#travel-pace[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  height: 7px;
+  border: 0;
+  border-radius: 999px;
+  outline-offset: 5px;
+  background: linear-gradient(to right,
+    #d4df25 0%, #d4df25 var(--pace-progress, 36%),
+    #505050 var(--pace-progress, 36%), #505050 100%);
+  cursor: pointer;
+  accent-color: #d4df25;
+}
+.travel-wizard .travel-pace-field input#travel-pace[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 21px;
+  height: 21px;
+  border: 0;
+  border-radius: 50%;
+  background: #d4df25;
+  cursor: grab;
+}
+.travel-wizard .travel-pace-field input#travel-pace[type="range"]::-moz-range-thumb {
+  width: 21px;
+  height: 21px;
+  border: 0;
+  border-radius: 50%;
+  background: #d4df25;
+  cursor: grab;
+}
+.travel-wizard .travel-pace-field input#travel-pace[type="range"]:focus-visible {
+  outline: 3px solid #145c87;
+}
+
+/* Bring the empty-state icon and its heading onto the same baseline. */
+.travel-empty-medication .travel-empty-medication__heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+}
+.travel-empty-medication .travel-empty-medication__heading svg {
+  flex: 0 0 23px;
+}
+.travel-empty-medication .travel-empty-medication__heading strong {
+  line-height: 1.35;
+  min-width: 0;
+}
+.travel-empty-medication > p {
+  line-height: 1.5;
+}
+
+/* Consistent question-label hierarchy on the schedule screen.
+   The page heading remains larger; date field labels remain subordinate. */
+.mobile-med-wizard .med-schedule__dayparts > .med-schedule__section-label,
+.mobile-med-wizard .med-schedule__duration > .med-schedule__section-label {
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  line-height: 1.32 !important;
+  color: #103f2b !important;
+}
+.mobile-med-wizard .med-schedule__field {
+  font-size: clamp(15px, 3.9vw, 17px) !important;
+  line-height: 1.4 !important;
+}
+.mobile-med-wizard .med-schedule__section-label small {
+  font-size: 15px !important;
+}
+
+/* Give exported stop summaries readable line spacing and some breathing room
+   between the colored pace pill and the compact details toggle. */
+.review-export .review-export__intro p,
+.review-export .review-export__pace-intro {
+  line-height: 1.55;
+}
+.review-export .review-export__stop-summary {
+  gap: 5px !important;
+}
+.review-export .review-export__stop-summary > strong {
+  line-height: 1.36 !important;
+}
+.review-export .review-export__stop-summary > span {
+  line-height: 1.5 !important;
+}
+.review-export .review-export__stop-pace {
+  line-height: 1.38 !important;
+  margin-top: 7px !important;
+  margin-bottom: 5px !important;
+}
+.review-export .review-export__stop-toggle {
+  margin: 8px 13px 3px !important;
+}
+
+/* Mobile-only geometry: match the comfortable setup spacing on the route
+   planning screen, without changing the route screen itself. */
+@media screen and (max-width: 700px) {
+  /* Medications' progress should begin around the same vertical position as
+     the route wizard progress, after the phone camera/status-bar safe inset. */
+  /* The medication wizard now shares the trip wizard inset via the final
+     canonical navigation/layout stylesheet. Keep this old inset only for the
+     separate saved-medication overview, which has no progress bar. */
+  body .app-layout:not(.app-layout--home) .workspace > .content:has(.medication-saved-overview) {
+    padding-top: calc(72px + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  /* Home's greeting and its artwork move together, leaving the same top
+     breathing space rather than starting directly under the screen edge. */
+  body .app-layout--home .further-landing__frame {
+    padding-top: calc(70px + env(safe-area-inset-top, 0px)) !important;
+  }
+  body .app-layout--home .further-landing__intro {
+    margin-top: 0 !important;
+  }
+
+  /* The home footer is the canonical three-icon + clickable-logo layout.
+     Override the older v53 non-home rule that hid the logo on other pages. */
+  
+  
+  
+  
+}
+
+@media print {
+  .review-export .review-export__stop-toggle { display: none !important; }
+}

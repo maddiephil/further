@@ -1,0 +1,101 @@
+/* Further v53: compact two-tone logo, full-width icon-only mobile nav,
+   and restored v49.1 transition. Imported after v52 so earlier overrides
+   cannot squeeze the bottom navigation. */
+
+/* Wordmark SVG contains orange compass and dark-green outlined FURTHER text.
+   Make the wordmark smaller than the page headings without sacrificing its
+   clickable 44px minimum target. */
+.sidebar .brand.further-logo-button {
+  width:fit-content!important;
+  max-width:calc(100% - 8px)!important;
+  min-height:44px!important;
+  height:auto!important;
+  margin:0 0 43px 0!important;
+  padding:5px 9px!important;
+  border-radius:10px!important;
+  background:#fff!important; /* contrast for the dark-green lettering */
+}
+.sidebar .brand.further-logo-button .brand-logo-image {
+  width:min(100%,156px)!important;
+  max-width:156px!important;
+  max-height:35px!important;
+  height:auto!important;
+}
+.workspace .mobile-brand.further-logo-button img.mobile-brand-logo {
+  width:clamp(115px,33vw,148px)!important;
+  max-height:34px!important;
+  height:auto!important;
+}
+.further-landing__brand.further-logo-button img {
+  width:clamp(125px,34vw,150px)!important;
+  max-height:34px!important;
+  height:auto!important;
+}
+.travel-wizard-topbar .travel-home-logo.further-logo-button img {
+  width:clamp(115px,32vw,146px)!important;
+  max-height:34px!important;
+  height:auto!important;
+}
+
+/* At narrow tablet widths, move the logo into the page header because the
+   82px side rail cannot show the complete outlined wordmark readably. */
+@media (min-width:701px) and (max-width:980px) {
+  .sidebar .brand.further-logo-button {display:none!important;}
+  .workspace .mobile-brand.further-logo-button {
+    display:inline-flex!important;
+    min-height:44px!important;
+  }
+  .workspace .topbar {justify-content:flex-start;gap:20px;}
+}
+
+/* Bottom nav is a proper full-bleed fixed four-column bar on phones and small
+   tablets. Crucially, the brand is NOT a sibling inside the nav anymore:
+   v51's .sidebar .brand !important had overridden the older hide rule. */
+@media (max-width:700px) {
+  .app-layout:not(.app-layout--home) {
+    display:block!important;
+  }
+  
+  
+  
+  
+  
+  
+  
+  /* Covers medication onboarding, route setup, badges, and Review/Export:
+     the bottom buttons won't disappear behind the fixed navigation bar. */
+  .app-layout:not(.app-layout--home) .workspace .content {
+    padding-bottom:calc(112px + env(safe-area-inset-bottom))!important;
+  }
+  .app-layout:not(.app-layout--home) .workspace {
+    min-width:0!important;
+    width:100%!important;
+  }
+  .app-layout:not(.app-layout--home) .workspace .topbar {
+    display:flex!important;
+    min-height:62px;
+  }
+  .app-layout:not(.app-layout--home) .workspace .topbar .mobile-brand.further-logo-button {
+    display:inline-flex!important;
+  }
+  .app-layout:not(.app-layout--home) .workspace--travel .travel-wizard {
+    padding-bottom:calc(98px + env(safe-area-inset-bottom));
+  }
+  /* The wizard's own top logo is redundant when the global bar is visible. */
+  .app-layout--travel .travel-wizard-topbar .travel-home-logo.further-logo-button {
+    display:none!important;
+  }
+}
+
+@media print {
+  .app-layout > .sidebar {display:none!important;}
+}
+
+/* v55 — Use the same translucent yellow-green selection fill for medication
+   access tiles (e.g. Enbrel Access) as the active bottom navigation item.
+   Keep the badge artwork, text, and dark-green borders fully opaque. */
+.travel-page--medications .travel-medication-row,
+.travel-page--medications .travel-medication-row:hover,
+.travel-page--medications .travel-medication-row:focus-visible {
+  background-color: var(--further-selected-lime, rgb(212 223 37 / 50%)) !important;
+}

@@ -1,0 +1,824 @@
+/* ================================================================
+   FURTHER — BADGE BUILDER (v9.3)
+   ================================================================
+   This stylesheet is imported AFTER styles.css and mobile-onboarding.css.
+   It overrides the earlier color-only badge editor's presentation without
+   changing the rest of the medication or travel setup screens.
+   ================================================================ */
+
+/* 01. Medication badge used throughout the application --------------- */
+.med-badge,
+.med-badge--large,
+.med-badge--small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.med-badge {
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+}
+
+.med-badge--small {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+}
+
+.med-badge--large {
+  width: 168px;
+  height: 168px;
+  flex: 0 0 168px;
+}
+
+/* Prevent the old shield pseudo-element from appearing. */
+.med-badge::before,
+.med-badge > span {
+  display: none;
+}
+
+.med-badge__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.med-badge__shell-fill {
+  fill: #ffffff;
+  stroke: none;
+}
+
+.med-badge__shell-stroke {
+  fill: none;
+  stroke: #264b39;
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+}
+
+/* 02. Builder layout -------------------------------------------------- */
+.badge-maker {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.badge-builder-panel {
+  display: grid;
+  gap: 26px;
+  min-width: 0;
+  width: 100%;
+}
+
+.badge-preview-card {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 18px 0 10px;
+  background: #ffffff;
+  border: 0;
+}
+
+.badge-preview-card__text {
+  display: grid;
+  text-align: center;
+  gap: 0;
+}
+
+.badge-preview-card__text span {
+  font-size: 12px;
+  color: #6b7d72;
+}
+
+.badge-builder-controls,
+.badge-field-block {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.badge-field-block {
+  gap: 12px;
+}
+
+.badge-field-block__header {
+  display: flex;
+  align-items: center;
+}
+
+.badge-field-block .field-label {
+  color: #264b39;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 03. Clickable color circles (no surrounding box or hex labels) ------ */
+.badge-color-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 440px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.badge-color-swatch {
+  display: block;
+  width: min(100%, 50px);
+  aspect-ratio: 1;
+  height: auto;
+  min-height: 40px;
+  min-width: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--swatch-color);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.badge-color-swatch:hover {
+  transform: scale(1.05);
+}
+
+.badge-color-swatch.is-selected {
+  box-shadow: 0 0 0 2px #264b39,
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.badge-color-swatch:focus-visible,
+.badge-toggle:focus-visible,
+.badge-builder-footer button:focus-visible {
+  outline: 3px solid #de5935;
+  outline-offset: 3px;
+}
+
+/* 04. Filled / outline selection -------------------------------------- */
+.badge-toggle-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid #a3bca9;
+  border-radius: 12px;
+}
+
+.badge-toggle {
+  min-height: 46px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #264b39;
+  cursor: pointer;
+}
+
+.badge-toggle + .badge-toggle {
+  border-left: 1px solid #a3bca9;
+}
+
+.badge-toggle.is-selected {
+  background: #edf4df;
+}
+
+/* 05. Compact sliders, matching the trip's miles-per-day control ------ */
+.badge-slider-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.badge-slider {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.badge-slider__label {
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: left;
+  color: #264b39;
+}
+
+.badge-slider__value {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 800;
+  text-align: center;
+  color: #264b39;
+}
+
+.badge-slider input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 10px;
+  min-height: 10px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  margin: 10px 0;
+  background: linear-gradient(
+    to right,
+    #b7d46d 0%,
+    #b7d46d var(--range-progress),
+    #434846 var(--range-progress),
+    #434846 100%
+  );
+  cursor: pointer;
+}
+
+.badge-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: #b7d46d;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.badge-slider input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: #b7d46d;
+}
+
+.badge-slider input[type="range"]:focus-visible {
+  outline: 3px solid #de5935;
+  outline-offset: 6px;
+}
+
+.badge-builder-footer {
+  display: flex;
+  margin-top: 4px;
+}
+
+/* 06. Mobile onboarding ---------------------------------------------- */
+@media (max-width: 600px) {
+  .wizard-badge-builder {
+    display: grid;
+    justify-items: stretch;
+    gap: 16px;
+    padding: 4px 0 16px;
+  }
+
+  .wizard-badge-builder .badge-builder-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    width: 100%;
+  }
+
+  .wizard-badge-builder .med-badge--large {
+    width: 180px;
+    height: 180px;
+    flex: 0 0 180px;
+  }
+
+  .wizard-badge-builder .badge-color-picker {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* 07. Desktop medication editor --------------------------------------- */
+@media (min-width: 760px) {
+  .badge-maker {
+    padding: 20px;
+  }
+
+  .badge-builder-panel {
+    grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .badge-slider-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-color-swatch {
+    transition: none;
+  }
+}
+
+/* ================================================================
+   FURTHER — COMPACT MOBILE BADGE EDITOR (v9.4)
+
+   This section intentionally comes last. It keeps the live preview
+   visible while a person scrolls through controls, and reduces the
+   visual footprint without shrinking readable text below 16px.
+   ================================================================ */
+
+@media (max-width: 600px) {
+  /* Provide room for the editor, like the focused travel wizard. */
+  .app-layout--badge-edit .sidebar {
+    display: none;
+  }
+
+  .app-layout--badge-edit .content {
+    padding: 12px 20px 24px;
+  }
+
+  .mobile-med-wizard--badge form {
+    min-height: auto;
+  }
+
+  .mobile-med-wizard--badge .wizard-header {
+    padding: 2px 0 12px;
+  }
+
+  .mobile-med-wizard--badge .wizard-progress {
+    margin: 9px 0 17px;
+  }
+
+  .mobile-med-wizard--badge .wizard-header h2 {
+    font-size: clamp(26px, 7vw, 30px);
+    line-height: 1.15;
+    margin-bottom: 5px;
+  }
+
+  .mobile-med-wizard--badge .wizard-header p {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .mobile-med-wizard--badge .wizard-eyebrow,
+  .mobile-med-wizard--badge .wizard-counter {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .mobile-med-wizard--badge .wizard-badge-builder {
+    padding: 0;
+    gap: 8px;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel {
+    /* Stacking context for the sticky badge preview. */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+  }
+
+  .mobile-med-wizard--badge .badge-preview-card {
+    position: sticky;
+    top: 4px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 98px;
+    padding: 7px 12px;
+    background: #ffffff;
+    border: 1px solid #e4ece2;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgb(38 75 57 / 7%);
+  }
+
+  .mobile-med-wizard--badge .med-badge--large {
+    width: 86px;
+    height: 86px;
+    flex: 0 0 86px;
+  }
+
+  .mobile-med-wizard--badge .badge-preview-card__text {
+    text-align: left;
+  }
+
+  .mobile-med-wizard--badge .badge-preview-card__text span {
+    color: #617466;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-controls {
+    gap: 12px;
+  }
+
+  .mobile-med-wizard--badge .badge-field-block {
+    gap: 7px;
+  }
+
+  .mobile-med-wizard--badge .badge-field-block .field-label {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  /* Keep all six colors in one row, with accessible touch areas. */
+  .mobile-med-wizard--badge .badge-color-picker {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px;
+    max-width: none;
+  }
+
+  .mobile-med-wizard--badge .badge-color-swatch {
+    width: min(100%, 44px);
+    min-height: 42px;
+    aspect-ratio: 1;
+    justify-self: center;
+  }
+
+  .mobile-med-wizard--badge .badge-toggle {
+    min-height: 44px;
+    padding: 7px 12px;
+    font-size: 16px;
+  }
+
+  .mobile-med-wizard--badge .badge-slider-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .mobile-med-wizard--badge .badge-slider {
+    display: grid;
+    gap: 2px;
+    padding: 0;
+  }
+
+  .mobile-med-wizard--badge .badge-slider__label {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .mobile-med-wizard--badge .badge-slider__value {
+    font-size: 23px;
+    line-height: 1.12;
+  }
+
+  .mobile-med-wizard--badge .badge-slider input[type="range"] {
+    /* Keep the visual track slim, but the touch region 44px high. */
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    background-size: 100% 10px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-footer {
+    margin-top: 0;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-footer .btn {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .mobile-med-wizard--badge .mobile-field-hint {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .mobile-med-wizard--badge .wizard-actions {
+    padding: 14px 0 10px;
+    margin-top: 0;
+  }
+
+  .mobile-med-wizard--badge .wizard-back,
+  .mobile-med-wizard--badge .wizard-next {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mobile-med-wizard--badge .badge-preview-card {
+    min-height: 84px;
+  }
+
+  .mobile-med-wizard--badge .med-badge--large {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+  }
+}
+
+/* ================================================================
+   v9.5 — Mobile badge editor: Figma reference layout
+   ---------------------------------------------------------------
+   Only the badge step is changed. The rest of medication onboarding
+   and the desktop editor retain their existing layouts.
+   ================================================================ */
+@media (max-width: 600px) {
+  /* The reference has its own back arrow and flower, not the app bar. */
+  .app-layout--badge-edit .topbar,
+  .app-layout--badge-edit .sidebar {
+    display: none;
+  }
+
+  .app-layout--badge-edit .content {
+    width: 100%;
+    max-width: 540px;
+    margin-inline: auto;
+    padding: 18px 24px 22px;
+  }
+
+  .mobile-med-wizard--badge form {
+    min-height: calc(100dvh - 40px);
+  }
+
+  .badge-screen-header {
+    display: grid;
+    gap: 18px;
+    padding: 0 0 8px;
+  }
+
+  .badge-screen-header__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 46px;
+  }
+
+  .badge-screen-back {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #101710;
+    cursor: pointer;
+  }
+
+  .badge-screen-back:focus-visible {
+    outline: 3px solid #de5935;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  .badge-screen-logo {
+    color: #ff694b;
+    flex: 0 0 auto;
+    margin-right: 2px;
+  }
+
+  .badge-screen-header h2 {
+    margin: 0;
+    font: 800 clamp(26px, 7.3vw, 33px)/1.12 Manrope, Arial, sans-serif;
+    letter-spacing: -0.8px;
+    color: #101710;
+  }
+
+  .mobile-med-wizard--badge .wizard-badge-builder {
+    padding: 0;
+    gap: 0;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  /* The badge floats in white space, rather than in a bordered card. */
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-preview-card {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 158px;
+    padding: 7px 0 12px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .med-badge--large {
+    width: 148px;
+    height: 148px;
+    flex: 0 0 148px;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-builder-controls {
+    display: grid;
+    gap: 14px;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-field-block {
+    gap: 0;
+  }
+
+  /* Six circular swatches with no surrounding frame or color codes. */
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-color-picker {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-color-swatch {
+    display: block;
+    width: min(100%, 48px);
+    min-height: 44px;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    padding: 0;
+  }
+
+  /* Separate radio-style choices, like the supplied prototype. */
+  .mobile-med-wizard--badge .badge-radio-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: clamp(14px, 5vw, 30px);
+    min-height: 48px;
+    margin-top: 2px;
+  }
+
+  .mobile-med-wizard--badge .badge-radio-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #131313;
+    font: 500 17px/1.2 Manrope, Arial, sans-serif;
+    cursor: pointer;
+  }
+
+  .mobile-med-wizard--badge .badge-radio-indicator {
+    box-sizing: border-box;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border: 1.5px solid #161616;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .mobile-med-wizard--badge .badge-radio-option.is-selected .badge-radio-indicator {
+    border: 2px solid #264b39;
+    background: #417ec6;
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+
+  .mobile-med-wizard--badge .badge-radio-option:focus-visible {
+    border-radius: 8px;
+    outline: 3px solid #de5935;
+    outline-offset: 3px;
+  }
+
+  /* Stack each label, centered number, and slim slider. */
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-slider-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-slider {
+    display: grid;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    margin: 0;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-slider__label {
+    color: #111;
+    text-align: left;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-slider__value {
+    color: #111;
+    text-align: center;
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 500;
+    padding: 0;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-slider input[type="range"] {
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+    background: linear-gradient(#d6d6d6, #d6d6d6) center / 100% 5px no-repeat;
+    accent-color: #a3c449;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-slider input[type="range"]::-webkit-slider-thumb {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #a3c449;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-slider input[type="range"]::-moz-range-thumb {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #a3c449;
+  }
+
+  /* One centered Next button; the back action lives at the top. */
+  .mobile-med-wizard--badge .wizard-actions {
+    justify-content: center;
+    padding: 14px 0 max(18px, env(safe-area-inset-bottom));
+    margin-top: auto;
+  }
+
+  .mobile-med-wizard--badge .wizard-next {
+    min-width: 45%;
+    min-height: 50px;
+    padding: 10px 28px;
+    border: 1.5px solid #264b39;
+    border-radius: 12px;
+    color: #111;
+    background: #fff;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .mobile-med-wizard--badge .wizard-next svg {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .mobile-med-wizard--badge .badge-builder-panel--reference .med-badge--large {
+    width: 126px;
+    height: 126px;
+    flex-basis: 126px;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-preview-card {
+    min-height: 136px;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-color-swatch {
+    width: min(100%, 44px);
+  }
+}
+
+/* Keep all six swatches circular even on narrow 320px phones. */
+@media (max-width: 360px) {
+  .app-layout--badge-edit .content {
+    padding-inline: 14px;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-color-picker {
+    gap: 4px;
+  }
+
+  .mobile-med-wizard--badge .badge-builder-panel--reference .badge-color-swatch {
+    width: min(100%, 44px);
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}

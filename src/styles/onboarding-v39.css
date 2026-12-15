@@ -1,0 +1,108 @@
+/* Further v39 — consolidated mobile badge selection, route preview and export.
+   Keep this import AFTER v38 so earlier onboarding rules remain undisturbed. */
+
+/* Exactly two rows of four badge options (the final option is blank artwork). */
+.mobile-med-wizard--badge .svg-badge-picker__gallery,
+.svg-badge-picker .svg-badge-picker__gallery {
+  display:grid !important;
+  grid-template-rows:repeat(2,auto);
+  width:min(100%,430px) !important;
+  gap:2px !important;
+  margin:3px auto 0 !important;
+}
+.mobile-med-wizard--badge .svg-badge-picker__row,
+.svg-badge-picker .svg-badge-picker__row {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  justify-items:center;
+  align-items:center;
+  gap:clamp(1px,1vw,8px) !important;
+  height:clamp(65px,20vw,86px) !important;
+}
+.mobile-med-wizard--badge .svg-badge-picker__choice,
+.mobile-med-wizard--badge .svg-badge-picker__choice[aria-pressed="true"],
+.svg-badge-picker .svg-badge-picker__choice,
+.svg-badge-picker .svg-badge-picker__choice[aria-pressed="true"] {
+  width:100% !important;
+  max-width:92px !important;
+  height:clamp(65px,20vw,86px) !important;
+  min-width:0 !important;
+  min-height:44px !important;
+  flex:auto !important;
+}
+/* Keep original Illustrator badge icons legible inside the touch areas. */
+.svg-badge-picker .svg-badge-picker__choice img {max-width:none !important; width:148% !important;height:148% !important;}
+.mobile-med-wizard--badge .wizard-actions {margin-top:2px !important; padding-top:7px !important;}
+
+/* Route page — start/end controls first, then summary, then the map.
+   Markers stay non-interactive; the user edits route using the dropdowns. */
+.pct-route-selector > .pct-route-fields {order:0 !important;}
+.pct-route-selector > .pct-route-summary {order:1 !important; margin:0 0 3px !important;}
+.pct-route-selector > .pct-route-map-stage {order:2 !important;}
+.pct-route-static-pin__name {
+  font-size:clamp(14px,3.7vw,19px) !important;
+  line-height:1.15 !important;
+  max-width:clamp(120px,30vw,205px) !important;
+  font-weight:800 !important;
+  padding:7px 10px !important;
+}
+/* The JSX clamps marker centers at least 50px from either map edge, so
+   both marker and adjacent label remain visible at the terminus. */
+
+/* Modal headings use the loaded Dunbar Tall Extra Bold kit. */
+.guided-planner .guided-help-dialog #guided-help-title,
+.guided-planner .guided-help-dialog #guided-finished-title {
+  font-family:"dunbar-tall","Arial Black",sans-serif !important;
+  font-weight:800 !important;
+  letter-spacing:-.035em;
+  line-height:1.02;
+}
+
+/* Access stops + pacing are one scrollable section; the remaining details
+   are short accessible disclosures near the bottom of the page. */
+.review-export__access-pace .review-export__card-heading {margin-bottom:9px;}
+.review-export__access-pace .review-export__pace-intro {
+  margin:0 0 15px;
+  font-size:15px;
+  line-height:1.48;
+  color:#3d6049;
+}
+.review-export__stop summary {min-height:64px;}
+.review-export__stop-summary {display:grid;gap:4px;min-width:0;}
+.review-export__stop-medication {font-weight:800;color:#274c39;}
+.review-export__stop-pace {
+  display:block;justify-self:start;margin-top:3px;
+  background:#edf3e4;color:#274c39;
+  border-radius:8px;padding:6px 10px;
+  font:750 14px/1.3 "DM Sans",Arial,sans-serif;
+}
+.review-export__stop-pace.is-above-plan,
+.review-export__pace-detail .is-above-plan {color:#a53d24;background:#fff0e9;}
+.review-export__pace-detail {
+  display:grid;gap:4px;padding:12px;
+  border:1px solid #d5e4d2;border-radius:9px;background:#f6f9f1;
+  font-size:15px;line-height:1.4;
+}
+.review-export__pace-detail strong {font-size:16px;}
+.review-export__disclosure {padding:0 !important;overflow:visible;}
+.review-export__disclosure > summary {
+  display:flex;align-items:center;gap:11px;
+  min-height:70px;padding:16px 20px;cursor:pointer;list-style:none;
+}
+.review-export__disclosure > summary::-webkit-details-marker {display:none;}
+.review-export__disclosure > summary svg {color:#296345;flex:0 0 auto;}
+.review-export__disclosure > summary h2 {flex:1;margin:0;font:750 21px/1.2 "DM Sans",Arial,sans-serif;}
+.review-export__disclosure > summary::after {content:"+";font:700 28px/1 "DM Sans",sans-serif;}
+.review-export__disclosure[open] > summary::after {content:"−";}
+.review-export__disclosure-body {padding:0 20px 18px;}
+.review-export__edit-inline {display:block;margin:0 0 5px auto;background:transparent;border:0;color:#266641;text-decoration:underline;font:700 15px "DM Sans",sans-serif;cursor:pointer;min-height:36px;}
+@media(max-width:420px){
+ .review-export__disclosure > summary{padding:14px 16px;}
+ .review-export__disclosure-body{padding:0 16px 16px;}
+ .review-export__access-pace .review-export__card-heading h2{font-size:19px;}
+}
+@media print{
+ .review-export__disclosure {break-inside:avoid;}
+ .review-export__disclosure > summary::after{display:none;}
+ .review-export__disclosure-body{display:block !important;}
+}

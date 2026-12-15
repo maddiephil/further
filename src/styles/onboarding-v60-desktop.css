@@ -1,0 +1,363 @@
+/* Further v60 — desktop-only workspace refinement.
+   Mobile and small tablet rules are intentionally unchanged. */
+@media screen and (min-width: 1024px) {
+  :root {
+    --further-desktop-body: 16px;
+    --further-desktop-heading: clamp(34px, 3.1vw, 43px);
+  }
+
+  /* Shared application shell: one wordmark in the top bar, never on the green
+     sidebar. Keep the sidebar's three destination buttons easily scannable. */
+  body .app-layout:not(.app-layout--home) > .sidebar,
+  body .app-layout--home > .sidebar {
+    display: flex !important;
+    width: 264px !important;
+    flex: 0 0 264px !important;
+    min-width: 264px !important;
+    padding: 46px 19px 28px !important;
+    background: #073a26 !important;
+  }
+  body .app-layout > .sidebar > .brand.further-logo-button,
+  body .app-layout > .sidebar > .sidebar-section-title,
+  body .app-layout > .sidebar .sidebar-quote {
+    display: none !important;
+  }
+  body .app-layout > .sidebar > .side-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  body .app-layout > .sidebar > .side-nav > .side-link {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 56px !important;
+    padding: 14px 17px !important;
+    gap: 14px !important;
+    border-radius: 10px !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+  }
+  body .app-layout > .sidebar > .side-nav > .side-link .side-link-label {
+    display: inline !important;
+    font-size: inherit !important;
+    white-space: normal;
+  }
+  body .app-layout > .sidebar > .side-nav > .side-link .side-link-icon svg {
+    width: 23px !important;
+    height: 23px !important;
+  }
+  body .app-layout > .sidebar > .sidebar-bottom {
+    margin-top: auto !important;
+  }
+  body .app-layout > .sidebar > .sidebar-stat {
+    margin: 0;
+  }
+  body .app-layout .workspace {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  body .app-layout .workspace > .topbar {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    min-height: 76px !important;
+    padding: 0 clamp(26px, 3.1vw, 52px) !important;
+  }
+  body .app-layout .workspace .topbar .mobile-brand.further-logo-button {
+    display: inline-flex !important;
+    grid-column: 1;
+    justify-self: start;
+    width: max-content;
+    min-height: 44px;
+  }
+  body .app-layout .workspace .topbar .topbar-breadcrumbs {
+    grid-column: 2;
+    justify-self: center;
+  }
+  /* The prototype disclosure was useful in development but does not belong
+     in the finished desktop interface. */
+  body .app-layout .workspace .topbar .topbar-meta {
+    display: none !important;
+  }
+  body .app-layout .workspace > .content {
+    max-width: 1480px !important;
+    padding: 35px clamp(26px, 3.3vw, 54px) 60px !important;
+    font-size: var(--further-desktop-body) !important;
+    line-height: 1.5;
+  }
+
+  /* Stable desktop typography: legible, but not mobile-scale oversized labels.
+     This leaves pill labels, data, and the underlying functional UI untouched. */
+  body .app-layout .mobile-med-wizard .wizard-header h2,
+  body .app-layout .travel-wizard .travel-title,
+  body .app-layout .review-export .review-export__intro h1,
+  body .app-layout .medication-saved-overview h1 {
+    font-size: var(--further-desktop-heading) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.025em !important;
+  }
+  body .app-layout .mobile-med-wizard .wizard-header > p,
+  body .app-layout .travel-page > p,
+  body .app-layout .review-export .review-export__intro > p {
+    font-size: 17px !important;
+    line-height: 1.45 !important;
+  }
+  body .app-layout :is(.mobile-field label, .med-schedule__section-label,
+      .travel-field label, .pct-route-fields label, .insurance-profile-field label,
+      .guided-planner label) {
+    font-size: clamp(16px, 1.25vw, 19px) !important;
+    line-height: 1.35 !important;
+  }
+  body .app-layout :is(.mobile-field input, .mobile-field select,
+      .travel-field input, .travel-field select, .pct-route-fields select,
+      .insurance-profile-field input, .insurance-profile-field select) {
+    font-size: 17px !important;
+    line-height: 1.35 !important;
+  }
+  body .app-layout .guided-planner h2 {
+    font-size: clamp(25px, 2.2vw, 33px) !important;
+    line-height: 1.17 !important;
+  }
+  body .app-layout .guided-planner h3 {
+    font-size: clamp(20px, 1.55vw, 25px) !important;
+    line-height: 1.24 !important;
+  }
+
+  /* DESKTOP HOME: keep the three original clickable SVG stickers, but lay them
+     out in one loosely overlapping horizontal composition on a pale lime sheet. */
+  body .app-layout--home {
+    display: flex !important;
+    background: rgb(212 223 37 / 16%) !important;
+  }
+  body .app-layout--home > .sidebar {
+    position: sticky !important;
+  }
+  body .app-layout--home > .workspace {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  body .app-layout--home .workspace > .topbar {
+    display: grid !important;
+  }
+  body .app-layout--home .workspace > .content,
+  body .app-layout--home .further-landing {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: calc(100vh - 76px) !important;
+    background: transparent !important;
+  }
+  body .app-layout--home .workspace > .content {
+    padding: 0 !important;
+  }
+  body .app-layout--home .further-landing__frame {
+    box-sizing: border-box;
+    min-height: calc(100vh - 76px) !important;
+    width: 100% !important;
+    max-width: 1160px !important;
+    margin: 0 auto !important;
+    padding: clamp(35px, 5vh, 62px) clamp(24px, 4vw, 54px) 50px !important;
+  }
+  body .app-layout--home .further-landing__brand { display: none !important; }
+  body .app-layout--home .further-landing__intro {
+    width: 100% !important;
+    max-width: 980px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+  body .app-layout--home .further-landing__intro h1 {
+    font-size: clamp(38px, 3.3vw, 49px) !important;
+    line-height: 1.06 !important;
+    margin-bottom: 14px !important;
+    color: #103f2b !important;
+  }
+  body .app-layout--home .further-landing__intro p {
+    font-size: clamp(18px, 1.55vw, 23px) !important;
+    line-height: 1.36 !important;
+    color: #103f2b !important;
+  }
+  body .app-layout--home .further-landing__artwork {
+    position: relative !important;
+    display: block !important;
+    width: min(100%, 1060px) !important;
+    max-width: 1060px !important;
+    aspect-ratio: 1040 / 430 !important;
+    margin: clamp(35px, 5vh, 63px) auto 0 !important;
+    transform: none !important;
+  }
+  body .app-layout--home .further-landing__sticker--medications,
+  body .app-layout--home .further-landing__action--medications {
+    width: 42% !important;
+    left: 0% !important;
+    top: 11% !important;
+  }
+  body .app-layout--home .further-landing__sticker--trip,
+  body .app-layout--home .further-landing__action--trip {
+    width: 31% !important;
+    left: 34% !important;
+    top: 17% !important;
+  }
+  body .app-layout--home .further-landing__sticker--access,
+  body .app-layout--home .further-landing__action--access {
+    width: 39% !important;
+    left: 61% !important;
+    top: 17% !important;
+  }
+  body .app-layout--home .further-landing__triangle {
+    top: 12%; right: 52%;
+  }
+
+  /* DESKTOP BADGE: stable large preview on the left, palette and inverse
+     controls on the right. Mobile still uses the compact stacked carousel. */
+  body .app-layout .mobile-med-flow:has(.mobile-med-wizard--badge),
+  body .app-layout .mobile-med-wizard--badge,
+  body .app-layout .mobile-med-wizard--badge .wizard-panel {
+    width: 100% !important;
+    max-width: 1000px !important;
+  }
+  body .app-layout .mobile-med-wizard--badge .wizard-badge-builder {
+    width: 100% !important;
+  }
+  body .app-layout .mobile-med-wizard--badge .svg-badge-picker {
+    display: grid !important;
+    grid-template-columns: minmax(345px, 1.1fr) minmax(275px, .9fr) !important;
+    grid-template-rows: auto auto auto !important;
+    align-items: center !important;
+    justify-items: stretch !important;
+    column-gap: clamp(24px, 4vw, 76px) !important;
+    row-gap: 10px !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+  }
+  body .app-layout .mobile-med-wizard--badge .svg-badge-picker > .svg-badge-picker__carousel {
+    grid-column: 1 !important;
+    grid-row: 1 / span 3 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0 !important;
+    grid-template-columns: 46px minmax(0, 1fr) 46px !important;
+  }
+  body .app-layout .mobile-med-wizard--badge .svg-badge-picker__carousel .svg-badge-picker__hero {
+    height: 285px !important;
+    max-height: 285px !important;
+    max-width: 340px !important;
+  }
+  body .app-layout .mobile-med-wizard--badge .svg-badge-picker__carousel .med-badge--anchored {
+    max-width: 340px !important;
+  }
+  body .app-layout .mobile-med-wizard--badge .svg-badge-picker > .svg-badge-picker__palette {
+    grid-column: 2 !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    margin: 0 0 12px !important;
+  }
+  body .app-layout .mobile-med-wizard--badge .svg-badge-picker > .svg-badge-picker__palette:nth-child(2) {grid-row:1 !important;}
+  body .app-layout .mobile-med-wizard--badge .svg-badge-picker > .svg-badge-picker__palette:nth-child(3) {grid-row:2 !important;}
+  body .app-layout .mobile-med-wizard--badge .svg-badge-picker > .svg-badge-picker__inverse-group {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    margin: 2px 0 !important;
+    justify-self: start !important;
+  }
+
+  /* DESKTOP ROUTE: map left, Start/End selectors right, with the route
+     summary above. The DOM remains accessible and unchanged for mobile. */
+  body .app-layout--travel .travel-page--route .pct-route-selector {
+    display: grid !important;
+    grid-template-columns: minmax(340px, 1.12fr) minmax(260px, .88fr) !important;
+    gap: 20px clamp(24px, 3.5vw, 55px) !important;
+    width: 100% !important;
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    align-items: start !important;
+  }
+  body .app-layout--travel .travel-page--route .pct-route-selector > .pct-route-summary {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+  }
+  body .app-layout--travel .travel-page--route .pct-route-selector > .pct-route-selector__fields-before-map {
+    display: contents !important;
+  }
+  body .app-layout--travel .travel-page--route .pct-route-selector .pct-route-map-stage {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    display: block !important;
+    order: initial !important;
+    width: 100% !important;
+  }
+  body .app-layout--travel .travel-page--route .pct-route-selector .pct-route-map {
+    width: min(100%, 470px) !important;
+    max-width: 470px !important;
+    aspect-ratio: 1580 / 2236.12 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto 0 0 !important;
+  }
+  body .app-layout--travel .travel-page--route .pct-route-selector .pct-route-fields {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    align-content: start !important;
+    gap: 22px !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  body .app-layout--travel .travel-page--route .pct-route-selector .pct-route-fields select {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    font-size: 17px !important;
+  }
+
+  /* DESKTOP MEDICATION ACCESS: keep map and details in side-by-side columns.
+     Existing interactive map selection and navigation remain functional. */
+  body .app-layout .access-mobile-flow,
+  body .app-layout .access-map-direct,
+  body .app-layout .guided-planner {
+    width: 100% !important;
+    max-width: 1260px !important;
+  }
+  body .app-layout .guided-planner .guided-desktop-map-layout,
+  body .app-layout .guided-planner .guided-desktop-detail-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.18fr) minmax(310px, .82fr) !important;
+    gap: clamp(24px, 3vw, 44px) !important;
+    align-items: start !important;
+  }
+  body .app-layout .guided-planner .guided-desktop-map-layout > .guided-map-frame--full,
+  body .app-layout .guided-planner .guided-desktop-detail-layout > .guided-map-frame--local {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  body .app-layout .guided-planner .guided-desktop-map-layout > .guided-map-side,
+  body .app-layout .guided-planner .guided-desktop-detail-layout > .guided-detail-info {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+  }
+  body .app-layout .guided-planner .guided-desktop-detail-layout .guided-option-card {
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+  }
+}
+
+/* Intermediate widths: preserve the functional stacked layout until both
+   desktop columns can fit without overlapping or clipping form fields. */
+@media screen and (min-width: 701px) and (max-width: 1023px) {
+  body .app-layout .topbar .topbar-meta { display: none !important; }
+}

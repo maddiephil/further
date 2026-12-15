@@ -1,0 +1,54 @@
+/* Further v30 — accessibility, full-map guidance, and responsive source artwork. */
+:root { --further-blue:#256485; --further-forest:#103f2b; }
+
+/* New original user-provided SVG replaces the previous flower everywhere. */
+.sidebar .brand {appearance:none;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;}
+.sidebar .brand:focus-visible,.mobile-brand:focus-visible{outline:3px solid #ff6545;outline-offset:4px;border-radius:7px;}
+.sidebar .brand-logo-image{display:block;width:42px;height:43px;object-fit:contain;flex:0 0 42px;}
+.workspace .mobile-brand{appearance:none;border:0;background:transparent;padding:3px 0;cursor:pointer;display:flex;gap:13px;align-items:center;text-align:left;color:#103f2b;}
+.workspace .mobile-brand-logo{display:block;width:35px;height:36px;flex:0 0 35px;object-fit:contain;}
+.workspace .mobile-brand strong{font-family:"DM Sans",Arial,sans-serif;font-size:24px;line-height:1;font-weight:800;}
+.further-landing .further-landing__intro h1,.further-landing .further-landing__intro p{color:#103f2b!important;}
+
+/* Edit links must appear after the details they edit, not before them. */
+.mobile-med-wizard .wizard-review-section .wizard-review-edit{margin:3px 16px 14px auto;display:block;min-height:44px;padding:10px 12px;}
+
+/* Blue sides, rather than showing green beyond the exported PCT panel. */
+.pct-route-map{background:var(--further-blue)!important;}
+.pct-route-map__canvas{width:min(49%,169px)!important;max-width:100%!important;}
+@media(max-width:600px){.pct-route-map{height:390px!important;}.pct-route-map__canvas{width:min(49%,170px)!important;}}
+.pct-route-map svg{max-height:100%;}
+
+/* Full map: keep a blue surround visible around the raster, preserve path coordinates. */
+.guided-planner .guided-map-frame--full{background:var(--further-blue)!important;max-width:min(100%,480px);margin:10px auto 14px;overflow:hidden;}
+.guided-planner .guided-svg:not(.guided-svg--local){background:var(--further-blue);}
+.guided-planner > h2{font-family:"dunbar-tall","Arial Black",sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:-.027em;}
+.guided-planner .guided-progress{font-family:"DM Sans",Arial,sans-serif;font-size:16px;margin:2px 0 8px;}
+/* Picker substitutes for impractically small pins. At least 48x48px for touch. */
+.guided-stop-picker{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center;border:1.5px solid #9ab99f;border-radius:15px;padding:9px 10px;margin:9px 0 10px;background:white;}
+.guided-stop-picker__arrow{min-width:52px;min-height:54px;display:grid;place-items:center;font:600 36px/1 "DM Sans",Arial,sans-serif;border:1.5px solid #25533b;border-radius:11px;background:#fff;color:#103f2b;cursor:pointer;touch-action:manipulation;}
+.guided-stop-picker__info{display:grid;min-width:0;gap:3px;text-align:center;font:500 15px/1.3 "DM Sans",Arial,sans-serif;overflow-wrap:anywhere;}
+.guided-stop-picker__info strong{color:#103f2b;font-size:16px;}
+.guided-stop-picker__info span{font-size:15px;color:#516c5d;}
+.guided-stop-picker__jump{grid-column:1/-1;border:1.5px solid #a1bba9;background:#fff;color:#103f2b;border-radius:9px;min-height:45px;width:100%;padding:8px 10px;font:650 16px/1.3 "DM Sans",Arial,sans-serif;}
+.guided-planner .guided-stop-picker__open{grid-column:1/-1;width:100%;min-height:54px;margin:2px 0 0;font-family:"DM Sans",Arial,sans-serif;font-weight:750;font-size:17px;}
+.guided-map-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch;margin:15px 0 20px;}
+.guided-map-footer > .guided-primary,.guided-map-footer > .guided-outline{display:flex;width:100%;min-width:0;min-height:54px;margin:0!important;font-family:"dunbar-tall","Arial Black",sans-serif!important;font-weight:800!important;font-size:18px;}
+.guided-planner .guided-option-card{margin:9px auto 9px;}
+.guided-planner .guided-detail-actions{margin-top:10px;}
+.guided-help-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(10,37,25,.55);display:grid;place-items:center;padding:20px;}
+.guided-help-dialog{max-width:450px;width:100%;border:2px solid #649171;border-radius:22px;background:#fff;color:#103f2b;padding:24px 22px;box-shadow:0 15px 50px #102f2650;font-family:"DM Sans",Arial,sans-serif;}
+.guided-planner .guided-help-dialog h3{font-family:"dunbar-tall","Arial Black",sans-serif!important;font-size:clamp(28px,7vw,36px);font-weight:800;line-height:1.05;margin:0 0 17px;}
+.guided-planner .guided-help-dialog p{font-size:17px;line-height:1.45;margin:12px 0;}
+.guided-help-dialog .guided-primary{min-height:58px;margin-top:22px;font-family:"DM Sans",Arial,sans-serif;}
+.review-export__stop summary strong{font-family:"DM Sans",Arial,sans-serif;font-size:17px;line-height:1.4;}
+@media(max-width:420px){
+ .guided-planner .guided-map-frame--full{max-width:100%;}
+ .guided-stop-picker{grid-template-columns:48px minmax(0,1fr) 48px;gap:6px;padding:8px;}
+ .guided-stop-picker__arrow{min-height:52px;min-width:48px;}
+}
+
+/* Trip wizard has its own topbar when the global bar is hidden. */
+.travel-wizard-topbar .travel-home-logo{appearance:none;display:grid;place-items:center;padding:4px;border:0;background:transparent;cursor:pointer;min-width:52px;min-height:52px;}
+.travel-wizard-topbar .travel-home-logo img{display:block;width:38px;height:39px;object-fit:contain;}
+.travel-wizard-topbar .travel-home-logo:focus-visible{outline:3px solid #ff6545;outline-offset:2px;border-radius:6px;}

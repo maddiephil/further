@@ -1,0 +1,148 @@
+/* Further v40 — targeted refinements, loaded last. Existing responsive tokens
+   and user data are unchanged. */
+
+/* Seven Illustrator badge designs: four across, then three staggered midway
+   between the top row's centers. Keep 44px+ clickable areas. */
+.svg-badge-picker .svg-badge-picker__gallery,
+.mobile-med-wizard--badge .svg-badge-picker__gallery {
+  justify-items:center !important;
+}
+.svg-badge-picker .svg-badge-picker__row:nth-child(1),
+.mobile-med-wizard--badge .svg-badge-picker__row:nth-child(1) {
+  width:100% !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+}
+.svg-badge-picker .svg-badge-picker__row:nth-child(2),
+.mobile-med-wizard--badge .svg-badge-picker__row:nth-child(2) {
+  width:75% !important;
+  margin-inline:auto !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+}
+/* The inverse switch is deliberately uncaptioned, but its checkbox has an
+   accessible name and focus outline. */
+.svg-badge-picker .svg-badge-picker__inverse-row,
+.mobile-med-wizard--badge .svg-badge-picker__inverse-row {
+  justify-content:flex-start !important;
+  align-self:flex-start !important;
+  margin:0 0 5px !important;
+  padding:0 !important;
+  min-height:35px;
+}
+.svg-badge-picker .svg-badge-picker__palette,
+.mobile-med-wizard--badge .svg-badge-picker__palette {
+  margin:0 auto 7px !important;
+}
+.svg-badge-picker .svg-badge-picker__colors {margin:0 !important;}
+.svg-badge-picker .svg-badge-picker__gallery {margin-top:2px !important;}
+/* A little breathing room after the second row without increasing page height. */
+.mobile-med-wizard--badge .wizard-panel {padding-bottom:0 !important;}
+
+/* Route summary appears before the two location fields and the map. */
+.pct-route-selector > .pct-route-summary {order:0 !important; margin:0 0 4px !important;}
+.pct-route-selector > .pct-route-fields {order:1 !important;}
+.pct-route-selector > .pct-route-map-stage {order:2 !important;}
+
+/* Every wizard screen with NEXT also gets an aligned BACK on the left. */
+.travel-wizard .travel-bottom-actions {
+  display:flex !important;
+  width:100%;
+  justify-content:space-between !important;
+  align-items:center;
+  gap:12px;
+}
+.travel-wizard .travel-bottom-back {
+  flex:0 1 auto;
+  min-width:clamp(100px,29vw,160px);
+  min-height:50px;
+  margin-right:auto;
+  border:2px solid #48775c;
+  color:#103f2b;
+  background:#fff;
+  font-weight:800;
+}
+.travel-wizard .travel-next {
+  flex:0 0 auto;
+  min-width:clamp(112px,35vw,175px);
+  margin-left:auto !important;
+}
+.mobile-med-wizard .wizard-actions,
+.guided-planner .guided-map-footer {
+  display:flex !important;
+  justify-content:space-between !important;
+  align-items:stretch !important;
+  gap:12px;
+}
+.mobile-med-wizard .wizard-actions .wizard-back {margin-right:auto !important;}
+.mobile-med-wizard .wizard-actions .wizard-next {margin-left:auto !important;}
+.guided-planner .guided-map-footer > .guided-outline {margin-right:auto !important;flex:1 1 0;}
+.guided-planner .guided-map-footer > .guided-primary {margin-left:auto !important;flex:1 1 0;}
+
+/* Popup header typography across the whole guided planner. */
+.guided-planner .guided-help-dialog h3,
+.guided-planner .guided-help-dialog h2 {
+  font-family: var(--further-display-font) !important;
+  font-weight:800 !important;
+  letter-spacing:-.045em !important;
+  line-height:1.05 !important;
+}
+.guided-planner .guided-completion-actions {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:12px;
+}
+.guided-planner .guided-completion-actions button {
+  min-width:0 !important;
+  width:100% !important;
+  min-height:58px !important;
+  height:100% !important;
+  margin:0 !important;
+  font-size:clamp(15px,4vw,18px) !important;
+  overflow-wrap:normal;
+}
+
+/* Keep the checkpoint detail screen from bouncing when stop names, notices,
+   or one-vs-many option controls change. No text is clipped or hidden. */
+.guided-planner:has(> .guided-detail-top) .guided-detail-top {
+  min-height:clamp(74px,14vw,94px);
+  align-items:flex-start;
+}
+.guided-planner .guided-leg-notice {
+  box-sizing:border-box;
+  min-height:66px !important;
+  margin:0 0 9px !important;
+  display:flex;
+  align-items:center;
+}
+.guided-planner .guided-leg-notice--empty {
+  background:transparent !important;
+  color:transparent !important;
+  visibility:hidden;
+}
+.guided-planner .guided-option-card {
+  box-sizing:border-box;
+  min-height:clamp(285px,40vw,328px);
+  grid-template-rows: minmax(50px,auto) auto auto auto 1fr;
+  align-content:start;
+  margin:8px auto 8px !important;
+}
+.guided-planner .guided-option-nav,
+.guided-planner .guided-option-nav--empty {
+  min-height:52px;
+  align-items:center;
+}
+.guided-planner .guided-detail-actions {
+  margin-top:12px !important;
+  margin-bottom:20px !important;
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+}
+.guided-planner .guided-detail-actions > button {
+  width:100% !important;
+  min-height:58px;
+  margin:0 !important;
+}
+@media(max-width:380px){
+  .travel-wizard .travel-bottom-actions {gap:9px;}
+  .guided-planner .guided-option-card {min-height:295px;}
+}

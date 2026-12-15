@@ -1,0 +1,146 @@
+/* Further v41 — compact badge carousel, insurance typeahead and clear navigation.
+   Loaded last; older version sheets remain installed for compatibility. */
+
+/* Badge designs live in the main preview. No gallery buttons below the swatches. */
+.mobile-med-wizard--badge .svg-badge-picker,
+.svg-badge-picker { width:100%; gap:0; }
+.svg-badge-picker__carousel {
+  width:min(100%,520px);margin:0 auto 5px;
+  display:grid;grid-template-columns:minmax(48px,1fr) minmax(0,260px) minmax(48px,1fr);
+  align-items:center;gap:4px;
+}
+.svg-badge-picker__carousel-arrow {
+  border:0;background:transparent;color:#102f20;cursor:pointer;
+  display:grid;place-items:center;font:700 clamp(42px,10vw,66px)/1 Arial,sans-serif;
+  width:100%;height:70px;min-height:48px;max-width:88px;margin:auto;
+  -webkit-tap-highlight-color:transparent;
+}
+.svg-badge-picker__carousel-arrow:focus-visible {outline:3px solid #145c87;border-radius:8px;}
+.mobile-med-wizard--badge .svg-badge-picker__hero,
+.svg-badge-picker__carousel .svg-badge-picker__hero {
+  width:100% !important;height:clamp(185px,36vh,240px) !important;
+  margin:0 !important;padding:0 !important;min-height:0 !important;
+}
+.mobile-med-wizard--badge .svg-badge-picker__hero .med-badge--large,
+.svg-badge-picker__carousel .svg-badge-picker__hero .med-badge--large {
+  height:100% !important;width:100% !important;max-width:260px !important;
+  margin:0 auto !important;
+}
+.svg-badge-picker__gallery {display:none !important;}
+.mobile-med-wizard--badge .svg-badge-picker__palette,
+.svg-badge-picker .svg-badge-picker__palette {margin:0 auto 4px !important;}
+.svg-badge-picker__inverse-group {width:min(100%,380px);margin:6px auto 0;align-self:stretch;display:grid;justify-items:start;gap:3px;}
+.svg-badge-picker__inverse-caption {color:#274c39;font:750 15px/1.2 "DM Sans",Arial,sans-serif;}
+.svg-badge-picker .svg-badge-picker__inverse-row,
+.mobile-med-wizard--badge .svg-badge-picker__inverse-row {
+  margin:0 !important;width:max-content !important;min-height:34px;align-self:flex-start;
+}
+@media(max-width:390px){
+  .mobile-med-wizard--badge .svg-badge-picker__hero,
+  .svg-badge-picker__carousel .svg-badge-picker__hero {height:clamp(158px,29vh,208px) !important;}
+  .svg-badge-picker__carousel{grid-template-columns:48px minmax(0,1fr) 48px;gap:0;}
+}
+
+/* The start state is a nav-root, not a backward step. Next stays right aligned. */
+.mobile-med-wizard .wizard-actions:has(> .wizard-next:first-child),
+.travel-wizard .travel-bottom-actions:has(> .travel-next:first-child){justify-content:flex-end !important;}
+.mobile-med-wizard .wizard-actions .wizard-next,
+.travel-wizard .travel-bottom-actions .travel-next {margin-left:auto !important;}
+
+/* Route: keep the full trail proportional while adding ocean on the left.
+   Adjust both the viewBox and CSS ratio together (1370 / 2236.12). */
+.pct-route-selector .pct-route-map,
+.travel-page--route .pct-route-selector .pct-route-map {
+  background:#256485 !important;
+  width:min(100%,clamp(220px,58vw,314px)) !important;
+  height:auto !important;max-width:314px !important;
+  aspect-ratio:1370 / 2236.12 !important;
+  max-height:none !important;
+  border-radius:14px;
+}
+.pct-route-selector .pct-route-map__canvas,
+.pct-route-selector .pct-route-map__canvas svg {background:#256485 !important;}
+.pct-route-selector > .pct-route-summary {order:0 !important;}
+.pct-route-selector > .pct-route-fields {order:1 !important;}
+.pct-route-selector > .pct-route-map-stage {order:2 !important;}
+@media(min-width:760px){
+  .pct-route-selector .pct-route-map,
+  .travel-page--route .pct-route-selector .pct-route-map {width:min(100%,350px) !important;max-width:350px !important;}
+}
+
+/* Inline manual medication type only when the exact catalog version is absent. */
+.wizard-fallback-type {width:100%;margin:10px 0;border:1px solid #b9d0bb;border-radius:10px;padding:11px 13px;}
+.wizard-fallback-type summary {cursor:pointer;font-weight:750;color:#274c39;}
+.wizard-fallback-type__grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;}
+.wizard-fallback-type__grid .wizard-choice{min-width:0;min-height:46px;font-size:14px;padding:8px 10px;}
+
+/* Insurance company autocomplete remains a native editable text field. */
+.insurance-profile-autocomplete {position:relative;}
+.insurance-profile-suggestions {
+  position:absolute;top:calc(100% - 2px);left:0;right:0;z-index:30;
+  list-style:none;margin:0;padding:4px;background:#fff;border:1.5px solid #91b29d;
+  border-radius:10px;max-height:240px;overflow:auto;box-shadow:0 10px 22px #16352222;
+}
+.insurance-profile-suggestions li {margin:0;padding:0;}
+.insurance-profile-suggestions button {
+  width:100%;padding:10px 12px;text-align:left;border:0;background:#fff;color:#274c39;
+  font:700 15px/1.3 "DM Sans",Arial,sans-serif;cursor:pointer;
+}
+.insurance-profile-suggestions button:hover,.insurance-profile-suggestions button:focus-visible{background:#edf3e5;}
+.insurance-profile-suggestions small {display:block;margin-top:2px;font-size:12px;color:#637967;font-weight:500;}
+.insurance-profile-hint{font-size:12px;color:#597060;line-height:1.4;}
+.insurance-exact-plan {border:1px solid #bad0bd;border-radius:10px;padding:10px 12px;color:#274c39;}
+.insurance-exact-plan summary {font-weight:750;font-size:15px;cursor:pointer;}
+.insurance-exact-plan p {margin:8px 0;font-size:13px;line-height:1.45;color:#526c5c;}
+.insurance-exact-plan label {display:block;margin:8px 0 6px;font-weight:700;font-size:14px;}
+.insurance-exact-plan__lookup {display:flex;gap:7px;align-items:stretch;flex-wrap:wrap;}
+.insurance-exact-plan__lookup input {flex:1 1 175px;min-width:0;min-height:45px;padding:8px;border:1px solid #9dbba4;border-radius:9px;font-size:16px;}
+.insurance-exact-plan__lookup button {flex:0 0 auto;background:#103f2b;color:white;border:0;border-radius:9px;padding:8px 12px;min-height:44px;cursor:pointer;}
+.insurance-exact-plan__lookup button:disabled {opacity:.5;cursor:not-allowed;}
+
+/* Consistent option-card geometry without a stretched mile banner. */
+.guided-planner .guided-option-card,
+.guided-planner .guided-desktop-detail-layout .guided-option-card {
+  display:flex !important;flex-direction:column !important;align-items:stretch;
+  min-height:230px !important;height:auto !important;
+  grid-template-rows:none !important;
+  gap:7px !important;padding:14px 16px !important;margin:6px auto !important;
+}
+.guided-planner .guided-option-nav {min-height:52px !important;margin:0 0 2px !important;}
+.guided-planner .guided-option-card h3,
+.guided-planner .guided-option-card p {margin:0 !important;}
+.guided-planner .guided-distance {
+  flex:0 0 auto !important;min-height:0 !important;
+  margin:2px 0 !important;padding:9px 12px !important;
+  line-height:1.25;
+}
+.guided-planner .guided-option-nav button:disabled {opacity:.3;cursor:not-allowed;background:#edf0ea;color:#758678;border-color:#acb7ae;}
+.guided-planner .guided-option-coverage {font-size:13px !important;font-weight:500 !important;line-height:1.3 !important;color:#60766a !important;margin:3px 0 0 !important;}
+.guided-planner .guided-detail-actions {margin:8px 0 14px !important;}
+.guided-planner .guided-leg-notice{margin-bottom:5px !important;}
+@media(min-width:1000px){
+  .guided-planner .guided-desktop-detail-layout .guided-option-card{min-height:250px !important;}
+}
+
+/* Export accordions: same compact disclosure language as medication review. */
+.review-export .review-export__disclosure {border:1.5px solid #a3bda7 !important;border-radius:13px !important;overflow:hidden !important;}
+.review-export .review-export__disclosure > summary {
+  min-height:59px !important;padding:12px 16px !important;
+  color:#274c39;font-size:18px;gap:11px;
+}
+.review-export .review-export__disclosure > summary h2 {
+  font-family:"DM Sans",Arial,sans-serif !important;font-weight:800 !important;
+  font-size:clamp(16px,4vw,19px) !important;line-height:1.2;
+}
+.review-export .review-export__disclosure > summary::after{font-size:24px;}
+.review-export .review-export__disclosure-body{padding:3px 16px 15px !important;}
+
+/* Header font consistency for any guided dialog and medication wizard dialog. */
+.guided-help-dialog h2, .guided-help-dialog h3,
+.guided-planner .guided-help-dialog h2, .guided-planner .guided-help-dialog h3,
+.wizard-dialog h2, .wizard-dialog h3 {
+  font-family: var(--further-display-font) !important;
+  font-style:normal !important;font-weight:800 !important;letter-spacing:-.045em !important;
+}
+/* Keep the reserved notice strip, but avoid a large blank gap before the map. */
+.guided-planner .guided-leg-notice {min-height:42px !important;padding:7px 11px !important;}

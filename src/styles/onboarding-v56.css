@@ -1,0 +1,65 @@
+/* Further v56 — responsive footer brand + icon navigation.
+ * On phone/small tablet layouts, the shared Further wordmark belongs in the
+ * bottom bar to the LEFT of the four navigation icons. The bar is shared by
+ * Home and all other pages; redundant top wordmarks are hidden. The desktop
+ * left sidebar is unchanged.
+ */
+@media screen and (max-width: 700px) {
+  /* Keep one continuous content column across Home, trip, and medication flows. */
+  body .app-layout,
+  body .app-layout.app-layout--home,
+  body .app-layout.app-layout--travel {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Show the navigation shell even on Home (which historically hid it). */
+  
+
+  /* The sidebar's existing click handler goes Home; keep it accessible and
+     sized as a tap target, but avoid the oversized logo that compressed nav. */
+  
+  
+
+  
+
+  /* Four equal, unsquished icon targets on the right. The label text remains
+     available via App.jsx's aria-label/title on every nav button. */
+  
+  
+  
+  
+  
+
+  /* The footer is now the only place the wordmark appears on mobile. Hide the
+     app header (whose only mobile content was the redundant logo), the Home
+     logo, and the trip wizard's duplicate logo; preserve its Back control. */
+  body .app-layout .workspace > .topbar,
+  body .app-layout:not(.app-layout--home) .workspace > .topbar {
+    display: none !important;
+  }
+  body .further-landing .further-landing__brand.further-logo-button,
+  body .app-layout--home .further-landing__brand {
+    display: none !important;
+  }
+  body .app-layout--travel .travel-wizard-topbar .travel-home-logo.further-logo-button {
+    display: none !important;
+  }
+  body .app-layout .workspace {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  /* Account for the fixed footer and iOS home indicator on all pages. */
+  body .app-layout:not(.app-layout--home) .workspace .content {
+    padding-bottom: calc(116px + env(safe-area-inset-bottom)) !important;
+  }
+  body .app-layout--home .further-landing__frame {
+    padding-bottom: calc(122px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+@media print {
+  body .app-layout > .sidebar { display: none !important; }
+}

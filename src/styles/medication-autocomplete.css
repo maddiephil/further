@@ -1,0 +1,91 @@
+/* ===========================================================
+   FURTHER — MEDICATION NAME AUTOCOMPLETE
+   ===========================================================
+   Each suggestion displays the EXACT reviewed name users can save.
+   Brand and generic names are separate options in the same dropdown.
+   This stylesheet works with both desktop and mobile onboarding.
+*/
+
+.medication-autocomplete {
+  position: relative;
+  min-width: 0;
+}
+
+.medication-autocomplete > label {
+  display: block;
+  margin-bottom: 9px;
+  font-weight: 700;
+}
+
+.medication-autocomplete__anchor {
+  position: relative;
+}
+
+.medication-autocomplete__anchor > input {
+  width: 100%;
+}
+
+/* Results sit directly under the input. */
+.medication-autocomplete__list {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  left: 0;
+  z-index: 100;
+
+  max-height: 248px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+
+  list-style: none;
+  background: #fff;
+  border: 1px solid #afc6b4;
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgb(7 53 31 / 12%);
+}
+
+.medication-autocomplete__list li + li {
+  border-top: 1px solid #edf1ed;
+}
+
+.medication-autocomplete__list button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 11px 12px;
+
+  text-align: left;
+  color: #173b29;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+
+.medication-autocomplete__list button:hover,
+.medication-autocomplete__list button.is-highlighted {
+  background: #edf4df;
+}
+
+.medication-autocomplete__list strong {
+  font-size: 15px;
+}
+
+.medication-autocomplete__list small {
+  font-size: 12px;
+  color: #526a5a;
+}
+
+.medication-autocomplete > .mobile-field-hint {
+  margin: 9px 0 0;
+  font-size: 12px;
+  color: #63776d;
+}
+
+.medication-autocomplete__empty {
+  padding: 10px 4px 0;
+  font-size: 12px;
+  color: #526a5a;
+}

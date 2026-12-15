@@ -1,0 +1,77 @@
+/* Further v13: four short mobile pages instead of one giant access page. */
+.access-mobile-flow { display: none; }
+.access-wizard { --focus-color: #de5935; display: grid; gap: 17px; color: #173c28; min-width: 0; }
+.access-wizard-top { display: flex; justify-content: space-between; align-items: center; }
+.access-wizard-top button { border: none; background: none; display: flex; align-items: center; gap: 10px; color: #173c28; min-height: 44px; font-size: 16px; font-weight: 700; }
+.access-wizard-top > svg { color: #de5935; }
+.access-wizard-progress { display: flex; justify-content: space-between; gap: 12px; letter-spacing: .08em; color: #617466; font-size: 14px; font-weight: 800; }
+.access-wizard-progress-bar { height: 6px; background: #e7eee0; border-radius: 8px; overflow: hidden; }
+.access-wizard-progress-bar span { display: block; height: 100%; background: #618442; border-radius: inherit; }
+.access-wizard h1 { margin: 4px 0 0; font-size: clamp(28px, 7vw, 36px); line-height: 1.18; letter-spacing: -.03em; }
+.access-wizard h1:focus { outline: none; }
+.access-wizard-page { display: grid; gap: 19px; align-content: start; }
+.access-wizard-page > p { font-size: 16px; line-height: 1.55; color: #51685a; margin: 0; }
+.access-wizard-label { font-size: 16px; font-weight: 750; margin-bottom: -10px; }
+.access-wizard-page > select { width: 100%; min-height: 51px; padding: 12px; border: 1px solid #9cb89f; border-radius: 12px; background: #fff; color: #264b39; font-size: 16px; }
+.access-wizard-card { display: grid; gap: 11px; padding: 19px; background: #f3f7ed; border: 1px solid #c2d3c1; border-radius: 16px; }
+.access-wizard-card h2 { font-size: 23px; line-height: 1.28; margin: 0; }
+.access-wizard-card p { margin: 0; line-height: 1.5; font-size: 16px; }
+.access-wizard-card svg { color: #618442; }
+.access-wizard-details { padding: 14px; border: 1px solid #ccd9cd; border-radius: 14px; }
+.access-wizard-details summary { font-size: 16px; font-weight: 750; cursor: pointer; }
+.access-wizard-details .insurance-coverage-check { max-width: 100%; }
+.access-wizard-note { padding: 12px 0; font-size: 16px; line-height: 1.5; color: #52695b; }
+.access-wizard-actions { display: flex; justify-content: flex-end; padding-bottom: 10px; }
+.access-wizard-next { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; min-width: 165px; padding: 12px 18px; border: 0; background: #07351f; color: #fff; border-radius: 12px; font-size: 17px; font-weight: 750; }
+.access-wizard-stop-list { display: grid; gap: 10px; }
+.access-wizard-stop { display: flex; gap: 12px; padding: 14px; border: 1px solid #c9dac9; border-radius: 12px; align-items: flex-start; }
+.access-wizard-stop > svg { flex: 0 0 auto; color: #618442; }
+.access-wizard-stop div { display: grid; gap: 5px; }
+.access-wizard-stop strong { font-size: 18px; }
+.access-wizard-stop span { font-size: 16px; line-height: 1.45; color: #536a5d; }
+@media (max-width: 700px) {
+  .access-mobile-flow { display: block; }
+  .access-desktop-details { display: none; }
+  .access-mobile-flow .content { padding: 0; }
+  .access-wizard-page--map .pct-planner-head { display: none; }
+  .pct-access-planner--compact { gap: 14px; }
+  .pct-access-planner--compact .pct-map-stage,
+  .pct-access-planner--compact .pct-map-stage .map-surface,
+  .pct-access-planner--compact .pct-map-stage .map-placeholder { min-height: 490px; height: 490px; }
+  .pct-access-planner--compact .pct-map-card { top: 42%; max-height: 80%; }
+  .pct-access-planner--compact .pct-method-note { font-size: 16px; line-height: 1.5; }
+  .pct-access-planner--compact .pct-safety-note { display: none; }
+  .pct-access-planner--compact .pct-window-tools label { font-size: 16px; }
+  .pct-access-planner--compact .pct-window-tools input,
+  .pct-access-planner--compact .pct-window-tools select { font-size: 16px; min-height: 50px; }
+  .pct-access-planner--compact .pct-card-steps,
+  .pct-access-planner--compact .pct-type-line,
+  .pct-access-planner--compact .pct-name,
+  .pct-access-planner--compact .pct-map-card p,
+  .pct-access-planner--compact .pct-select-stop,
+  .pct-access-planner--compact .pct-review-note,
+  .pct-access-planner--compact .pct-map-precision { font-size: 16px; }
+  .pct-more-results { border-top: 1px solid #d3e1d2; padding: 12px 0; }
+  .pct-more-results > summary { cursor: pointer; font-weight: 750; font-size: 16px; }
+  .pct-more-results > .pct-browse-header { margin-top: 16px; }
+  .pct-access-planner--compact .pct-access-list strong,
+  .pct-access-planner--compact .pct-access-list span,
+  .pct-access-planner--compact .pct-access-search input,
+  .pct-access-planner--compact .pct-show-all { font-size: 16px; }
+}
+@media (max-width: 700px) {
+  /* Editable copy, not microprint. Eyebrows and status metadata may be smaller. */
+  .access-wizard .further-coverage p,
+  .access-wizard .further-coverage label,
+  .access-wizard .further-coverage input,
+  .access-wizard .further-coverage select,
+  .access-wizard .further-coverage button,
+  .access-wizard .further-coverage__result strong { font-size: 16px; line-height: 1.45; }
+  .access-wizard .further-coverage input,
+  .access-wizard .further-coverage select,
+  .access-wizard .further-coverage button { min-height: 44px; }
+  .pct-access-planner--compact .pct-map-card .pct-type-line { flex-wrap: wrap; }
+  .pct-access-planner--compact .pct-map-card h3 { font-size: 21px; }
+  .pct-access-planner--compact .pct-map-card .pct-name,
+  .pct-access-planner--compact .pct-map-card .pct-review-note { font-size: 16px; }
+}

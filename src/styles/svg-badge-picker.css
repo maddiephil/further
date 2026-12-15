@@ -1,0 +1,181 @@
+/* =====================================================================
+   FURTHER · SVG BADGE PICKER
+   Seven original SVG illustrations, no visible selected-state decorations.
+
+   IMPORTANT: We keep aria-pressed for accessible state, and a focus-visible
+   outline for keyboard navigation. Mouse/touch selection never adds a ring,
+   square, checkmark, or colored gallery tile.
+   ===================================================================== */
+
+.svg-badge-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  gap: 0;
+}
+
+.svg-badge-picker__hero {
+  width: 100%;
+  min-height: 198px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg-badge-picker__hero .med-badge--large {
+  width: 298px;
+  height: 220px;
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.svg-badge-picker .med-badge__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.svg-badge-picker__colors {
+  width: 100%;
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  align-items: center;
+  margin: 5px 0 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.svg-badge-picker__swatch {
+  width: 46px;
+  height: 46px;
+  flex: 0 1 46px;
+  min-width: 0;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--badge-option-color);
+  cursor: pointer;
+  box-shadow: none;
+  outline: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.svg-badge-picker__gallery {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 0;
+}
+
+.svg-badge-picker__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+}
+
+.svg-badge-picker__choice,
+.svg-badge-picker__choice[aria-pressed="true"],
+.svg-badge-picker__choice:hover {
+  width: min(29vw, 112px);
+  height: 100px;
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.svg-badge-picker__choice::before,
+.svg-badge-picker__choice::after {
+  content: none !important;
+}
+
+.svg-badge-picker__choice img {
+  width: 141%;
+  height: 141%;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* An outline appears only for keyboard users. Clicking never produces it. */
+.svg-badge-picker__swatch:focus-visible,
+.svg-badge-picker__choice:focus-visible {
+  outline: 3px solid #a0bc62;
+  outline-offset: 2px;
+  border-radius: 7px;
+}
+
+/* Keep the badge page typography and Back / Next styling from the
+   shared mobile wizard. Only the content layout below is adjusted. */
+@media (max-width: 600px) {
+  .mobile-med-wizard--badge .wizard-badge-builder {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .mobile-med-wizard--badge .svg-badge-picker {
+    width: 100%;
+  }
+
+  .mobile-med-wizard--badge .wizard-panel {
+    flex: 0 0 auto;
+  }
+
+  .mobile-med-wizard--badge .svg-badge-picker__hero {
+    min-height: 190px;
+  }
+
+  .mobile-med-wizard--badge .svg-badge-picker__gallery {
+    margin-top: 3px;
+  }
+
+  .mobile-med-wizard--badge .wizard-actions {
+    padding-top: 12px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 370px) {
+  .svg-badge-picker__colors { gap: 6px; }
+  .svg-badge-picker__swatch { width: 43px; height: 43px; flex-basis: 43px; }
+  .svg-badge-picker__row { gap: 2px; }
+  .svg-badge-picker__choice { width: 30vw; }
+}
+
+/* Shorter phones retain usable touch targets; the page can scroll. */
+@media (max-height: 780px) and (max-width: 600px) {
+  .svg-badge-picker__hero { min-height: 158px !important; }
+  .svg-badge-picker__hero .med-badge--large { height: 174px; width: 238px; }
+  .svg-badge-picker__choice,
+  .svg-badge-picker__choice[aria-pressed="true"] { height: 86px; }
+}
+
+@media (min-width: 760px) {
+  .badge-maker .svg-badge-picker {
+    max-width: 450px;
+    margin-inline: auto;
+  }
+}

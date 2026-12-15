@@ -1,0 +1,73 @@
+/* Further v38 — route dropdowns only, uninterrupted stop progression and trip nav.
+ * Imported after every older route override; do not modify base design tokens. */
+.travel-wizard:has(.travel-page--route) .travel-title {margin-bottom:11px !important;}
+.travel-wizard:has(.travel-page--route) .travel-progress-rail {margin-bottom:13px !important;}
+.travel-page--route {gap:12px !important;}
+.pct-route-selector,.travel-page--route .pct-route-selector {
+  display:flex !important;flex-direction:column !important;gap:11px !important;
+  align-items:stretch !important;
+}
+.pct-route-selector > .pct-route-summary {order:0;gap:2px !important;margin:0 0 4px !important;}
+.pct-route-selector > .pct-route-fields {order:1;}
+.pct-route-selector > .pct-route-map-stage {order:2 !important;}
+.pct-route-selector .pct-route-fields,.travel-page--route .pct-route-selector .pct-route-fields {
+  display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:clamp(10px,2.8vw,20px) !important;width:100% !important;max-width:680px;
+  margin:0 auto !important;
+}
+.pct-route-selector .pct-route-fields label {display:grid;gap:7px !important;min-width:0;
+  font:750 clamp(16px,3.9vw,21px)/1.2 "DM Sans",Arial,sans-serif !important;color:#274c39;}
+.pct-route-selector .pct-route-fields select {
+  appearance:auto;display:block;height:clamp(56px,11.6vw,67px) !important;
+  min-height:56px !important;font-size:clamp(15px,3.55vw,19px) !important;
+  font-family:"DM Sans",Arial,sans-serif !important;line-height:1.2 !important;
+  font-weight:750 !important;padding:7px 10px !important;
+  border:2px solid #96b59e !important;border-radius:12px !important;
+  background:#fff !important;color:#103f2b !important;
+}
+.pct-route-selector .pct-route-map,.travel-page--route .pct-route-selector .pct-route-map {
+  max-width:610px !important;width:100% !important;aspect-ratio:1100 / 2236.12 !important;
+  height:auto !important;min-height:0 !important;background:#c7d96e !important;
+}
+.pct-route-selector .pct-route-map__canvas {position:relative !important;}
+.pct-route-selector .pct-route-map__canvas > svg {height:100% !important;width:100% !important;display:block;}
+.pct-route-static-pin {position:absolute;z-index:2;width:0;height:0;pointer-events:none;}
+.pct-route-static-pin__dot {
+  position:absolute;display:grid;place-items:center;left:0;top:0;transform:translate(-50%,-50%);
+  width:clamp(42px,8.4vw,56px);height:clamp(42px,8.4vw,56px);
+  border-radius:50%;color:white;font:800 clamp(17px,4vw,23px)/1 "DM Sans",Arial,sans-serif;
+  box-shadow:0 2px 6px #122e253d;
+}
+.pct-route-static-pin--start .pct-route-static-pin__dot {background:#274c39;}
+.pct-route-static-pin--end .pct-route-static-pin__dot {background:#de5935;}
+.pct-route-static-pin__name {
+  position:absolute;display:block;left:clamp(25px,5vw,36px);top:50%;transform:translateY(-50%);
+  padding:5px 8px;max-width:clamp(106px,23vw,165px);
+  background:#fffffff2;border:1px solid #9abb9f;border-radius:7px;
+  color:#274c39;font:750 clamp(11px,2.4vw,15px)/1.15 "DM Sans",Arial,sans-serif;
+  overflow-wrap:break-word;white-space:normal;
+}
+.pct-route-static-pin--right .pct-route-static-pin__name {left:auto;right:clamp(25px,5vw,36px);}
+.pct-route-selector .pct-route-help,.pct-route-map-overlay,.pct-route-handle{display:none !important;}
+/* In the medication overview, return the normal mobile bottom navigation. */
+@media(max-width:600px) {
+  .app-layout--trip-overview .sidebar {display:block !important;}
+  .app-layout--trip-overview .content {padding-bottom:calc(112px + env(safe-area-inset-bottom)) !important;}
+  .app-layout--trip-overview .travel-wizard {min-height:0 !important;padding-bottom:12px;}
+}
+/* Local medication choices keep the map and card in the same place when
+ * stepping to the next need. The Full Map button is always an explicit exit. */
+.guided-leg-notice {font:750 16px/1.35 "DM Sans",Arial,sans-serif;
+  color:#274c39;background:#ebf3df;padding:11px 13px;border-radius:9px;margin:5px 0 12px;}
+.guided-completion-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;}
+.guided-completion-actions button {min-width:0;width:100%;min-height:54px;margin:0;font-size:16px;}
+@media(max-width:375px) {.guided-completion-actions {grid-template-columns:1fr;}}
+/* Estimated pace between dated medication access points, also added to exports. */
+.review-export__pace-intro {margin:0 0 13px;color:#526a59;line-height:1.5;}
+.review-export__pace-legs {display:grid;gap:9px;}
+.review-export__pace-leg {display:grid;gap:4px;padding:12px 14px;border:1px solid #bdd0b9;border-radius:10px;}
+.review-export__pace-leg strong {font-size:16px;overflow-wrap:anywhere;}
+.review-export__pace-leg span {font-size:14px;color:#53695b;}
+.review-export__pace-leg b {font-size:17px;color:#274c39;}
+.review-export__pace-leg b.is-above-plan {color:#b64927;}
+.review-export__pace-note {font-size:14px;margin:12px 0 0;color:#5c6e5d;}

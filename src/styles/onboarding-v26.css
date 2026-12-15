@@ -1,0 +1,65 @@
+/* Further v26 — concise guided screens across mobile and desktop. */
+.mobile-med-wizard .wizard-topline,
+.travel-wizard .travel-progress,
+.access-wizard .access-wizard-progress { display: none !important; }
+
+/* Keep the single progress bar, without decorative labels and step numbers. */
+.mobile-med-wizard .wizard-progress { margin-top: 0; }
+.travel-wizard .travel-progress-rail { margin-top: 18px; }
+.access-wizard .access-wizard-progress-bar { margin-top: 0; }
+
+/* Show exact formulation immediately after selecting a catalog medication name. */
+.mobile-med-wizard .wizard-name-formulation { display: grid; gap: 22px; }
+.mobile-med-wizard .wizard-name-formulation .med-product-field { display: grid; gap: 10px; padding: 0; }
+.mobile-med-wizard .wizard-name-formulation .med-product-field label { font: 700 17px/1.25 "DM Sans", sans-serif; color: #123e2a; }
+.mobile-med-wizard .wizard-name-formulation .med-product-field select { font: 500 16px/1.3 "DM Sans", sans-serif; min-height: 54px; border-radius: 12px; }
+.mobile-med-wizard .wizard-name-formulation .med-formulation-skip { font: 500 16px/1.4 "DM Sans", sans-serif; }
+.mobile-med-wizard .wizard-name-formulation .med-formulation-skip input { accent-color: #264b39; width: 20px; height: 20px; }
+.mobile-med-wizard .medication-autocomplete__empty { display: none; }
+
+/* Large uppercase Dunbar Tall headings, with body and labels in Dunbar Text. */
+.mobile-med-wizard .wizard-header h2,
+.access-wizard h1 { font-family: "dunbar-tall", "Arial Black", Impact, sans-serif !important; font-weight: 800 !important; text-transform: uppercase; letter-spacing: -0.025em; }
+.mobile-med-wizard .wizard-header > p { font-family: "DM Sans", sans-serif; font-size: 18px; line-height: 1.4; }
+.mobile-med-wizard .mobile-field label { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 16px; }
+
+/* Navigation consistent with the Home-page display typography. */
+.mobile-med-wizard .wizard-actions .wizard-back,
+.mobile-med-wizard .wizard-actions .wizard-next,
+.travel-wizard .travel-back,
+.travel-wizard .travel-next,
+.access-wizard .access-wizard-top button,
+.access-wizard .access-wizard-next {
+  font-family: "dunbar-tall", "Arial Black", Impact, sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 17px !important;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* Explanatory gray helper copy is omitted from setup, retaining the question under each title.
+   Medical and insurance verification details remain in final review/access planning. */
+.mobile-med-wizard .mobile-field-hint,
+.mobile-med-wizard .med-schedule__caption { display: none; }
+
+/* Insurance setup: a direct, uncluttered form with accessible labels. */
+.mobile-med-wizard .insurance-profile-field label:not(.sr-only) {
+  font: 700 17px/1.35 "DM Sans", sans-serif;
+  color: #123e2a;
+}
+.mobile-med-wizard .insurance-profile-field input,
+.mobile-med-wizard .insurance-profile-field select {
+  min-height: 54px;
+  font: 500 16px/1.35 "DM Sans", sans-serif;
+}
+/* No extra descriptive gray copy or advisory panels in the setup step. */
+.mobile-med-wizard .insurance-field-hint,
+.mobile-med-wizard .insurance-privacy-note,
+.mobile-med-wizard .med-product-help,
+.mobile-med-wizard .med-product-details { display: none !important; }
+/* Across guided flows, the bar itself conveys progress. */
+.mobile-med-wizard .wizard-eyebrow,
+.mobile-med-wizard .wizard-counter,
+.travel-wizard .travel-eyebrow,
+.travel-wizard .travel-step-count,
+.access-wizard .access-wizard-step-number { display: none !important; }

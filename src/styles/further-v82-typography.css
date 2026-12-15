@@ -1,0 +1,237 @@
+/* Further v82 — one cross-device type hierarchy.
+ * Adobe Fonts kit is linked in /index.html (jdy1fso). Do not distribute
+ * the licensed Dunbar font files with this project.
+ *
+ * Display headings = Dunbar Tall Extra Bold, weight 800.
+ * Supporting copy, form labels, buttons and card headings = DM Sans.
+ * Keep SVG sticker lettering and purposeful button/badge colors untouched.
+ */
+/* Single source of truth for the display stack, shared by earlier layers. */
+:root {
+  --further-display-font: "dunbar-tall", "Further Dunbar Local Extra Bold", "Arial Black", Impact, sans-serif;
+  --further-body-font: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* These are PAGE TITLES, not every h2/h3 in the app. Older onboarding
+ * styles assign Manrope to heading elements; override only display titles. */
+html body .app-layout :is(
+  .further-landing__intro h1,
+  .section-heading h1,
+  .mobile-med-wizard .wizard-header h2,
+  .travel-wizard .travel-title,
+  .medication-saved-overview h1,
+  .access-wizard > h1,
+  .guided-planner > h2,
+  .guided-planner .guided-detail-top h2,
+  .guided-planner .guided-desktop-map-layout > h2,
+  .review-export__intro h1,
+  .pct-route-map-overlay__heading,
+  .wizard-review-badge > strong,
+  .guided-help-dialog .further-popup-heading
+) {
+  font-family: var(--further-display-font) !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  font-synthesis: none !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.03em !important;
+}
+
+/* The insurance title intentionally breaks across two lines. The second
+ * line must inherit the SAME display face (not the form's body font). */
+html body .app-layout .mobile-med-wizard .wizard-header h2 .wizard-title-next-line {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+/* Card names, form labels and explanatory copy are NOT display titles. */
+html body .app-layout :is(
+  .review-export__card-heading h2,
+  .medication-saved-overview__content h2,
+  .travel-page--medications h2,
+  .panel-heading h2
+) {
+  font-family: var(--further-body-font) !important;
+}
+
+@media screen and (max-width: 700px) {
+  /* Long headings can wrap naturally on small phones; don't force a
+   * desktop-sized headline that pushes controls beyond the viewport. */
+  html body .app-layout :is(
+    .section-heading h1,
+    .mobile-med-wizard .wizard-header h2,
+    .travel-wizard .travel-title,
+    .medication-saved-overview h1,
+    .access-wizard > h1,
+    .guided-planner > h2,
+    .guided-planner .guided-detail-top h2,
+    .guided-planner .guided-desktop-map-layout > h2,
+    .review-export__intro h1
+  ) {
+    font-size: clamp(32px, 8.4vw, 43px) !important;
+    overflow-wrap: break-word;
+  }
+  html body .app-layout .further-landing__intro h1 {
+    font-size: clamp(34px, 8.8vw, 43px) !important;
+  }
+  html body .app-layout .mobile-med-wizard .wizard-header h2 .wizard-title-next-line {
+    font-size: inherit !important;
+  }
+
+  /* Preserve the intentionally larger existing form values. Only raise
+   * compact search/utility fields that previously rendered below 16px,
+   * avoiding iOS focus zoom without shrinking the main medication inputs. */
+  html body .app-layout .workspace > .content :is(
+    .pct-access-search input,
+    .review-export__stop-content input,
+    .insurance-profile-suggestions button
+  ) {
+    font-family: var(--further-body-font) !important;
+    font-size: 16px !important;
+    max-width: 100%;
+  }
+
+  /* Main prompts and descriptive paragraphs: clear, consistent reading size. */
+  html body .app-layout :is(
+    .further-landing__intro p,
+    .mobile-med-wizard .wizard-header > p,
+    .section-heading > div > p,
+    .review-export__intro > p,
+    .travel-page > p
+  ) {
+    font-family: var(--further-body-font) !important;
+    font-size: clamp(16px, 4.2vw, 19px) !important;
+    line-height: 1.45 !important;
+  }
+  /* Legible supporting information within the medication, insurance,
+   * schedule and access forms. These used to be 11–13px in older layers. */
+  html body .app-layout .workspace > .content :is(
+    .medication-autocomplete__list small,
+    .medication-autocomplete__empty,
+    .med-schedule__option small,
+    .med-schedule__daypart span,
+    .med-schedule__calendar-heading strong,
+    .med-product-help,
+    .med-product-details,
+    .insurance-field-hint,
+    .insurance-privacy-note,
+    .insurance-profile-hint,
+    .insurance-profile-suggestions small,
+    .insurance-exact-plan p,
+    .med-access-refills small,
+    .med-access-storage p,
+    .med-access-storage small,
+    .med-access-checklist,
+    .insurance-interstate-panel p,
+    .insurance-interstate-panel li,
+    .guided-option-card .guided-research-note,
+    .guided-option-coverage,
+    .travel-storage-note,
+    .travel-map-unavailable p,
+    .review-export__stop-pace,
+    .pct-access-list-row span,
+    .pct-map-card p,
+    .pct-map-card .pct-review-note,
+    .pct-window-tools label
+  ) {
+    font-size: clamp(14px, 3.6vw, 16px) !important;
+    line-height: 1.45 !important;
+  }
+  html body .app-layout .workspace > .content :is(
+    .insurance-profile-field label,
+    .pct-access-search input,
+    .pct-window-tools input,
+    .pct-window-tools select
+  ) {
+    font-size: 16px !important;
+  }
+
+  html body .app-layout :is(
+    .mobile-field-hint,
+    .field-hint,
+    .medication-saved-overview__content p,
+    .med-access-disclaimer,
+    .med-access-secondary,
+    .pct-method-note,
+    .pct-safety-note,
+    .travel-quiet-note,
+    .travel-field-hint,
+    .travel-duration-panel small,
+    .review-export__shared-note
+  ) {
+    font-family: var(--further-body-font) !important;
+    font-size: clamp(14px, 3.8vw, 16px) !important;
+    line-height: 1.45 !important;
+  }
+}
+
+/* Keep the same display typeface on wider browsers, with a moderated scale
+ * so desktop headers don't dominate the input cards. */
+@media screen and (min-width: 701px) {
+  html body .app-layout :is(
+    .section-heading h1,
+    .mobile-med-wizard .wizard-header h2,
+    .travel-wizard .travel-title,
+    .medication-saved-overview h1,
+    .access-wizard > h1,
+    .guided-planner > h2,
+    .guided-planner .guided-detail-top h2,
+    .guided-planner .guided-desktop-map-layout > h2,
+    .review-export__intro h1
+  ) {
+    font-size: clamp(35px, 3.2vw, 49px) !important;
+  }
+  html body .app-layout .further-landing__intro h1 {
+    font-size: clamp(38px, 3.5vw, 50px) !important;
+  }
+  html body .app-layout .workspace > .content :is(
+    .field-label,
+    .mobile-field label,
+    .travel-field > label,
+    .pct-route-fields label,
+    .insurance-profile-field label
+  ) {
+    font-family: var(--further-body-font) !important;
+    font-size: clamp(16px, 1.2vw, 19px) !important;
+    line-height: 1.35 !important;
+  }
+  /* Keep fine print readable on desktop too, instead of inheriting
+   * 11px labels from the legacy access and insurance stylesheets. */
+  html body .app-layout .workspace > .content :is(
+    .medication-autocomplete__list small,
+    .medication-autocomplete__empty,
+    .med-schedule__option small,
+    .med-product-help,
+    .med-product-details,
+    .insurance-field-hint,
+    .insurance-privacy-note,
+    .insurance-profile-suggestions small,
+    .med-access-refills small,
+    .med-access-storage small,
+    .med-access-checklist,
+    .insurance-interstate-panel p,
+    .insurance-interstate-panel li,
+    .pct-method-note,
+    .pct-map-card p,
+    .guided-option-coverage,
+    .guided-option-card .guided-research-note
+  ) {
+    font-size: clamp(14px, 1.05vw, 16px) !important;
+    line-height: 1.45 !important;
+  }
+
+  html body .app-layout .workspace > .content :is(
+    .field-hint,
+    .mobile-field-hint,
+    .medication-saved-overview__content p,
+    .pct-method-note,
+    .travel-field-hint
+  ) {
+    font-family: var(--further-body-font) !important;
+    font-size: clamp(14px, 1.1vw, 16px) !important;
+    line-height: 1.45 !important;
+  }
+}

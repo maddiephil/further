@@ -1,0 +1,65 @@
+/* Further v63 — mobile parity across Home, Medication, Trip and Review.
+   Explicitly loaded last to avoid legacy per-screen footer overrides. */
+@media screen and (max-width:700px) {
+  /* Home's shared footer is the reference. Give every tab the same shell. */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* Uniform medication wizard type on all steps, including Schedule. */
+  html body .app-layout--medications .mobile-med-wizard .wizard-header h2 {
+    font-family:"dunbar-tall","Arial Black",Impact,sans-serif !important;
+    font-size:clamp(34px,8.5vw,42px) !important;
+    font-weight:800 !important;
+    line-height:1.02 !important;
+    letter-spacing:-.025em !important;
+    text-transform:uppercase !important;
+    margin:0 0 12px !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard .wizard-header > p {
+    font-family:"DM Sans","Helvetica Neue",Arial,sans-serif !important;
+    font-size:clamp(18px,4.4vw,20px) !important;
+    font-weight:400 !important;
+    line-height:1.3 !important;
+    margin:0 !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard .med-schedule__section-label,
+  html body .app-layout--medications .mobile-med-wizard .med-schedule__dayparts > .med-schedule__section-label,
+  html body .app-layout--medications .mobile-med-wizard .med-schedule__duration > .med-schedule__section-label {
+    font-family:"DM Sans","Helvetica Neue",Arial,sans-serif !important;
+    /* Match the 17px field labels on the medication screens. */
+    font-size:17px !important;
+    font-weight:700 !important;
+    line-height:1.28 !important;
+    letter-spacing:0 !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard .med-schedule__section-label small {font-size:clamp(14px,3.6vw,16px) !important;font-weight:400 !important;}
+  html body .app-layout--medications .mobile-med-wizard .med-schedule__field {font-size:clamp(15px,3.9vw,17px) !important;}
+
+  /* One hierarchy across both trip steps, same heading rhythm as medication. */
+  html body .app-layout--travel .travel-wizard .travel-title {
+    font-family:"dunbar-tall","Arial Black",Impact,sans-serif !important;
+    font-size:clamp(34px,8.5vw,42px) !important;
+    font-weight:800 !important;
+    line-height:1.02 !important;
+    letter-spacing:-.025em !important;
+    margin-bottom:26px !important;
+  }
+  html body .app-layout--travel .travel-wizard .travel-page--timing .travel-field > label,
+  html body .app-layout--travel .travel-wizard .travel-page--timing .travel-pace-field > label {
+    font-family:"DM Sans","Helvetica Neue",Arial,sans-serif !important;
+    font-size:clamp(18px,4.8vw,20px) !important;
+    font-weight:700 !important;
+    line-height:1.28 !important;
+  }
+  /* Only the trail selector had its progress/heading too high. */
+  html body .app-layout--travel .travel-wizard--step-0 {padding-top:clamp(44px,6svh,62px) !important;}
+  html body .app-layout--travel .travel-wizard:not(.travel-wizard--step-0) {padding-top:12px !important;}
+  html body .app-layout--travel .travel-wizard .travel-progress-rail {margin-bottom:30px !important;}
+}

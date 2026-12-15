@@ -1,0 +1,140 @@
+/* Further v36 — rounded Figma swatches, shared larger badge preview,
+   full-width route map, live on-map endpoint selector.
+   Imported LAST to override old mobile map and badge sizing rules. */
+
+/* Color swatches retain an accessible rectangular hit area; only their SVG
+   color shape is a 10-unit rounded hexagon. */
+.svg-badge-picker .svg-badge-picker__swatch:focus-visible {
+  outline:3px solid #274c39 !important;
+  outline-offset:3px;
+  border-radius:9px !important;
+}
+
+/* Both badge preview and medication review are intentionally the same size.
+   Tight viewBox cropping in badge-artwork.js reduces excess Illustrator whitespace. */
+.mobile-med-wizard--badge .wizard-header {padding-top:0 !important;padding-bottom:0 !important;}
+.mobile-med-wizard--badge .wizard-progress {margin-bottom:4px !important;}
+.mobile-med-wizard--badge .wizard-panel {padding:0 !important;}
+.mobile-med-wizard--badge .wizard-badge-builder {margin:0 !important;}
+.mobile-med-wizard--badge .svg-badge-picker__hero {
+  height:202px !important;
+  min-height:0 !important;
+  margin:-12px auto -3px !important;
+}
+.mobile-med-wizard--badge .svg-badge-picker__hero .med-badge--large,
+.mobile-med-wizard .wizard-review-badge .med-badge--large {
+  width:min(100%,265px) !important;
+  height:194px !important;
+  flex:0 0 auto !important;
+}
+.mobile-med-wizard .wizard-review-badge .med-badge--large {align-self:center;}
+.mobile-med-wizard--badge .svg-badge-picker__inverse-row {margin-bottom:4px !important;min-height:32px;}
+.mobile-med-wizard--badge .svg-badge-picker__palette {margin-bottom:6px !important;}
+.mobile-med-wizard--badge .svg-badge-picker__colors {gap:clamp(4px,2vw,10px) !important;}
+.mobile-med-wizard--badge .svg-badge-picker__row {height:71px !important;}
+.mobile-med-wizard--badge .svg-badge-picker__choice,
+.mobile-med-wizard--badge .svg-badge-picker__choice[aria-pressed="true"] {height:71px !important;}
+.mobile-med-wizard--badge .wizard-actions {padding-top:7px !important;}
+@media(max-width:390px){
+  .mobile-med-wizard--badge .svg-badge-picker__hero {height:184px !important;margin-top:-10px !important;}
+  .mobile-med-wizard--badge .svg-badge-picker__hero .med-badge--large,
+  .mobile-med-wizard .wizard-review-badge .med-badge--large {width:min(100%,247px) !important;height:180px !important;}
+  .mobile-med-wizard--badge .svg-badge-picker__row {height:66px !important;}
+  .mobile-med-wizard--badge .svg-badge-picker__choice,
+  .mobile-med-wizard--badge .svg-badge-picker__choice[aria-pressed="true"] {height:66px !important;}
+}
+
+/* Route planning — full width in the content area; preserve the source SVG
+   viewBox aspect ratio, never squish x/y independently. On-map buttons occupy
+   the untraveled land area while the S/E handles remain draggable. */
+.pct-route-selector,
+.travel-page--route .pct-route-selector {width:100% !important;max-width:100% !important;gap:10px !important;}
+.pct-route-selector .pct-route-map-stage,
+.travel-page--route .pct-route-selector .pct-route-map-stage {width:100% !important;max-width:100% !important;gap:0 !important;}
+.pct-route-selector .pct-route-map,
+.travel-page--route .pct-route-selector .pct-route-map,
+.pct-route-selector .pct-route-map--expanded,
+.travel-page--route .pct-route-selector .pct-route-map--expanded {
+  width:100% !important;
+  max-width:610px !important;
+  height:auto !important;
+  aspect-ratio:1100 / 2335 !important;
+  margin:0 auto !important;
+  min-height:0 !important;
+  border-radius:14px;
+  position:relative;
+  overflow:hidden;
+  background:#086781 !important;
+}
+.pct-route-selector .pct-route-map__canvas,
+.travel-page--route .pct-route-selector .pct-route-map__canvas {
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  position:relative !important;
+}
+.pct-route-selector .pct-route-map__canvas > svg,
+.travel-page--route .pct-route-selector .pct-route-map__canvas > svg {
+  width:100% !important;
+  height:100% !important;
+  max-height:none !important;
+  display:block !important;
+}
+.pct-route-selector .pct-route-handle {z-index:3;}
+.pct-route-map-overlay {
+  position:absolute;
+  z-index:4;
+  top:29%;right:3.2%;
+  width:clamp(134px,42%,248px);
+  padding:clamp(8px,2vw,16px);
+  display:grid;
+  gap:clamp(9px,3vw,20px);
+  background:rgba(255,255,255,.96);
+  border-radius:12px;
+  box-shadow:0 2px 7px rgba(19,44,32,.13);
+  color:#153f2b;
+}
+.pct-route-map-option {display:grid;gap:4px;min-width:0;}
+.pct-route-map-option__title {font:800 clamp(11px,2.5vw,15px)/1.15 "DM Sans",Arial,sans-serif;letter-spacing:.04em;}
+.pct-route-map-option__stepper {display:flex;align-items:stretch;min-height:49px;border:1.2px solid #244c39;border-radius:9px;overflow:hidden;}
+.pct-route-map-option--start .pct-route-map-option__stepper {background:#f6cabe;}
+.pct-route-map-option--end .pct-route-map-option__stepper {background:#ebf2cf;}
+.pct-route-map-option__stepper button {
+  padding:0 3px;min-width:25px;flex:0 0 25px;
+  border:0;background:transparent;color:#234935;font:700 24px/1 Arial,sans-serif;
+  cursor:pointer;
+}
+.pct-route-map-option__stepper button:disabled {opacity:.3;cursor:default;}
+.pct-route-map-option__stepper button:focus-visible {outline:2px solid #145c87;outline-offset:-3px;}
+.pct-route-map-option__value {
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;flex:1;min-width:0;
+  padding:6px 1px;color:#153f2b;
+}
+.pct-route-map-option__value strong {font:750 clamp(10px,2vw,14px)/1.14 "DM Sans",Arial,sans-serif;overflow-wrap:anywhere;}
+.pct-route-map-option__value small {font:600 clamp(10px,1.7vw,12px)/1.2 "DM Sans",Arial,sans-serif;}
+.pct-route-selector .pct-route-help {text-align:center;margin:0 auto !important;max-width:580px;font-size:14px!important;}
+.pct-route-selector .pct-route-details,
+.travel-page--route .pct-route-selector .pct-route-details {
+  width:min(100%,750px) !important;gap:7px !important;padding:0 !important;
+}
+.pct-route-selector .pct-route-fields,
+.travel-page--route .pct-route-selector .pct-route-fields {gap:9px !important;}
+.pct-route-selector .pct-route-fields label {gap:3px !important;font-size:15px !important;}
+.pct-route-selector .pct-route-fields select {
+  min-height:46px !important;height:46px !important;
+  width:100%;padding:8px 12px !important;
+  font-size:15px !important;font-weight:700 !important;
+}
+.pct-route-selector .pct-route-mile {display:none !important;}
+.pct-route-selector .pct-route-summary {margin:0 !important;gap:1px !important;}
+@media(min-width:760px){
+  .pct-route-selector .pct-route-map,
+  .travel-page--route .pct-route-selector .pct-route-map {max-width:610px !important;width:100% !important;}
+  .pct-route-selector .pct-route-fields,
+  .travel-page--route .pct-route-selector .pct-route-fields {grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;}
+}
+@media(max-width:390px){
+  .pct-route-map-overlay {width:44%;padding:8px;gap:8px;}
+  .pct-route-map-option__stepper button {min-width:22px;flex-basis:22px;}
+}

@@ -1,0 +1,147 @@
+/* Further v33 — one responsive map system, with a contained blue-ocean canvas.
+   Imported LAST to supersede conflicting route-card rules from v27–v32. */
+
+/* Shared route selector; mobile keeps inputs above the illustrated map. */
+.pct-route-selector {
+  width: 100%;
+  max-width: 1160px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.pct-route-details { display: grid; gap: 22px; min-width: 0; }
+.pct-route-map-stage { display: grid; gap: 12px; min-width: 0; }
+.pct-route-selector .pct-route-map {
+  box-sizing: border-box;
+  display: block !important;
+  position: relative;
+  width: min(100%, 355px) !important;
+  max-width: 100% !important;
+  height: 390px !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  border: 1.5px solid #92ad9d;
+  background: #256485 !important;
+  border-radius: 13px;
+  overflow: hidden;
+  padding: 0 !important;
+}
+.pct-route-selector .pct-route-map__canvas {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  flex: none !important;
+  background: #256485;
+}
+.pct-route-selector .pct-route-map__canvas > svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  background: #256485;
+  pointer-events: none;
+}
+.pct-route-selector .pct-route-map--expanded {
+  width: min(100%, 420px) !important;
+  height: min(650px, 75svh) !important;
+  aspect-ratio: auto !important;
+}
+.pct-route-selector .pct-route-map-controls { max-width: 100%; }
+.pct-route-selector .pct-route-summary { margin-top: 4px; }
+.pct-route-selector .pct-route-summary strong { font-size: clamp(19px,2.3vw,25px); }
+.pct-route-selector .pct-route-map__canvas > .pct-route-handle { width: 38px !important; height: 38px !important; font-size: 15px !important; }
+
+/* Desktop: illustration left, choices and route summary right. */
+@media (min-width: 1000px) {
+  .travel-wizard:has(.travel-page--route) { width: min(100%, 1220px); max-width: 1220px; }
+  .travel-page--route:has(.pct-route-selector) { width: 100%; }
+  .travel-page--route .pct-route-selector {
+    grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr);
+    gap: clamp(24px, 3.2vw, 48px);
+    align-items: stretch;
+  }
+  .travel-page--route .pct-route-map-stage { grid-column: 1; grid-row: 1; align-content: start; }
+  .travel-page--route .pct-route-details { grid-column: 2; grid-row: 1; align-content: start; gap: 28px; padding-top: 8px; }
+  .travel-page--route .pct-route-map {
+    width: 100% !important;
+    max-width: none !important;
+    height: clamp(440px, 61svh, 580px) !important;
+  }
+  .travel-page--route .pct-route-map--expanded { height: min(780px, 81svh) !important; }
+  .travel-page--route .pct-route-map-controls { gap: 8px; }
+  .travel-page--route .pct-route-fields { gap: 19px !important; }
+  .travel-page--route .pct-route-details select { max-width: 100%; }
+}
+
+/* Access planning: on desktop, the entire map and its current stop chooser
+   share a screen. Keep the mobile chooser-then-map flow unchanged. */
+.guided-desktop-map-layout { display: flex; flex-direction: column; gap: 12px; }
+.guided-map-side { min-width: 0; }
+.guided-desktop-detail-layout { display: flex; flex-direction: column; gap: 10px; }
+.guided-detail-info { min-width: 0; }
+
+@media (min-width: 1000px) {
+  .access-mobile-flow { width: 100%; max-width: 1200px !important; }
+  .access-map-direct { max-width: none !important; }
+  .access-map-direct .guided-planner { width: 100%; max-width: 1120px !important; }
+  .guided-planner .guided-desktop-map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(330px, .78fr);
+    gap: clamp(20px, 3vw, 42px);
+    align-items: start;
+  }
+  .guided-planner .guided-desktop-map-layout .guided-map-side {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 8px;
+  }
+  .guided-planner .guided-desktop-map-layout .guided-map-frame--full {
+    grid-column: 1;
+    grid-row: 1;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none !important;
+    height: clamp(455px, 67svh, 680px);
+    margin: 0;
+    background: #256485 !important;
+  }
+  .guided-planner .guided-desktop-map-layout .guided-svg {
+    display: block;
+    width: 100%;
+    height: 100% !important;
+  }
+  .guided-planner .guided-stop-picker { margin: 0; }
+  .guided-planner .guided-map-footer { margin-top: 18px; }
+  .guided-planner .guided-desktop-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1.2fr) minmax(320px,.8fr);
+    gap: clamp(20px,3vw,42px);
+    align-items: start;
+  }
+  .guided-planner .guided-desktop-detail-layout .guided-map-frame--local {
+    width: 100% !important;
+    height: clamp(290px, 42svh, 430px) !important;
+    max-width: none !important;
+    margin: 0;
+  }
+  .guided-planner .guided-desktop-detail-layout .guided-svg--local { height: 100%; }
+  .guided-planner .guided-desktop-detail-layout .guided-option-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 999px) {
+  .pct-route-selector .pct-route-map { height: min(390px, 49svh) !important; }
+  .pct-route-selector .pct-route-map--expanded { height: min(610px, 74svh) !important; }
+  .guided-desktop-map-layout .guided-map-frame--full { margin-top: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pct-route-map__canvas, .guided-map-frame { scroll-behavior: auto; }
+}

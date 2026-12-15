@@ -1,0 +1,36 @@
+/* Exact product/formulation selection, shared by mobile and desktop editors. */
+.med-product-field { display:grid; gap:10px; padding:14px 0; }
+.med-product-field label { color:#264b39; font-size:15px; font-weight:750; }
+.med-product-field select {width:100%; min-height:47px; padding:10px; border:1px solid #99b59d; border-radius:10px; color:#264b39; background:#fff; font:inherit;}
+.med-product-help {margin:4px 0 10px; font-size:13px; line-height:1.45; color:#62796a;}
+.med-product-details {display:grid;gap:6px;padding:12px;border-radius:10px;background:#f3f7eb;color:#234d38;font-size:13px;line-height:1.5;}
+.med-product-details a { color:#174a33; text-decoration:underline; }
+/* v13: formulation is a separate, unmistakable onboarding screen */
+.med-formulation-step { display: grid; gap: 14px; }
+.med-formulation-step .med-product-field { background: #f4f7ee; border: 1px solid #b3ccb5; border-radius: 15px; padding: 17px; }
+.med-formulation-step .med-product-field label { font-size: 18px; }
+.med-formulation-step .med-product-field select { font-size: 16px; min-height: 54px; }
+.med-formulation-step .med-product-help,.med-formulation-step .med-product-details,
+.med-formulation-step .med-product-details span,.med-formulation-step .med-product-details a { font-size: 16px; line-height: 1.48; }
+.med-formulation-skip { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.45; }
+.med-formulation-skip input { width: 22px; height: 22px; flex: 0 0 auto; accent-color: #264b39; }
+.med-formulation-feedback { margin: 0; font-size: 16px; line-height: 1.45; color: #6d4b37; }
+.dose-supply-intro { font-size: 16px; line-height: 1.5; color: #486352; }
+.dose-supply-advanced { padding: 14px; border: 1px solid #d0e0d0; border-radius: 12px; }
+.dose-supply-advanced summary { cursor: pointer; font-size: 16px; font-weight: 750; }
+.dose-supply-advanced > .mobile-field { margin-top: 14px; }
+.dose-supply-desktop { display: grid; gap: 14px; padding: 18px; border-radius: 12px; background: #f4f7ee; }
+.dose-supply-desktop h3 { margin: 0; }
+@media (max-width: 700px) {
+  .mobile-med-wizard .wizard-header p,
+  .mobile-med-wizard .mobile-field label,
+  .mobile-med-wizard .mobile-field-hint,
+  .mobile-med-wizard .wizard-review dd,
+  .mobile-med-wizard .wizard-review dt,
+  .mobile-med-wizard .wizard-note,
+  .mobile-med-wizard .med-product-field p { font-size: max(16px, 1rem); line-height: 1.5; }
+}
+
+/* v32: clear evidence provenance without increasing onboarding questions. */
+.med-product-source-note {margin:8px 0 0;color:#405c4b;font-size:14px;line-height:1.45;}
+.med-product-source-note a {font-weight:700;text-decoration:underline;text-underline-offset:2px;color:#184a37;}

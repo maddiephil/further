@@ -1,0 +1,70 @@
+/* Further v42: a final scoped layer. Preserve earlier stylesheets while their
+   unrelated components remain active. */
+
+/* Popups: explicitly target the actual dialogs and headings, not only the
+   page's heading. This matches the Dunbar face used by .travel-title. */
+.workspace .guided-help-backdrop [role="dialog"].guided-help-dialog > h3,
+.workspace .guided-help-backdrop [role="dialog"].guided-help-dialog > h2,
+.workspace .guided-help-backdrop [role="dialog"] #guided-help-title,
+.workspace .guided-help-backdrop [role="dialog"] #guided-finished-title,
+.guided-help-backdrop .further-popup-heading {
+  font-family: var(--further-display-font) !important;
+  font-weight: 800 !important;
+  font-synthesis: none !important;
+  font-style: normal !important;
+  text-transform: uppercase !important;
+  letter-spacing: -.035em !important;
+  line-height: 1.04 !important;
+}
+
+/* Route: use the same wide map aspect-ratio as its viewBox: never stretch the
+   trail or shift marker and label coordinates. Blue exists only on the left. */
+.pct-route-selector .pct-route-map,
+.travel-page--route .pct-route-selector .pct-route-map {
+  width:100% !important;
+  max-width:610px !important;
+  aspect-ratio:1580 / 2236.12 !important;
+  height:auto !important;
+  max-height:none !important;
+  min-height:0 !important;
+  background:#256485 !important;
+  margin:0 auto !important;
+  overflow:hidden !important;
+}
+.pct-route-selector .pct-route-map__canvas {position:relative !important;aspect-ratio:1580 / 2236.12 !important;background:#256485 !important;}
+.pct-route-selector .pct-route-map__canvas > svg:not(.pct-route-map__markers){width:100% !important;height:100% !important;display:block !important;}
+.pct-route-selector .pct-route-map__markers {
+  position:absolute;inset:0;width:100%;height:100%;z-index:3;
+  background:transparent !important;pointer-events:none !important;
+}
+.pct-route-selector .pct-route-fields,
+.travel-page--route .pct-route-selector .pct-route-fields {max-width:610px !important;gap:clamp(9px,2vw,17px) !important;}
+.pct-route-selector .pct-route-fields select {font-size:clamp(17px,3.7vw,21px) !important;font-weight:750 !important;min-height:56px !important;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;}
+@media(min-width:760px){
+  .pct-route-selector .pct-route-map,
+  .travel-page--route .pct-route-selector .pct-route-map {max-width:610px !important;}
+}
+
+/* The badge editor should breathe without moving the bottom wizard actions. */
+.mobile-med-wizard--badge .svg-badge-picker__carousel {margin:4px auto 17px !important;}
+.mobile-med-wizard--badge .svg-badge-picker__palette,
+.svg-badge-picker .svg-badge-picker__palette {margin:7px auto 10px !important;}
+.mobile-med-wizard--badge .svg-badge-picker__inverse-group {margin:15px auto 8px !important;gap:7px !important;}
+.mobile-med-wizard--badge .wizard-actions {margin-top:auto !important;padding-top:clamp(13px,2vh,22px) !important;}
+
+/* Saved medications mirror the trip overview instead of forcing another wizard. */
+.medication-saved-overview {max-width:760px;width:100%;margin:0 auto;padding:clamp(14px,3vw,25px);display:grid;gap:20px;color:#123d2b;}
+.medication-saved-overview h1 {font-family:var(--further-display-font,"dunbar-tall",sans-serif) !important;font-size:clamp(35px,8vw,57px);font-weight:800;line-height:1.02;margin:0 0 9px;letter-spacing:-.038em;}
+.medication-saved-overview__list{display:grid;gap:15px;}
+.medication-saved-overview__item {display:flex;gap:16px;align-items:center;min-height:135px;padding:18px;border:1.5px solid #a0bfa9;border-radius:15px;}
+.medication-saved-overview__item .med-badge {flex:0 0 105px;}
+.medication-saved-overview__content {display:grid;gap:7px;flex:1;min-width:0;}
+.medication-saved-overview__content h2 {font-size:clamp(22px,5vw,29px);font-weight:800;margin:0;}
+.medication-saved-overview__content p{font-size:14px;color:#5b7464;line-height:1.35;margin:0;}
+.medication-saved-overview__content button{justify-self:start;background:transparent;border:0;color:#24533b;text-decoration:underline;font:700 15px/1.2 "DM Sans",sans-serif;cursor:pointer;padding:7px 0;min-height:36px;}
+.medication-saved-overview__add{display:flex;gap:9px;justify-content:center;align-items:center;min-height:55px;width:100%;border:1.5px solid #17452f;border-radius:12px;background:#103f2b;color:white;font:800 17px/1.2 "DM Sans",Arial,sans-serif;cursor:pointer;}
+@media(max-width:460px){
+  .medication-saved-overview{padding:18px 20px 32px;}
+  .medication-saved-overview__item{padding:12px;gap:12px;min-height:120px;}
+  .medication-saved-overview__item .med-badge{flex-basis:86px;}
+}

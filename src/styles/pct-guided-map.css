@@ -1,0 +1,158 @@
+/* Further v22: guided PCT access planning, shared by mobile and desktop. */
+.guided-planner{--forest:#103f2b;--forest-light:#264b39;--sage:#eaf2e1;--peach:#de5935;color:var(--forest);font-size:16px;line-height:1.5;max-width:790px;margin:0 auto;padding:8px 0 24px}
+.guided-planner *{box-sizing:border-box}
+.guided-planner h2{font-size:clamp(26px,4vw,35px);line-height:1.2;letter-spacing:-.025em;margin:5px 0 10px;color:var(--forest)}
+.guided-planner h3{font-size:22px;line-height:1.25;margin:8px 0;color:var(--forest)}
+.guided-planner p{margin:7px 0 12px;font-size:16px;line-height:1.5}
+.guided-planner .guided-eyebrow{color:#b84d32;font-weight:800;letter-spacing:.08em;font-size:14px}
+.guided-planner .guided-sub{color:#5a7665}
+.guided-card{border:1.5px solid #9ebca4;border-radius:18px;background:#fff;padding:20px;margin:18px 0;box-shadow:none}
+.guided-card-header{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#be4b33;font-size:14px;font-weight:800;letter-spacing:.05em}
+.guided-card>p>svg{vertical-align:middle;margin-right:10px}
+.guided-card p{display:flex;align-items:center;gap:6px}
+.guided-card p.guided-disclaimer{display:block}
+.guided-outline,.guided-primary,.guided-text-btn,.guided-option-nav button{font:inherit;cursor:pointer;min-height:46px;border-radius:12px;font-weight:700;display:inline-flex;gap:10px;justify-content:center;align-items:center}
+.guided-outline{border:2px solid #48775c;padding:9px 16px;background:#fff;color:var(--forest)}
+.guided-small{min-height:40px}
+.guided-primary{width:100%;border:2px solid var(--forest);background:var(--forest);color:#fff;padding:12px 14px;margin:8px 0;font-size:17px}
+.guided-primary:disabled{cursor:not-allowed;background:#acb7ae;border-color:#acb7ae;color:#fff}
+.guided-text-btn{border:0;padding:4px 0;background:transparent;color:var(--forest)}
+.guided-details{border:1.5px solid #a5c1a8;background:#f8faf5;border-radius:13px;margin:18px 0;padding:13px 16px}
+.guided-details summary{cursor:pointer;font-size:17px;font-weight:750}
+.guided-details p{margin:12px 0 4px}
+.guided-progress{font-weight:750;margin:7px 0 12px}
+.guided-success{display:flex;gap:9px;align-items:center;background:#e5f1dd;color:var(--forest);border-radius:9px;padding:9px 11px;margin:8px 0;font-weight:650}
+.guided-map-frame{background:#3a7e99;overflow:hidden;border-radius:17px;border:1px solid #a4beb4;max-width:480px;margin:13px auto 17px;position:relative}
+.guided-svg{display:block;width:100%;height:auto;user-select:none}
+.guided-svg image{pointer-events:none}
+.guided-map-frame--route{max-width:370px}
+.guided-map-frame--local{max-width:780px;height:265px}
+.guided-svg--local{height:100%;width:100%}
+.guided-map-checkpoint,.guided-local-choice{cursor:pointer;outline:none}
+.guided-map-checkpoint:focus-visible circle:first-child,.guided-local-choice:focus-visible circle:first-child{stroke:#fff;stroke-width:10}
+.guided-ideal-label{font-weight:850;font-size:26px;fill:var(--forest);paint-order:stroke;stroke:#fff;stroke-width:7px;pointer-events:none}
+.guided-disclaimer{font-size:15px!important;color:#5d7465}
+.guided-map-nav,.guided-two-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.guided-map-nav>.guided-outline{flex:0 1 auto}
+.guided-option-nav{display:flex;justify-content:space-between;align-items:center;font-weight:750;color:#667e6c}
+.guided-option-nav>div{display:flex;gap:8px}
+.guided-option-nav button{min-height:44px;min-width:44px;padding:7px;background:#fff;color:var(--forest);border:1.5px solid var(--forest)}
+.guided-option-kind{display:inline-flex;background:#e8f0de;border-radius:8px;color:#295c3c;font-weight:750;padding:7px 11px;font-size:16px}
+.guided-option-kind.is-alternate{background:#fae4d8;color:#a94425}
+.guided-distance{background:#edf3e3;padding:13px 15px;border-radius:10px;margin:18px 0 9px;font-weight:750}
+.guided-distance small{font-size:16px;display:block;color:#5b7563;font-weight:400}
+.guided-route-summary{font-size:18px;display:block;margin:10px 0 3px}
+.guided-two-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}
+.guided-planner label{font-size:16px;display:block;font-weight:700}
+.guided-planner select,.guided-planner input:not([type=range]){display:block;margin-top:6px;width:100%;min-height:47px;border-radius:10px;border:1px solid #abc5af;padding:9px 10px;font:inherit;color:var(--forest);background:#fff}
+.guided-planner input[type=range]{display:block;width:100%;margin-top:13px;accent-color:#91b852}
+.guided-drag{cursor:grab;touch-action:none}
+.guided-drag:active{cursor:grabbing}
+.guided-two-actions .guided-primary,.guided-two-actions .guided-outline{width:auto;flex:1}
+@media(max-width:520px){.guided-planner{max-width:100%}.guided-card{padding:15px}.guided-map-frame--full{max-width:min(100%,440px)}.guided-planner h2{font-size:27px}.guided-planner h3{font-size:21px}.guided-two-fields{grid-template-columns:1fr}.guided-planner .guided-map-nav{gap:7px}.guided-planner .guided-map-nav button{font-size:16px;padding:9px 13px}}
+/* One guided form is used on desktop and mobile. The old full desktop form remains
+   in source for safe rollback, but isn't displayed in v22. */
+@media(min-width:601px){
+ .desktop-med-intro,.medication-overview{display:none!important}
+ .mobile-med-flow,.access-mobile-flow{display:block!important}
+ .mobile-med-flow{max-width:760px;margin:0 auto}
+ .access-mobile-flow{max-width:900px;margin:0 auto}
+ .mobile-med-wizard{max-width:760px;margin:0 auto}
+ .mobile-med-wizard .wizard-panel{max-width:760px}
+ .mobile-med-wizard .wizard-header h2{font-size:clamp(30px,3vw,42px)}
+ .mobile-med-wizard .wizard-header p{font-size:18px}
+ .mobile-med-wizard .wizard-panel, .access-wizard-page{font-size:16px}
+ .access-desktop-details{display:none!important}
+}
+/* Desktop keeps the same guided medication steps, with comfortable widths. */
+@media(min-width:601px){
+ .mobile-med-flow{display:block!important;max-width:760px;margin:0 auto}
+ .access-mobile-flow{display:block!important;max-width:850px;margin:0 auto}
+ .desktop-med-intro,.medication-overview,.access-desktop-details{display:none!important}
+ .mobile-med-wizard{max-width:760px;margin:0 auto}
+ .mobile-med-wizard form{display:flex;flex-direction:column;min-height:540px}
+ .wizard-header{padding:10px 0 22px}
+ .wizard-topline{display:flex;justify-content:space-between;align-items:center;gap:16px}
+ .wizard-eyebrow,.wizard-counter{font-size:14px;font-weight:800;letter-spacing:.09em;color:#667a6d}
+ .wizard-eyebrow{color:#bd5339}
+ .wizard-progress{height:6px;margin:14px 0 25px;overflow:hidden;background:#eaf1e5;border-radius:20px}
+ .wizard-progress span{display:block;height:100%;border-radius:20px;background:#668c42}
+ .wizard-header h2{font-size:clamp(30px,3vw,42px);color:#163722;margin:0 0 9px}
+ .wizard-header p{font-size:18px;color:#556e5d;margin:0}
+ .wizard-panel{flex:1;padding:16px 0;min-width:0}
+ .wizard-fields{display:grid;gap:24px}
+ .mobile-field{display:grid;gap:8px}
+ .mobile-field label,.wizard-color-label{font-size:16px;font-weight:750;color:#173c28}
+ .mobile-field input,.mobile-field select{min-height:50px;width:100%;border:1.5px solid #9fbaa4;border-radius:10px;font-size:16px;padding:11px 14px}
+ .mobile-field-hint{color:#607666;font-size:16px;line-height:1.45;margin:0}
+ .wizard-choices{display:grid;gap:12px;border:0;margin:0;padding:0}
+ .wizard-choice{min-height:56px;border-radius:11px;border:1.5px solid #a4bda9;background:#fff;color:#173c28;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:17px}
+ .wizard-choice.is-selected{background:#edf4e6;border-color:#668c42;font-weight:750}
+ .wizard-note{font-size:16px;line-height:1.5;color:#546f5b;background:#f2f6e9;padding:14px;border-radius:10px;display:flex;gap:10px}
+ .wizard-review dl{margin:0}.wizard-review dl>div{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #e2ebe1;padding:12px 0}
+ .wizard-review dt,.wizard-review dd{font-size:16px}.wizard-review dd{margin:0;font-weight:750}
+ .wizard-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:auto;padding:30px 0 16px}
+ .wizard-back,.wizard-next{min-height:48px;padding:11px 19px;font-size:16px;border-radius:11px;display:inline-flex;align-items:center;gap:10px;font-weight:750}
+ .wizard-back{border:1.5px solid #9bb8a1;background:#fff;color:#173c28;margin-right:auto}
+ .wizard-next{min-width:145px;background:#103f2b;color:#fff;border:1.5px solid #103f2b}
+ .wizard-next:disabled{opacity:.46}
+}
+
+/* v23: selected-marker-only outlines; deeper-blue art; visually clear map controls. */
+.guided-map-frame{background:#256485}
+.guided-svg--local{height:100%;display:block}
+.guided-map-nav{margin:5px 0 14px;gap:12px}
+.guided-map-nav .guided-outline{min-height:48px;flex:1}
+.guided-svg .guided-local-choice:focus-visible circle:first-child,
+.guided-svg .guided-map-checkpoint:focus-visible circle:first-child{stroke:#fff;stroke-width:6px}
+.guided-route-editor .guided-map-frame{max-width:360px}
+.guided-route-editor .guided-map-frame svg{touch-action:pan-y}
+.guided-route-editor .guided-route-handle{touch-action:none;cursor:grab}
+.guided-planner .guided-option-card{max-width:750px;margin:17px auto}
+.guided-planner .guided-option-card .guided-primary{min-height:54px}
+.guided-planner .guided-two-actions{gap:10px}
+.guided-planner .guided-two-actions>.guided-primary{width:auto;flex:1}
+.guided-planner .guided-map-frame--full{max-width:415px}
+.guided-planner .guided-map-frame--local{max-width:790px}
+@media(max-width:480px){
+ .guided-planner{padding:2px 0 25px}
+ .guided-card{padding:17px 15px}
+ .guided-map-nav .guided-outline{font-size:16px;padding:8px 10px}
+ .guided-planner .guided-map-frame--full{max-width:355px}
+}
+
+/* v29 — compact local map/card pairing and comfortable touch controls. */
+.guided-detail-top {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 5px;}
+.guided-detail-top h2 {font-size:clamp(23px,5.5vw,30px);line-height:1.05;margin:0;letter-spacing:-.02em;}
+.guided-detail-top .guided-legend {display:flex;align-items:center;gap:7px;max-width:145px;flex:0 0 auto;font-size:13px;line-height:1.2;color:#264b39;font-family:"DM Sans",sans-serif;font-weight:650;}
+.guided-legend-dot {width:14px;height:14px;flex:0 0 14px;background:white;border:2px solid #264b39;border-radius:50%;}
+.guided-planner .guided-map-frame--local {width:100%;max-width:790px;height:205px;margin:7px auto 9px;}
+.guided-planner .guided-option-card {padding:12px 15px;margin:8px auto 6px;border-radius:16px;display:grid;gap:6px;}
+.guided-planner .guided-option-card h3 {font-size:clamp(19px,4.6vw,23px);margin:0;line-height:1.12;}
+.guided-planner .guided-option-card p {margin:0;font-size:16px;line-height:1.25;}
+.guided-planner .guided-option-card .guided-option-nav {margin-bottom:0;}
+.guided-planner .guided-option-card .guided-option-nav>span {font-size:14px;}
+.guided-planner .guided-option-nav button {min-height:50px;min-width:55px;border-radius:12px;}
+.guided-planner .guided-option-kind {width:max-content;padding:4px 9px;font-size:14px;margin:0;}
+.guided-planner .guided-distance {margin:1px 0 2px;padding:7px 9px;font-size:14px;line-height:1.3;}
+.guided-planner .guided-distance small {font-size:13px;line-height:1.3;margin-top:3px;}
+.guided-planner .guided-option-card .guided-select-action {min-height:64px;width:100%;font-size:19px;padding:12px 16px;margin:4px 0 0;border-radius:13px;}
+.guided-planner .guided-detail-back {display:block;margin:10px auto 3px;width:min(148px,100%);min-height:44px;padding:8px 14px;border-radius:12px;font-size:16px;font-weight:700;}
+@media(max-width:520px) {
+ .guided-planner {padding-top:0;}
+ .guided-detail-top {gap:8px;align-items:flex-start;}
+ .guided-detail-top h2 {max-width:62%;}
+ .guided-detail-top .guided-legend {max-width:132px;font-size:13px;}
+ .guided-planner .guided-map-frame--local {height:185px;}
+ .guided-planner .guided-option-card {padding:12px 14px;margin-top:7px;gap:5px;}
+ .guided-planner .guided-option-nav button {min-height:48px;min-width:52px;}
+ .guided-planner .guided-option-card .guided-select-action {min-height:60px;}
+}
+@media(max-width:375px) {
+ .guided-planner .guided-map-frame--local {height:165px;}
+ .guided-planner .guided-option-card {gap:4px;}
+}
+
+.guided-planner{font-family:"DM Sans", sans-serif;}
+
+.guided-planner .guided-option-card .guided-research-note{font-size:13px;line-height:1.4;color:#526a5c;margin:5px 0 0;}

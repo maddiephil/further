@@ -1,0 +1,33 @@
+/* Further — additional Mapbox UI for the mobile route planner.
+   These rules extend the existing .map-pin design tokens. */
+
+.map-pin--endpoint {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+  font-family: inherit;
+  border-width: 3px;
+}
+
+.map-pin--start { background: #76a935; }
+.map-pin--end { background: #ff694b; }
+
+.map-pin:focus-visible {
+  outline: 3px solid #ff694b;
+  outline-offset: 3px;
+}
+
+.map-token-link {
+  position: relative;
+  z-index: 2;
+  color: #134c2b;
+  text-underline-offset: 3px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Keep map guidance legible beside the Mapbox zoom controls on phones. */
+.map-floating-guide,
+.map-bottom-note {
+  max-width: calc(100% - 95px);
+}

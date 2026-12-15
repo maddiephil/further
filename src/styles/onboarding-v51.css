@@ -1,0 +1,112 @@
+/* Further v51: vector wordmark, lighter selected states, schedule hierarchy.
+   Keep this import AFTER the versioned onboarding styles so changes do not
+   depend on accidental cascade ordering. */
+:root {
+  --further-selected-lime: rgb(212 223 37 / 50%); /* #D4DF25 at 50% */
+}
+
+/* All four app shells use the same clickable orange SVG wordmark. The image
+   includes the compass and path-outlined type, independent of font loading. */
+.further-logo-button {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 44px;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.further-logo-button:focus-visible {
+  outline: 3px solid #f04d24 !important;
+  outline-offset: 4px;
+}
+.further-logo-button img {display:block;object-fit:contain;object-position:left center;max-width:100%;height:auto;}
+.sidebar .brand.further-logo-button {display:inline-flex!important;width:100%;justify-content:flex-start;min-height:52px;padding:3px 0!important;}
+.sidebar .brand.further-logo-button .brand-logo-image {
+  display:block!important;flex:0 1 auto!important;width:min(100%,194px)!important;height:auto!important;max-height:52px!important;
+}
+.workspace .mobile-brand.further-logo-button {
+  align-items:center!important;gap:0!important;padding:3px 0!important;
+  background:transparent!important;border:0!important;
+}
+.workspace .mobile-brand.further-logo-button img.mobile-brand-logo {
+  display:block!important;flex:0 1 auto!important;width:clamp(165px,48vw,218px)!important;
+  height:auto!important;max-height:54px!important;object-fit:contain!important;
+}
+.further-landing__brand.further-logo-button {
+  display:flex!important;justify-content:flex-start!important;align-items:center!important;
+  background:transparent!important;padding:0!important;border:0!important;
+  min-height:48px;max-width:calc(100% - 44px);
+}
+.further-landing__brand.further-logo-button img {
+  display:block!important;flex:0 1 auto!important;
+  width:clamp(174px,48vw,226px)!important;height:auto!important;max-height:48px!important;
+}
+.travel-wizard-topbar {justify-content:flex-start!important;}
+.travel-wizard-topbar .travel-home-logo.further-logo-button {
+  display:inline-flex!important;min-height:44px!important;min-width:0!important;
+  padding:0!important;margin:0!important;justify-content:flex-start!important;
+}
+.travel-wizard-topbar .travel-home-logo.further-logo-button img {
+  width:clamp(165px,46vw,212px)!important;height:auto!important;max-height:50px!important;
+}
+.travel-wizard-topbar .travel-back {margin-left:auto;}
+@media (min-width:701px) {
+  /* On wide screens the shared desktop sidebar is already the home link. */
+  .travel-wizard-topbar .travel-home-logo.further-logo-button {display:none!important;}
+}
+@media (max-width:600px) {
+  /* The former badge layout hid the global header; keep the new logo present. */
+  body .app-layout--badge-edit .topbar {display:flex!important;}
+  .topbar .mobile-brand.further-logo-button {display:inline-flex!important;}
+}
+
+/* Selected highlight panels only. Intentionally DO NOT recolor dark green
+   buttons/text, medication badge palettes, map land/water, or hex transitions. */
+.side-link.is-active,
+.side-link:hover,
+.med-schedule__option.is-selected,
+.med-schedule__weekday.is-selected,
+.med-schedule__daypart.is-selected,
+.med-schedule__calendar-day.is-selected .med-schedule__calendar-date,
+.wizard-choice.is-selected,
+.travel-trail-choice.is-selected,
+.travel-secondary-button.is-active,
+.travel-map-tools button.is-active,
+.badge-toggle.is-selected,
+.wizard-review-section[open] > summary,
+.svg-badge-picker__inverse-switch[aria-checked="true"],
+.medication-autocomplete__option[aria-selected="true"] {
+  background-color:var(--further-selected-lime) !important;
+}
+/* A selection backdrop is translucent; never fade its readable text/icon. */
+:where(.side-link.is-active,.med-schedule__weekday.is-selected,.med-schedule__daypart.is-selected,.wizard-choice.is-selected) {
+  color:#103f2b;
+}
+/* Progress highlights follow the same requested lime; leave the print grain
+   background image intact. The track is deliberately a different neutral. */
+.workspace :is(.wizard-progress,.travel-progress-rail,.access-wizard-progress-bar) > span {
+  background-color:var(--further-selected-lime) !important;
+}
+
+/* Match the non-heading question typography used in the other setup pages. */
+.med-schedule__dayparts > .med-schedule__section-label,
+.med-schedule__duration > .med-schedule__section-label {
+  display:block;
+  color:#103f2b;
+  font-size:clamp(19px,4.7vw,22px)!important;
+  font-weight:700!important;
+  line-height:1.3!important;
+  letter-spacing:0;
+}
+.med-schedule__section-label small {
+  font-size:clamp(14px,3.6vw,16px);
+  font-weight:400;
+}

@@ -1,0 +1,226 @@
+/*
+ * FURTHER — MOBILE-FIRST WELCOME PAGE
+ * -----------------------------------
+ * This page is deliberately separate from the standard app shell.
+ * Uses the user's original SVGs: converted-outlined lettering stays exact.
+ * Fonts are referenced by the Adobe Fonts family names supplied by the user.
+ * To see Dunbar instead of fallbacks, add your licensed Adobe Fonts kit embed
+ * stylesheet to index.html (do not copy font files into the repository).
+ */
+
+/* Only hide the app's navigation chrome while Home is active. Other pages keep it. */
+.app-layout--home { display: block; background: #fcfcfc; }
+.app-layout--home .sidebar,
+.app-layout--home .topbar { display: none; }
+.app-layout--home .workspace { width: 100%; min-height: 100svh; margin: 0; }
+.app-layout--home .content {
+  padding: 0 !important;
+  width: 100%;
+  max-width: none;
+  min-height: 100svh;
+  background: #fcfcfc;
+  overflow: hidden;
+}
+
+.further-landing {
+  min-height: 100svh;
+  background: #fcfcfc;
+  color: #103f2b;
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.further-landing * { box-sizing: border-box; }
+.further-landing__frame {
+  max-width: 500px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(74px, 10.6svh, 105px) 0 32px;
+}
+.further-landing__intro {
+  width: min(calc(100% - 92px), 380px);
+  margin: 0 auto;
+}
+.further-landing__intro h1 {
+  margin: 0 0 12px;
+  color: #103f2b;
+  font-family: "dunbar-tall", "Arial Black", Impact, sans-serif;
+  font-size: clamp(30px, 7.9vw, 38px);
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+.further-landing__intro p {
+  margin: 0;
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(16px, 4.3vw, 19px);
+  line-height: 1.28;
+  letter-spacing: -.015em;
+}
+
+/*
+ * Absolute positioning deliberately reproduces the three overlapping stickers.
+ * All dimensions are proportional to this artboard's width so it scales as a
+ * single composition on iPhone sizes, without changing the SVG proportions.
+ */
+.further-landing__artwork {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 390 / 495;
+  margin: clamp(49px, 7.2svh, 65px) auto 0;
+  isolation: isolate;
+}
+.further-landing__sticker,
+.further-landing__action {
+  position: absolute;
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+.further-landing__sticker {
+  display: block;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.further-landing__action {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 140ms ease, transform 140ms ease;
+}
+.further-landing__action:hover { background: rgba(255,255,255,.04); }
+.further-landing__action:active { transform: translateY(2px); }
+.further-landing__action:focus-visible {
+  outline: 3px solid #154c37;
+  outline-offset: 5px;
+  filter: drop-shadow(0 0 5px rgba(247,106,57,.7));
+}
+/* One geometry definition shared by visible stickers and clipped touch targets. */
+.further-landing__sticker--medications,
+.further-landing__action--medications {
+  width: 103.1%;
+  top: -2.2%;
+  left: -2.6%;
+}
+.further-landing__sticker--trip,
+.further-landing__action--trip {
+  width: 61.5%;
+  top: 21.9%;
+  left: .8%;
+}
+.further-landing__sticker--access,
+.further-landing__action--access {
+  width: 74.4%;
+  top: 51.1%;
+  left: 22.3%;
+}
+.further-landing__sticker--medications { z-index: 3; }
+.further-landing__sticker--trip { z-index: 2; }
+.further-landing__sticker--access { z-index: 1; }
+.further-landing__action--medications {
+  z-index: 6;
+  aspect-ratio: 402 / 197;
+  clip-path: polygon(9% 32%, 82% 1%, 91% 65%, 18% 99%);
+}
+.further-landing__action--trip {
+  z-index: 5;
+  aspect-ratio: 240 / 232;
+  clip-path: polygon(9% 42%, 34% 9%, 77% 18%, 91% 57%, 65% 91%, 26% 82%);
+}
+.further-landing__action--access {
+  z-index: 4;
+  aspect-ratio: 290 / 220;
+  clip-path: polygon(14% 1%, 99% 30%, 86% 99%, 0% 72%);
+}
+.further-landing__triangle {
+  position: absolute;
+  z-index: 1;
+  top: 7.5%;
+  right: 5.5%;
+  width: 0;
+  height: 0;
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+  border-left: 31px solid #f76a39;
+  transform: rotate(-13deg);
+  pointer-events: none;
+}
+@media (min-width: 700px) {
+  .further-landing__frame { padding-top: clamp(82px, 12vh, 132px); }
+  .further-landing__intro { width: min(calc(100% - 98px), 395px); }
+  .further-landing__intro h1 { font-size: 42px; }
+  .further-landing__intro p { font-size: 21px; }
+  .further-landing__artwork { margin-top: 48px; }
+}
+@media (max-width: 355px) {
+  .further-landing__frame { padding-top: 66px; }
+  .further-landing__intro { width: calc(100% - 70px); }
+  .further-landing__artwork { margin-top: 34px; }
+  .further-landing__triangle {
+    border-top-width: 15px;
+    border-bottom-width: 15px;
+    border-left-width: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .further-landing__action { transition: none; }
+}
+
+/* Further v44: adjusted landing composition from the mobile Figma mockup.
+   Brand is live text so Dunbar Tall Extra Bold is used rather than a raster logo.
+   The transparent sticker SVG fills are set in public/home-actions/*.svg. */
+.further-landing__frame {
+  padding-top: clamp(36px, 6svh, 58px);
+  padding-bottom: 22px;
+}
+.further-landing__brand {
+  width: min(calc(100% - 96px), 380px);
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 38px;
+  color: #080b09;
+}
+.further-landing__brand img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex: 0 0 36px;
+}
+.further-landing__brand span {
+  font-family: "dunbar-tall", "Arial Black", Impact, sans-serif;
+  font-weight: 800;
+  font-size: clamp(20px, 5.7vw, 26px);
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+.further-landing__intro {
+  margin-top: clamp(58px, 9.1svh, 85px);
+}
+.further-landing__intro h1 { color: #080b09; }
+.further-landing__intro p { color: #101910; }
+.further-landing__artwork {
+  margin-top: clamp(24px, 4.6svh, 45px);
+  transform: translateY(-8px);
+}
+@media (min-width: 700px) {
+  .further-landing__frame { padding-top: clamp(46px, 7vh, 78px); }
+  .further-landing__brand { width: min(calc(100% - 98px), 395px); }
+  .further-landing__intro { margin-top: clamp(62px, 9vh, 95px); }
+  .further-landing__artwork { margin-top: 36px; }
+}
+@media (max-width: 355px) {
+  .further-landing__brand { width: calc(100% - 70px); }
+  .further-landing__intro { margin-top: 53px; }
+  .further-landing__artwork { margin-top: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .further-landing__artwork { transform: none; }
+}

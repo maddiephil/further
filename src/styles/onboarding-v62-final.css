@@ -1,0 +1,73 @@
+/* Further responsive finish — loaded after v59–v61. All changes are presentation-only. */
+:root { --further-accent-lime: #d4df25; }
+
+/* Keep the pace control and all highlighted mileage treatments on one accent. */
+.travel-wizard .travel-pace-field input#travel-pace[type="range"] { accent-color: var(--further-accent-lime) !important; }
+.travel-wizard .travel-pace-field input#travel-pace[type="range"]::-webkit-slider-thumb { background: var(--further-accent-lime) !important; }
+.travel-wizard .travel-pace-field input#travel-pace[type="range"]::-moz-range-thumb { background: var(--further-accent-lime) !important; }
+.travel-empty-medication .travel-empty-medication__heading { display:flex !important; flex-flow:row nowrap; align-items:center !important; gap: 10px !important; }
+.travel-empty-medication .travel-empty-medication__heading > svg {flex:0 0 auto;}
+.travel-empty-medication .travel-empty-medication__heading > strong {min-width:0; line-height:1.35;}
+
+.review-export .review-export__intro p { line-height:1.6 !important; }
+.review-export .review-export__stop-summary {display:flex;flex-direction:column;gap:9px !important;}
+.review-export .review-export__stop-summary > :is(strong,span,b) {line-height:1.5 !important;}
+.review-export .review-export__stop-pace {margin:12px 0 8px !important;}
+.review-export .review-export__stop-toggle {margin-top:18px !important;min-height:44px !important;}
+.review-export .review-export__stop-preview {row-gap:13px;}
+.review-export .review-export__stop-content {line-height:1.6;}
+
+/* Phones: share the route setup's generous top offset on home and medication screens. */
+@media screen and (max-width:700px) {
+  body .app-layout--home .further-landing__frame {
+    padding-top:calc(env(safe-area-inset-top,0px) + clamp(78px,10svh,106px)) !important;
+    padding-bottom:calc(105px + env(safe-area-inset-bottom,0px)) !important;
+  }
+  body .app-layout--home .further-landing__intro {margin-top:0 !important;}
+  body .app-layout--medications .workspace > .content {
+    padding-top:calc(env(safe-area-inset-top,0px) + clamp(76px,10svh,104px)) !important;
+    padding-bottom:calc(100px + env(safe-area-inset-bottom,0px)) !important;
+  }
+  body .app-layout--medications .mobile-med-flow,
+  body .app-layout--medications .medication-saved-overview {margin-top:0 !important;}
+  /* No per-page footer differences: the home nav is canonical. */
+  
+  
+  
+  
+  /* Schedule section questions use the same visual weight as other wizard questions. */
+  body .app-layout--medications .mobile-med-wizard .med-schedule__section-label {
+    font-size:clamp(19px,5vw,21px) !important;font-weight:700 !important;line-height:1.3 !important;
+  }
+  body .app-layout--medications .mobile-med-wizard .med-schedule__section-label small {font-size:15px !important;font-weight:400 !important;}
+  body .review-export .review-export__stop-toggle {margin-top:18px !important;}
+}
+
+/* Desktop only: sidebar, type, columns and homepage positioning. */
+@media screen and (min-width:1024px) {
+  body .app-layout > .sidebar {width:280px !important;min-width:280px !important;flex-basis:280px !important;}
+  body .app-layout > .sidebar > .brand,
+  body .app-layout > .sidebar > .sidebar-section-title,
+  body .app-layout > .sidebar .sidebar-quote {display:none !important;}
+  body .app-layout > .sidebar > .side-nav > .side-link {min-height:62px !important;font-size:18px !important;gap:15px !important;}
+  body .app-layout > .sidebar > .side-nav > .side-link .side-link-icon svg {width:24px !important;height:24px !important;}
+  body .app-layout .workspace > .content {min-width:0;overflow-wrap:break-word;}
+  body .app-layout .workspace > .content :is(input,select,textarea) {max-width:100%;min-width:0;box-sizing:border-box;}
+  body .app-layout .workspace > .content :is(.mobile-med-wizard,.travel-wizard,.review-export,.guided-planner) {min-width:0;}
+  body .app-layout :is(.med-schedule__section-label,.mobile-field label,.travel-field label,.pct-route-fields label,.guided-planner label) {font-size:clamp(16px,1.2vw,18px) !important;}
+  body .app-layout--home,body .app-layout--home .workspace,
+  body .app-layout--home .further-landing {background-color:rgb(212 223 37 / 12%) !important;}
+  body .app-layout--home .further-landing__artwork {max-width:1030px !important;aspect-ratio:1040 / 430 !important;}
+  body .app-layout--home .further-landing__sticker--medications,
+  body .app-layout--home .further-landing__action--medications {left:0% !important;width:42% !important;top:11% !important;}
+  body .app-layout--home .further-landing__sticker--trip,
+  body .app-layout--home .further-landing__action--trip {left:33.5% !important;width:32% !important;top:17% !important;}
+  body .app-layout--home .further-landing__sticker--access,
+  body .app-layout--home .further-landing__action--access {left:60% !important;width:40% !important;top:17% !important;}
+  /* Allow narrow desktops to keep both columns readable instead of clipping. */
+  body .app-layout .mobile-med-wizard--badge .svg-badge-picker {grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr) !important;}
+  body .app-layout--travel .travel-page--route .pct-route-selector {grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) !important;}
+  body .app-layout .guided-planner .guided-desktop-map-layout,
+  body .app-layout .guided-planner .guided-desktop-detail-layout {grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) !important;}
+}
+@media print { .review-export .review-export__stop-toggle {display:none !important;} }

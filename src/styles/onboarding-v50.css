@@ -1,0 +1,124 @@
+/* Further v50 — targeted fixes to previously approved screens.
+   This is the final refinement layer; don't delete earlier onboarding CSS. */
+
+/* Mobile navigation: icon-only visually, but buttons retain aria-label in App. */
+@media (max-width: 600px) {
+  .sidebar .side-nav .side-link > .side-link-label { display:none !important; }
+  .sidebar .side-nav .side-link {
+    min-height:58px !important;
+    padding:8px 3px !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:0 !important;
+  }
+  .sidebar .side-nav .side-link-icon { display:grid !important;place-items:center !important; }
+  .sidebar .side-nav .side-link-icon svg { width:27px !important;height:27px !important; }
+}
+
+/* Bright lime progress fill + restrained screen-print grain. The width remains
+   driven by the actual wizard step, so accessibility and progress are unchanged. */
+.workspace :is(.wizard-progress,.travel-progress-rail,.access-wizard-progress-bar) > span {
+  background-color:#d4de2a !important;
+  background-image:
+    radial-gradient(circle at 24% 31%, rgba(39,76,57,.16) .6px,transparent .9px),
+    radial-gradient(circle at 72% 66%, rgba(39,76,57,.12) .65px,transparent 1px) !important;
+  background-size:9px 8px,13px 11px !important;
+  background-position:0 0,3px 2px;
+}
+
+/* PCT selectors: the wrapper breaks the older direct-child flex/order cascade.
+   Summary -> start/end fields -> map, in the actual DOM and layout. */
+.workspace .travel-page--route .pct-route-selector,
+.workspace .pct-route-selector {display:flex !important;flex-direction:column !important;gap:9px !important;}
+.workspace .pct-route-selector > .pct-route-summary {order:0 !important;margin:0 !important;}
+.workspace .pct-route-selector > .pct-route-selector__fields-before-map {
+  display:flex !important;flex-direction:column !important;gap:10px !important;
+  width:100%;order:1 !important;align-items:stretch;
+}
+.workspace .pct-route-selector__fields-before-map .pct-route-fields {
+  display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  width:100% !important;max-width:610px !important;margin:0 auto !important;
+  gap:clamp(8px,2.5vw,14px) !important;order:0 !important;
+}
+.workspace .pct-route-selector__fields-before-map .pct-route-map-stage {
+  order:1 !important;width:100% !important;margin:0 auto !important;
+}
+.workspace .pct-route-selector__fields-before-map .pct-route-fields label {min-width:0 !important;}
+.workspace .pct-route-selector__fields-before-map .pct-route-fields select {
+  width:100%;min-width:0;min-height:52px;border-radius:10px !important;
+  overflow:hidden;text-overflow:ellipsis;
+}
+
+/* The trip summary no longer has an unnecessary Trip Overview eyebrow. */
+.travel-trip-overview__top {display:flex;justify-content:flex-end !important;margin-bottom:3px !important;}
+.travel-trip-overview__top button {margin-left:auto;}
+
+/* Keep the carousel preview's outer frame completely still as designs change.
+   Every Illustrator design uses the same normalized viewBox, and a square
+   reserved canvas prevents visible reflow when switching SVG files. */
+.svg-badge-picker__carousel {
+  grid-template-columns:minmax(48px,1fr) minmax(0,260px) minmax(48px,1fr) !important;
+  align-items:center !important;
+}
+.svg-badge-picker__carousel .svg-badge-picker__hero {
+  display:grid !important;place-items:center !important;
+  width:100% !important;min-height:0 !important;
+  flex-shrink:0 !important;overflow:visible;
+}
+.svg-badge-picker__carousel .med-badge--large,
+.svg-badge-picker__carousel .med-badge,
+.svg-badge-picker__carousel .med-badge__svg {
+  display:block !important;position:relative !important;
+  object-fit:contain !important;object-position:center center !important;
+  margin:auto !important;transform:none !important;
+  max-width:100% !important;
+}
+.svg-badge-picker__carousel .med-badge__svg {width:100% !important;height:100% !important;}
+
+/* Pharmacy details: remove the large forced card height and visual gutter.
+   Keep arrow/button targets easy to use even when only one option exists. */
+.guided-planner .guided-desktop-detail-layout .guided-option-card,
+.guided-planner .guided-option-card {
+  min-height:0 !important;height:auto !important;
+  padding:12px 15px !important;gap:4px !important;
+  margin:3px auto 6px !important;
+  align-content:start !important;
+}
+.guided-planner .guided-option-card .guided-option-nav {min-height:43px !important;margin:0 0 2px !important;}
+.guided-planner .guided-option-card .guided-distance {margin:0 !important;padding:2px 0 !important;}
+.guided-planner .guided-option-card > h3,
+.guided-planner .guided-option-card > p {margin:0 !important;line-height:1.25 !important;}
+.guided-planner .guided-option-card .guided-option-kind {margin:2px 0 0 !important;}
+.guided-planner .guided-detail-info {min-height:0 !important;}
+
+/* Compact journey: one line for location and date, with enough room for the
+   date even when a long place name needs to wrap. */
+.review-export .review-export__journey {gap:0 !important;margin:0 0 9px !important;}
+.review-export .review-export__journey-row {padding:7px 0 !important;display:grid;gap:3px;}
+.review-export .review-export__journey-row > span {margin:0 !important;font-size:13px !important;}
+.review-export .review-export__journey-value {
+  display:flex;align-items:baseline;gap:12px;justify-content:space-between;min-width:0;
+}
+.review-export .review-export__journey-value strong {font-size:clamp(15px,3.65vw,18px) !important;line-height:1.26;min-width:0;}
+.review-export .review-export__journey-value time {flex:0 0 auto;white-space:nowrap;color:#587363;font-size:clamp(12px,3.1vw,15px);}
+.review-export .review-export__metric {padding-top:8px !important;font-size:14px;}
+.review-export .review-export__metric strong {font-size:17px;}
+.review-export .review-export__card-heading {margin-bottom:8px !important;}
+
+/* Medication identity is now shown with the saved badge instead of a separate
+   medication-name line. Accessible labels remain in the DOM. */
+.review-export .review-export__stop-preview {display:flex !important;align-items:flex-start !important;gap:10px !important;padding:10px 12px 4px !important;}
+.review-export .review-export__stop-badges {display:flex;flex-wrap:wrap;gap:2px;flex:0 0 46px;align-items:center;justify-content:center;}
+.review-export .review-export__stop-badges .med-badge {width:45px !important;height:45px !important;flex:0 0 45px !important;}
+.review-export .review-export__stop-badges .med-badge__svg {width:100%;height:100%;object-fit:contain;}
+.review-export .review-export__stop-summary {display:grid;gap:3px !important;min-width:0;flex:1;}
+.review-export .review-export__stop-summary > strong {font-size:clamp(15px,3.85vw,18px);line-height:1.27;}
+.review-export .review-export__stop-summary > span {font-size:clamp(14px,3.55vw,16px);line-height:1.3;}
+.review-export .review-export__stop-pace {font-size:13px;padding:5px 8px;line-height:1.3;}
+.review-export .review-export__stop-toggle {margin-top:0 !important;}
+.review-export .review-export__disclosure > summary {gap:0 !important;}
+.review-export .review-export__disclosure > summary h2 {
+  text-transform:uppercase !important;letter-spacing:.02em !important;
+  font-size:clamp(16px,4vw,19px) !important;
+}

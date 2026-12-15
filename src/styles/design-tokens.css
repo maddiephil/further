@@ -1,0 +1,40 @@
+/*
+ * FURTHER DESIGN TOKENS
+ * =====================
+ * Change a token here to update matching elements across the app.
+ * These are a starting palette based on the original prototype.
+ */
+
+:root {
+  /* Brand */
+  --color-forest: #07351f;
+  --color-forest-light: #174a33;
+  --color-moss: #618442;
+  --color-lime: #b6d474;
+  --color-coral: #ff694b;
+
+  /* Surfaces and text */
+  --color-background: #f7f8f3;
+  --color-surface: #ffffff;
+  --color-ink: #18382a;
+  --color-text-subtle: #63776d;
+  --color-stroke: #d8e1d7;
+
+  /* Space scale: build consistent padding and gaps */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Shape and affordances */
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius-large: 20px;
+  --touch-target: 44px;
+
+  /* Content proportions */
+  --mobile-content-max: 500px;
+}
