@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Further font check</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;color:#103f2b;max-width:760px;margin:40px auto;padding:0 20px}h1,h2{line-height:1.1} .sample{font-family:"dunbar-tall",sans-serif;font-size:clamp(36px,8vw,60px);font-weight:800;font-style:normal;font-synthesis:none;margin:20px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f4e9;padding:16px;border-radius:10px}button{font:inherit;padding:10px 16px;border-radius:10px;cursor:pointer}small{display:block}</style></head>
+<body><h1>Further / Font check</h1><p>This page loads the same Adobe kit as Further, without the app's CSS or React. It tests whether the kit registers and loads the exact regular-style weight 800 face.</p><div class="sample">WELCOME.</div><pre id="report" role="status">Checking Adobe Fonts…</pre><button id="copy" type="button">Copy report</button><p><small>For the app itself, inspect WELCOME. in Chrome DevTools → Elements → Computed → Rendered Fonts. A computed font-family alone does not prove the font was rendered.</small></p>
+<script>
+const report = document.querySelector('#report');
+const clean = value => value.replace(/["']/g, '').trim().toLowerCase();
+const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
+  const timer = setTimeout(() => reject(new Error('Timed out after '+ms/1000+' seconds')), ms);
+  promise.then(value => { clearTimeout(timer); resolve(value); }, err => { clearTimeout(timer); reject(err); });
+});
+const link = document.createElement('link');
+link.rel='stylesheet'; link.href='https://use.typekit.net/omg8fut.css';
+const cssLoaded = new Promise((resolve,reject) => { link.onload=resolve; link.onerror=()=>reject(new Error('Adobe stylesheet failed to load')); });
+document.head.append(link);
+(async()=>{
+ const out=['Origin: '+location.origin, 'Kit: '+link.href];
+ try { await withTimeout(cssLoaded, 12000); out.push('Adobe stylesheet: loaded'); }
+ catch(e){out.push('Adobe stylesheet: '+e.message);}
+ const faces=[...document.fonts];
+ const candidates=faces.filter(f=>clean(f.family)==='dunbar-tall');
+ const exact=candidates.filter(f=>{const w=f.weight.trim().split(/\s+/).map(Number);return f.style==='normal' && (w.length===1?w[0]===800:w[0]<=800&&w[1]>=800);});
+ out.push('Registered faces: '+(faces.length?faces.map(f=>`${f.family} | ${f.weight} | ${f.style}`).join('; '):'none'));
+ out.push('Dunbar Tall normal weight 800: '+(exact.length?'registered':'NOT registered'));
+ if(exact.length){
+  try {const loaded=await withTimeout(document.fonts.load('normal 800 48px "dunbar-tall"','WELCOME. INSURANCE & HOME STATE'),12000);out.push('Requested font load: '+(loaded.some(f=>exact.includes(f)&&f.status==='loaded')?'PASS (matching face loaded)':'FAIL (no matching loaded face)'));}
+  catch(e){out.push('Requested font load: FAIL — '+e.message);}
+ }else{out.push('Requested font load: not tested (exact face missing).');}
+ const s=getComputedStyle(document.querySelector('.sample'));out.push('Sample computed CSS: '+s.fontFamily+' / '+s.fontWeight);
+ out.push('Note: the exact glyph font in the real app must still be checked in Rendered Fonts.');report.textContent=out.join('\n');
+})();
+document.querySelector('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(report.textContent);document.querySelector('#copy').textContent='Copied';}catch{document.querySelector('#copy').textContent='Select and copy the report manually';}});
+</script></body></html>

@@ -2,7 +2,7 @@
    Mobile only; do not alter map rendering, stop selectors or desktop layout. */
 @media screen and (max-width:700px) {
   html body .app-layout .guided-planner:is(.guided-planner--map, .guided-planner--detail) {
-    padding-top: clamp(66px, 9svh, 84px) !important;
+    padding-top: clamp(16px, 2.5svh, 26px) !important;
   }
   /* Same headline typography as Schedule, Refills, and Design Your Badge.
      Long map titles may wrap naturally; never clip or stretch the map. */

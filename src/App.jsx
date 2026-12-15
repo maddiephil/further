@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight, ArrowLeft, House, Compass, Map, Pill, ClipboardList, CircleCheck, Plus, X,
   RefreshCw, Upload, FileDown, Printer, CalendarDays, Footprints, Flower2,
-  ShieldCheck, Info, Tent, ExternalLink, Search, Route, Minus, Leaf, AlertTriangle
+  ShieldCheck, Info, Tent, ExternalLink, Search, Route, Minus, AlertTriangle
 } from 'lucide-react';
 import HomePage from './components/HomePage.jsx';
 import HexTileTransition from './components/HexTileTransition.jsx';
@@ -32,7 +32,7 @@ import { loadMedicationData } from './lib/medications.js';
 import { assessMedicationAccess } from './lib/access-planning.js';
 import { loadPharmacies, parsePharmacies } from './lib/pharmacies.js';
 import { createPlanRows, downloadCSV, printPDF } from './lib/exports.js';
-import { coordinatedPharmacyOptions, groupAccessStops } from './lib/stop-coordination.js';
+import { coordinatedPharmacyOptions } from './lib/stop-coordination.js';
 
 const STEPS = [
   { id: 'medications', label: 'Medications', icon: Pill },
@@ -41,7 +41,7 @@ const STEPS = [
 ];
 const COLORS = BADGE_COLORS;
 const uid = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
-const initialTrip = { trail: 'Pacific Crest Trail', from: 'Campo, California', to: 'Northern terminus, Washington', startDate: '', endDate: '', milesPerDay: 14, pathway: 'combination' };
+const initialTrip = { trail: 'Pacific Crest Trail', trailConfirmed: false, from: 'Campo, California', to: 'Northern terminus, Washington', startDate: '', endDate: '', milesPerDay: 14, pathway: 'combination' };
 const initialCoverage = { homeState: '', insuranceProvider: '', insurancePlan: '' };
 const initialMed = { name: '', catalogId: '', genericName: '', formulationId:'', medicationRoute:'', medicationForm:'', specificForm:'', productBrandName:'', form: 'Other', strength: '', schedule: '', ...EMPTY_SCHEDULE, nextRefill: '', refillEveryDays: '', dosesPerFill: '', dosesOnHandAtStart: '', dosesPerScheduledDay: '', formulationUnconfirmed: false, storage: '', ...BADGE_DEFAULTS, badgeDesign: 'lantern' };
 
@@ -50,12 +50,11 @@ function dateLabel(value) {
   const [y,m,d] = value.split('-').map(Number);
   return new Date(y,m-1,d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
-function Sidebar({ active, setActive, medicines, stops }) {
+function Sidebar({ active, setActive }) {
   return <aside className="sidebar">
     <button type="button" className="brand further-logo-button" aria-label="Further — go to home" title="Go to home" onClick={() => setActive('home')}><img className="brand-logo-image" src="/further_type_logo_orange.svg" alt="" /></button>
     <div className="sidebar-section-title">YOUR JOURNEY</div>
     <nav aria-label="Main navigation" className="side-nav">{STEPS.map(({ id,label,icon:Icon }, idx) => <button key={id} type="button" onClick={() => setActive(id)} aria-label={label} title={label} aria-current={(active===id || (active==='access' && id==='trip')) ? 'page' : undefined} className={`side-link ${(active===id || (active==='access' && id==='trip'))?'is-active':''}`}><span className="side-link-icon"><Icon size={18}/></span><span className="side-link-label">{label}</span></button>)}</nav>
-    <div className="sidebar-bottom"><div className="sidebar-stat"><span>IN THIS PLAN</span><strong>{medicines.length} medication{medicines.length!==1?'s':''}</strong><small>{groupAccessStops(stops).length} access stop{groupAccessStops(stops).length!==1?'s':''}</small></div><div className="sidebar-quote"><Leaf size={21}/><span>Make room for<br/><i>what moves you.</i></span></div></div>
   </aside>;
 }
 function SectionHeading({ eyebrow, title, desc, action }) { return <div className="section-heading"><div><span className="eyebrow">{eyebrow?.replace(/^\d+\s*\/\s*/, '')}</span><h1>{title}</h1>{desc && <p>{desc}</p>}</div>{action && <div>{action}</div>}</div>; }
@@ -94,10 +93,9 @@ export default function App() {
     ];
   }, []);
 
-  // Switching from a long access map to Review & Export should always open at
-  // the top of the review, rather than inheriting the previous page's scroll.
+  // Each main screen starts at its shared heading inset, not the prior screen's scroll position.
   useEffect(() => {
-    if (active === 'review' && typeof window !== 'undefined') {
+    if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
   }, [active]);
@@ -223,6 +221,7 @@ export default function App() {
       setEditingMed(null);
       setMobileMedStep(0);
       setMedicationEditorOpen(false);
+      window.scrollTo({top:0,left:0,behavior:'auto'});
       // Return to the saved-medications overview after adding or editing.
       // Route planning can still open Review & Export on completion.
       setActive('medications');
@@ -308,9 +307,9 @@ export default function App() {
   };
 
   return <div className={`app-layout ${active === 'home' ? 'app-layout--home' : ''} ${active === 'trip' ? 'app-layout--travel' : ''} ${active === 'medications' ? 'app-layout--medications' : ''} ${active === 'trip' && travelStep >= 3 ? 'app-layout--trip-overview' : ''} ${active === 'medications' && mobileMedStep === 4 ? 'app-layout--badge-edit' : ''}`}>
-    <Sidebar active={active} setActive={setActive} medicines={medicines} stops={stops} />
+    <Sidebar active={active} setActive={setActive} />
     <div className={`workspace ${active === 'trip' ? 'workspace--travel' : ''}`}>
-      <header className="topbar"><button type="button" className="mobile-brand further-logo-button" aria-label="Further — go to home" title="Go to home" onClick={() => setActive('home')}><img className="mobile-brand-logo" src="/further_type_logo_orange.svg" alt="" /></button><div className="topbar-breadcrumbs"><span className="crumb-active">{trip.trail}</span></div></header>
+      <header className="topbar"><button type="button" className="mobile-brand further-logo-button" aria-label="Further — go to home" title="Go to home" onClick={() => setActive('home')}><img className="mobile-brand-logo" src="/further_type_logo_orange.svg" alt="" /></button>{trip.trailConfirmed && <div className="topbar-breadcrumbs"><span className="crumb-active">{trip.trail}</span></div>}</header>
       <main className="content">
         {active === 'home' && <HomePage
           trip={trip}

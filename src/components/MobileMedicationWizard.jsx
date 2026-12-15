@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -54,6 +55,9 @@ export default function MobileMedicationWizard({
   coverage,
   setCoverage,
 }) {
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [step]);
   const currentScreen = SCREENS[step];
   const firstStep = step === 0;
   const lastStep = step === SCREENS.length - 1;

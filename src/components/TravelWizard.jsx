@@ -99,10 +99,11 @@ export default function TravelWizard({
   function chooseTrail(trail) {
     const defaults = TRAILS.find((option) => option.name === trail);
     setTrip((current) => {
-      if (current.trail === trail) return current;
+      if (current.trail === trail) return { ...current, trailConfirmed: true };
       return {
         ...current,
         trail,
+        trailConfirmed: true,
         from: defaults?.start ?? '',
         to: defaults?.end ?? '',
         startPoint: null,
@@ -117,6 +118,7 @@ export default function TravelWizard({
   }
 
   function next() {
+    if (step === 0) setTrip(current => ({ ...current, trailConfirmed: true }));
     if (step === 1 && (!trip.from.trim() || !trip.to.trim())) return;
     if (step === 2 && (!trip.startDate || !trip.endDate || isDateInvalid)) return;
     setStep((previous) => Math.min(4, previous + 1));

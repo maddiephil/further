@@ -1,5 +1,5 @@
 /* Further v82 — one cross-device type hierarchy.
- * Adobe Fonts kit is linked in /index.html (jdy1fso). Do not distribute
+ * Adobe Fonts kit is linked in /index.html (omg8fut). Do not distribute
  * the licensed Dunbar font files with this project.
  *
  * Display headings = Dunbar Tall Extra Bold, weight 800.
@@ -233,5 +233,337 @@ html body .app-layout :is(
     font-family: var(--further-body-font) !important;
     font-size: clamp(14px, 1.1vw, 16px) !important;
     line-height: 1.45 !important;
+  }
+}
+
+/* Mobile reading scale. WCAG does not specify a minimum font size; use a
+ * 16px-equivalent body/control baseline and 14px-equivalent compact metadata.
+ * Relative units retain user font preferences. Keep authored display titles. */
+@media screen and (max-width:700px) {
+  html body .app-layout .workspace > .content :is(
+    p, label, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+    select, textarea, .review-export__stop-summary > span,
+    .travel-trail-choice strong, .travel-medication-row strong,
+    .guided-option-card strong, .review-export__stop-content label
+  ) {
+    font-size: max(1rem, 16px);
+    line-height: 1.5;
+  }
+  html body .app-layout .workspace > .content :is(
+    .mobile-field input, .mobile-field select, .med-schedule__field input,
+    .med-schedule__field select, .travel-field input, .travel-field select,
+    .pct-route-fields select, .insurance-profile-field input,
+    .insurance-profile-field select, .review-export__stop-content input,
+    textarea, .medication-autocomplete__input
+  ) {
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+    min-height: 44px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  html body .app-layout .workspace > .content :is(
+    .med-schedule__calendar-weekdays span, .med-schedule__calendar-day,
+    .med-schedule__daypart span, .med-schedule__error,
+    .med-schedule__calendar-heading strong, .travel-pace-range,
+    .travel-medication-row small, .travel-empty-medication p,
+    .travel-access-card p, .travel-trail-choice small,
+    .pct-route-map-option__title, .pct-route-map-option__value strong,
+    .pct-route-map-option__value small, .guided-detail-top .guided-legend,
+    .guided-distance small, .guided-stop-picker__shared small,
+    .guided-option-coverage, .guided-option-card .guided-research-note,
+    .review-export__journey-row > span, .review-export__journey-value time,
+    .review-export__stop-pace, .review-export__shared-note,
+    .review-export__remove-medication, .review-export__stop-toggle,
+    .travel-medication-status, .med-access-eyebrow, .pct-planner-eyebrow,
+    .pct-source-chip, .pct-type-line, .pct-card-steps, .pct-footer,
+    .pct-select-stop, .pct-show-all, .further-coverage__tag,
+    .insurance-field-hint, .insurance-profile-hint, .insurance-profile-suggestions small
+  ) {
+    font-size: max(.875rem, 14px) !important;
+    line-height: 1.45 !important;
+  }
+  /* Darken subdued information on the light card surfaces; retain white-on-
+     forest actions, warning semantics, and user-selected badge artwork. */
+  html body .app-layout .workspace > .content :is(
+    .field-hint, .mobile-field-hint, .medication-autocomplete__list small,
+    .medication-autocomplete__empty, .insurance-profile-hint,
+    .insurance-field-hint, .insurance-profile-suggestions small,
+    .med-product-help, .travel-quiet-note, .travel-field-hint,
+    .travel-medication-row small, .travel-trail-choice:not(:disabled) small,
+    .med-schedule__calendar-weekdays span, .travel-pace-range,
+    .guided-option-coverage, .guided-option-card .guided-research-note,
+    .review-export__journey-row > span, .review-export__journey-value time,
+    .medication-saved-overview__content p, .pct-access-list-row span
+  ) { color: #365846 !important; }
+  html body .app-layout .workspace > .content :is(
+    .review-export__journey-value, .review-export__stop-summary,
+    .review-export__medicine > div, .travel-field, .mobile-field,
+    .med-schedule__field, .insurance-profile-field
+  ) { min-width:0; overflow-wrap:anywhere; }
+  html body .app-layout .review-export .review-export__journey-value time {
+    white-space:normal;
+  }
+  html body .app-layout .review-export .review-export__journey-value {
+    flex-wrap:wrap;
+  }
+  html body .app-layout .workspace > .content :is(
+    .wizard-next, .wizard-back, .travel-next, .travel-secondary-button,
+    .review-export__primary, .review-export__outline, .review-export__stop-toggle,
+    .guided-primary, .guided-outline, .further-edit-link, .review-export__remove-medication
+  ) { min-height:44px !important; white-space:normal; }
+  html body .app-layout .workspace > .content :is(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid #145c87 !important;
+    outline-offset: 2px;
+    scroll-margin-bottom:calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  html body .app-layout .med-schedule__calendar-day {
+    height:auto; min-height:44px;
+  }
+  html body .app-layout .med-schedule__calendar-grid {
+    grid-auto-rows:minmax(44px, auto);
+  }
+  html body .app-layout .med-schedule__calendar-weekdays {
+    grid-auto-rows:minmax(30px, auto);
+  }
+  html body .app-layout .med-schedule__calendar-date {
+    width: min(100%, 2rem); min-height:2rem; height:auto;
+  }
+}
+
+/* Mobile reflow: native iOS date controls have an intrinsic minimum width.
+   Use flexible tracks and full-width controls; do not hide overflow to mask it. */
+@media screen and (max-width: 700px) {
+  html body .app-layout .workspace > .content :is(
+    .wizard-panel, .med-schedule, .med-schedule__duration,
+    .med-schedule__date-grid, .med-schedule__cycle-grid,
+    .travel-page--timing, .travel-field, .travel-pace-field,
+    .guided-desktop-detail-layout, .guided-detail-info, .guided-option-card,
+    .pct-map-card, .pct-access-list-row > div
+  ) { min-inline-size:0; max-inline-size:100%; }
+  html body .app-layout .workspace > .content :is(.med-schedule__date-grid,.med-schedule__cycle-grid) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  html body .app-layout .workspace > .content input[type="date"] {
+    display:block;
+    box-sizing:border-box;
+    inline-size:100% !important;
+    width:100% !important;
+    min-inline-size:0 !important;
+    min-width:0 !important;
+    max-inline-size:100% !important;
+    max-width:100% !important;
+    min-height:48px;
+    font-size:max(1rem,16px) !important;
+    -webkit-appearance:none;
+    appearance:none;
+    text-align:start;
+  }
+  html body .app-layout .workspace > .content input[type="date"]::-webkit-date-and-time-value {
+    min-width:0; text-align:start; margin:0;
+  }
+  html body .app-layout .workspace > .content input[type="date"]::-webkit-datetime-edit {
+    min-width:0; padding:0;
+  }
+  html body .app-layout .workspace > .content :is(.travel-page--timing,.guided-two-fields,.pct-window-tools) > * {
+    min-width:0;
+  }
+  html body .app-layout .workspace > .content :is(.wizard-actions,.travel-bottom-actions,.guided-map-footer,.review-export__actions) {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px !important;
+    align-items:stretch;
+    max-width:100%; min-width:0;
+  }
+  html body .app-layout .workspace > .content :is(.wizard-actions,.travel-bottom-actions,.guided-map-footer,.review-export__actions) > button {
+    min-width:0 !important; width:100% !important; max-width:100%;
+    margin-inline:0 !important; padding-inline:8px !important;
+    min-height:48px !important; height:auto !important;
+    white-space:normal !important; overflow-wrap:anywhere;
+    line-height:1.25 !important; text-align:center;
+  }
+  html body .app-layout .workspace > .content :is(.wizard-actions,.travel-bottom-actions,.guided-map-footer) > button:only-child {
+    grid-column:2;
+  }
+  html body .app-layout .workspace > .content :is(.guided-option-card,.pct-map-card) :is(h3,p,.guided-distance,.guided-option-kind,.pct-name,.pct-type-line span) {
+    min-width:0; max-width:100%; white-space:normal !important;
+    word-break:normal !important; overflow-wrap:break-word !important;
+    text-align:start; line-height:1.35 !important;
+  }
+  html body .app-layout .workspace > .content .guided-option-card {
+    grid-template-columns:minmax(0,1fr); min-height:0 !important;
+  }
+  html body .app-layout .workspace > .content .guided-option-card > h3 {
+    font-family:var(--further-body-font) !important;
+    font-size:max(1.25rem,20px) !important; font-weight:700 !important;
+  }
+  html body .app-layout .workspace > .content .guided-option-card > p {
+    font-size:max(1rem,16px) !important;
+  }
+  html body .app-layout .workspace > .content :is(.guided-option-nav,.pct-type-line,.pct-footer) { flex-wrap:wrap; gap:8px; }
+  html body .app-layout .workspace > .content .guided-option-kind { width:fit-content; }
+  html body .app-layout .workspace > .content :is(.guided-option-nav button,.guided-stop-picker__arrow,.pct-card-steps button) {
+    min-width:44px; min-height:44px; flex-shrink:0;
+  }
+  html body .app-layout .workspace > .content :is(.guided-stop-picker__jump,.guided-stop-picker__open,.travel-secondary-button,.pct-select-stop,.pct-show-all) {
+    min-width:0 !important; max-width:100%; white-space:normal !important; overflow-wrap:anywhere;
+  }
+  html body .app-layout .workspace > .content .pct-access-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+  html body .app-layout .workspace > .content .pct-access-list-row > div { overflow-wrap:break-word; }
+  html body .app-layout .workspace > .content .pct-access-list-row > span { white-space:normal; }
+}
+@media screen and (max-width:480px) {
+  html body .app-layout .workspace > .content :is(.med-schedule__date-grid,.guided-two-fields) {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  html body .app-layout .workspace > .content .review-export__actions { grid-template-columns:minmax(0,1fr); }
+}
+
+/* v85 — final display refinements, scoped to actual controls and screens. */
+@media screen {
+  html body .app-layout > aside.sidebar > nav.side-nav > button.side-link:is(.is-active,:hover) {
+    background:var(--further-selected-lime) !important;
+    color:#103f2b !important;
+  }
+  html body .app-layout > aside.sidebar > nav.side-nav > button.side-link:is(.is-active,:hover) :is(.side-link-label,.side-link-icon,svg) {
+    color:#103f2b !important; opacity:1 !important;
+  }
+  html body .app-layout .workspace > .content :is(
+    .travel-trail-choice.is-selected,.med-schedule__option.is-selected,
+    .med-schedule__weekday.is-selected,.med-schedule__daypart.is-selected,
+    .med-schedule__calendar-day.is-selected .med-schedule__calendar-date,
+    .wizard-choice.is-selected,.travel-secondary-button.is-active,
+    .travel-map-tools button.is-active,.badge-toggle.is-selected,
+    .medication-autocomplete__option[aria-selected="true"]
+  ) {
+    background-color:var(--further-selected-lime) !important;
+    color:#103f2b !important;
+  }
+  html body .app-layout .workspace > .content .travel-trail-choice.is-selected :is(strong,small,svg) {
+    color:#103f2b !important; opacity:1 !important;
+  }
+  html body .app-layout .workspace > .content :is(.guided-detail-top,.guided-detail-top .guided-legend) {
+    min-width:0;
+  }
+  html body .app-layout .guided-planner:has(> .guided-detail-top) .guided-detail-top {
+    min-height:0; justify-content:flex-start; align-items:center; flex-wrap:wrap;
+    gap:8px 20px; margin:0 0 18px !important;
+  }
+  html body .app-layout .guided-planner .guided-detail-top h2 {max-width:100%; margin:0 !important;}
+  html body .app-layout .guided-planner .guided-detail-top .guided-legend {
+    max-width:100%; flex:0 1 auto; font-size:14px !important; color:#103f2b;
+  }
+  html body .app-layout .guided-planner .guided-detail-actions {margin-top:24px !important;}
+}
+@media screen and (min-width:701px) {
+  html body .app-layout .mobile-med-wizard .med-schedule :is(.med-schedule__trigger,.med-schedule__option,.med-schedule__option strong,.med-schedule__trigger > span) {
+    font-family:var(--further-body-font) !important;
+    font-size:17px !important; font-weight:600 !important; line-height:1.35 !important; letter-spacing:0 !important;
+  }
+  html body .app-layout .mobile-med-wizard--badge .wizard-actions {
+    margin-top:auto !important; padding-top:clamp(40px,8vh,90px) !important;
+  }
+}
+@media screen and (min-width:1024px) {
+  html body .app-layout--travel .workspace > .content:has(.travel-wizard--step-1) {
+    padding-top:16px !important; padding-bottom:16px !important;
+  }
+  html body .app-layout--travel .travel-wizard--step-1 {padding-top:0 !important; padding-bottom:0 !important; min-height:0 !important;}
+  html body .app-layout--travel .travel-wizard--step-1 > .travel-wizard-topbar {margin-bottom:8px !important;}
+  html body .app-layout--travel .travel-wizard--step-1 > .travel-progress-rail {margin:6px 0 12px !important;}
+  html body .app-layout--travel .travel-wizard--step-1 .travel-bottom-actions {padding:16px 0 0 !important; margin-top:0 !important;}
+  html body .app-layout .guided-planner .guided-desktop-map-layout > .guided-map-frame--full {
+    height:clamp(230px,calc(100svh - 320px),640px) !important;
+  }
+  html body .app-layout .guided-planner .guided-desktop-detail-layout > .guided-map-frame--local {
+    height:clamp(210px,42svh,430px) !important;
+  }
+}
+@media screen and (max-width:700px) {
+  html body .app-layout .workspace > .content .travel-trail-choice strong {
+    font-size:max(1.125rem,18px) !important; line-height:1.35 !important;
+  }
+  html body .app-layout .workspace > .content .travel-trail-choice small {
+    font-size:max(1rem,16px) !important; line-height:1.4 !important;
+  }
+  html body .app-layout .guided-planner .guided-detail-top {gap:6px 12px;}
+  html body .app-layout .guided-planner .guided-detail-actions {margin-top:18px !important;}
+}
+@media screen and (min-width:1024px) {
+  /* Keep the final wizard's controls near the same lower action line as the
+     rest of the desktop setup, without positioning them over the artwork. */
+  html body .app-layout .mobile-med-wizard--badge > form {
+    min-height:max(540px, calc(100svh - 205px));
+  }
+}
+
+/* v86 — shared screen-start grid. A real progress rail and its empty
+   counterpart occupy the same vertical slot. No fake progress on summaries. */
+@media screen and (max-width:700px) {
+  html body .app-layout {
+    --further-mobile-progress-top:18px;
+    --mobile-progress-title-gap:20px;
+    --further-screen-title-top:43px;
+  }
+  html body .app-layout--medications .workspace > .content:has(.mobile-med-wizard),
+  html body .app-layout--travel .workspace > .content:has(.travel-wizard) {
+    padding-top:calc(env(safe-area-inset-top,0px) + var(--further-mobile-progress-top)) !important;
+  }
+  html body .app-layout .workspace > .content:has(> .review-export),
+  html body .app-layout--medications .workspace > .content:has(> .medication-saved-overview):not(:has(.mobile-med-wizard)),
+  html body .app-layout .workspace > .content:has(.access-map-direct) {
+    padding-top:calc(env(safe-area-inset-top,0px) + var(--further-screen-title-top)) !important;
+  }
+  html body .app-layout .workspace > .content :is(.access-mobile-flow,.access-map-direct,.guided-planner,.review-export,.medication-saved-overview) {
+    margin-top:0 !important; padding-top:0 !important;
+  }
+  html body .app-layout .workspace > .content .medication-saved-overview {padding-inline:0 !important;}
+  html body .app-layout--home .workspace .further-landing__frame {
+    padding-top:calc(env(safe-area-inset-top,0px) + var(--further-screen-title-top)) !important;
+  }
+  html body .app-layout .guided-planner:is(.guided-planner--map,.guided-planner--detail) {padding-top:0 !important;}
+  html body .app-layout .guided-planner .guided-detail-top {align-items:flex-start;}
+  html body .app-layout .guided-planner > h2 {margin-top:0 !important;}
+  html body .app-layout--travel .travel-wizard:is(.travel-wizard--step-3,.travel-wizard--step-4) > .travel-wizard-topbar {
+    order:3; margin:12px 0 0 !important; justify-content:flex-end;
+  }
+  html body .app-layout--travel .travel-wizard:is(.travel-wizard--step-3,.travel-wizard--step-4) > .travel-wizard-topbar .travel-back {min-height:44px;}
+  html body .app-layout .workspace > .content :is(.wizard-header #wizard-title,.travel-title,.review-export__intro h1,.medication-saved-overview > h1,.guided-planner > h2,.guided-detail-top h2,.further-landing__intro h1) {
+    font-size:clamp(32px,8.4vw,43px) !important; line-height:1.05 !important; margin-top:0 !important;
+  }
+}
+@media screen and (min-width:1024px) {
+  html body .app-layout {--further-desktop-rail-y:150px; --further-desktop-title-y:167px; --further-desktop-header-h:76px;}
+  html body .app-layout .workspace:not(:has(> .topbar .topbar-breadcrumbs)) {--further-desktop-header-h:0px;}
+  html body .app-layout:not(.app-layout--home) .workspace > .content {
+    padding-top:calc(var(--further-desktop-title-y) - var(--further-desktop-header-h)) !important;
+  }
+  html body .app-layout--medications .workspace > .content:has(.mobile-med-wizard),
+  html body .app-layout--travel .workspace > .content:has(.travel-wizard),
+  html body .app-layout--travel .workspace > .content:has(.travel-wizard--step-1) {
+    padding-top:calc(var(--further-desktop-rail-y) - var(--further-desktop-header-h)) !important;
+  }
+  html body .app-layout--medications .workspace > .content :is(.mobile-med-flow,.mobile-med-wizard,.wizard-header),
+  html body .app-layout--travel .workspace > .content .travel-wizard,
+  html body .app-layout .workspace > .content :is(.review-export,.medication-saved-overview,.access-mobile-flow,.access-map-direct,.guided-planner) {
+    padding-top:0 !important; margin-top:0 !important;
+  }
+  html body .app-layout--medications .mobile-med-wizard .wizard-progress,
+  html body .app-layout--travel .travel-wizard > .travel-progress-rail {
+    height:5px !important; margin:0 0 12px !important;
+  }
+  html body .app-layout--travel .travel-wizard {position:relative;}
+  html body .app-layout--travel .travel-wizard > .travel-wizard-topbar {
+    position:absolute; inset: auto 0 calc(100% + 8px) 0;
+    margin:0 !important; min-height:44px; justify-content:flex-end;
+  }
+  html body .app-layout--travel .travel-wizard > .travel-wizard-topbar .travel-home-logo {display:none !important;}
+  html body .app-layout .workspace > .content :is(.wizard-header #wizard-title,.travel-title,.review-export__intro h1,.medication-saved-overview > h1,.guided-planner > h2,.guided-detail-top h2) {margin-top:0 !important;}
+  html body .app-layout .guided-planner .guided-detail-top {align-items:flex-start;}
+  html body .app-layout--medications .mobile-med-wizard--badge .wizard-header {padding-bottom:24px !important;}
+  html body .app-layout--medications .mobile-med-wizard > form {min-height:max(0px,calc(100svh - var(--further-desktop-rail-y) - 36px)) !important;}
+  html body .app-layout--medications .mobile-med-wizard--badge .wizard-actions {padding-top:32px !important;}
+  html body .app-layout--home .workspace .further-landing__frame {
+    padding-top:calc(var(--further-desktop-title-y) - var(--further-desktop-header-h)) !important;
   }
 }

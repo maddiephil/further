@@ -46,7 +46,6 @@
 /* Desktop only: sidebar, type, columns and homepage positioning. */
 @media screen and (min-width:1024px) {
   body .app-layout > .sidebar {width:280px !important;min-width:280px !important;flex-basis:280px !important;}
-  body .app-layout > .sidebar > .brand,
   body .app-layout > .sidebar > .sidebar-section-title,
   body .app-layout > .sidebar .sidebar-quote {display:none !important;}
   body .app-layout > .sidebar > .side-nav > .side-link {min-height:62px !important;font-size:18px !important;gap:15px !important;}

@@ -115,7 +115,6 @@ export default function PCTGuidedMap({trip, setTrip, medicine, medicines = [], p
   const [focusedCheckpointId, setFocusedCheckpointId] = useState('');
   const [dragging, setDragging] = useState(null);
   const mapRef = useRef(null);
-  const topRef = useRef(null);
   const [startId, setStartId] = useState(() => routePoints.find(p=>trip.from?.toLowerCase().includes(p.name.toLowerCase()))?.id || routePoints[0].id);
   const [endId, setEndId] = useState(() => routePoints.find(p=>trip.to?.toLowerCase().includes(p.name.toLowerCase()))?.id || routePoints[routePoints.length-1].id);
   const [pace, setPace] = useState(Number(trip.milesPerDay) || 17);
@@ -208,7 +207,7 @@ export default function PCTGuidedMap({trip, setTrip, medicine, medicines = [], p
       mapHelpSeen.current = true;
     }
     setPage(next);
-    topRef.current?.scrollIntoView?.({behavior:'auto',block:'start'});
+    window.scrollTo({top:0,left:0,behavior:'auto'});
   };
   const locationForMile = (mile) => {
     if (!trailPath) return {x:MAP_WIDTH/2,y:MAP_HEIGHT/2};
@@ -291,7 +290,7 @@ export default function PCTGuidedMap({trip, setTrip, medicine, medicines = [], p
     onOpen:openCheckpoint,onActiveOption:setCardIndex,onDragStart:setDragging,onDragMove,
     onDragEnd:()=>setDragging(null),dragging,onRouteKey};
 
-  return <div className={`guided-planner guided-planner--${page}`} ref={topRef}>
+  return <div className={`guided-planner guided-planner--${page}`}>
     {page==='overview' && <>
       <h2>Medication access</h2>
       <section className="guided-card"><div className="guided-card-header"><button type="button" className="further-edit-link" onClick={()=>navigate('route')} aria-label="Edit trip route">Edit</button></div>

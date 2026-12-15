@@ -31,7 +31,6 @@ export default function HomePage({ onNavigate }) {
           <p>You deserve to go on the adventure<br className="further-landing__line-break" /> of a lifetime. Let’s get started.</p>
         </header>
         <nav className="further-landing__artwork" aria-label="Choose where to begin">
-          <span className="further-landing__triangle" aria-hidden="true" />
           {/* The artwork and the clipped tap targets are separate: cropping a
               button itself would cut off the Illustrator's curved outlines. */}
           {HOME_ACTIONS.map(({ id, asset }) => (

@@ -85,7 +85,7 @@
     transform: none !important;
   }
   html body .app-layout > aside.sidebar > nav.side-nav > button.side-link.is-active {
-    background: #e9ef9e !important;
+    background: var(--further-selected-lime, #d4df25) !important;
   }
   html body .app-layout > aside.sidebar > nav.side-nav > button.side-link > .side-link-label,
   html body .app-layout > aside.sidebar > nav.side-nav > button.side-link > .step-count { display: none !important; }
@@ -118,13 +118,16 @@
      Use one inset for both, then remove the trail wizard's extra inset.
      This applies only where a progress rail exists, not Home/Review. */
   html body .app-layout {
-    --further-mobile-progress-top: calc(24px + clamp(44px, 6svh, 62px) + 12px);
+    --further-mobile-progress-top: clamp(20px, 4svh, 36px);
     --further-mobile-question-size: 18px;
     --further-mobile-question-control-gap: 12px;
   }
   html body .app-layout--medications .workspace > .content:has(.mobile-med-wizard),
   html body .app-layout--travel .workspace > .content:has(.travel-wizard) {
     padding-top: calc(env(safe-area-inset-top, 0px) + var(--further-mobile-progress-top)) !important;
+  }
+  html body .app-layout--travel .travel-wizard:is(.travel-wizard--step-3, .travel-wizard--step-4) {
+    padding-top: 0 !important;
   }
   /* Match medication and route rails by measuring the actual first child:
      the medication header and travel wizard both begin flush with the
@@ -221,7 +224,7 @@
   /* Review has no progress rail. Position its title at the corresponding
      heading height without inserting a decorative or fake progress bar. */
   html body .app-layout .workspace > .content:has(> .review-export) {
-    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(108px, 14svh, 128px)) !important;
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(48px, 7svh, 66px)) !important;
   }
   html body .app-layout .review-export .review-export__intro > p {
     color: #103f2b !important;

@@ -8,7 +8,7 @@
   /* Camera-safe top rhythm: the route setup is the visual reference.
      No separate top logo consumes this space. */
   html body .app-layout--home .further-landing__frame {
-    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(76px, 10svh, 104px)) !important;
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(24px, 4svh, 38px)) !important;
     padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important;
   }
   html body .app-layout--home .further-landing__intro {
@@ -18,7 +18,7 @@
     margin-top: clamp(18px, 3.2svh, 28px) !important;
   }
   html body .app-layout--medications .workspace > .content {
-    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(72px, 9.5svh, 96px)) !important;
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(24px, 4svh, 38px)) !important;
     padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
   }
   html body .app-layout--medications .mobile-med-wizard .wizard-header {
