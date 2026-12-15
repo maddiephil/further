@@ -1,0 +1,625 @@
+[
+  {
+    "id": "r000",
+    "name": "Campo",
+    "mile": 1.4,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r001",
+    "name": "Lake Morena",
+    "mile": 20.0,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r002",
+    "name": "Mount Laguna",
+    "mile": 41.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r003",
+    "name": "Julian",
+    "mile": 77.3,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r004",
+    "name": "Banner",
+    "mile": 77.3,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r005",
+    "name": "Shelter Valley",
+    "mile": 77.3,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r006",
+    "name": "Warner Springs",
+    "mile": 109.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r007",
+    "name": "Holcomb Village",
+    "mile": 111.3,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r008",
+    "name": "Anza",
+    "mile": 151.9,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r009",
+    "name": "Paradise Valley Café",
+    "mile": 151.9,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r010",
+    "name": "Lake Hemet",
+    "mile": 168.6,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r011",
+    "name": "Idyllwild",
+    "mile": 179.4,
+    "state": "CA",
+    "note": "Side trail may be required"
+  },
+  {
+    "id": "r012",
+    "name": "Cabazon",
+    "mile": 209.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r013",
+    "name": "Banning",
+    "mile": 209.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r014",
+    "name": "Big Bear Lake / Big Bear City",
+    "mile": 266.1,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r015",
+    "name": "Fawnskin",
+    "mile": 277.7,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r016",
+    "name": "Cajon Junction",
+    "mile": 342.0,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r017",
+    "name": "Wrightwood",
+    "mile": 369.4,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r018",
+    "name": "Crystal Lake",
+    "mile": 383.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r019",
+    "name": "Soledad Canyon",
+    "mile": 444.3,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r020",
+    "name": "Acton",
+    "mile": 444.3,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r021",
+    "name": "Agua Dulce",
+    "mile": 454.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r022",
+    "name": "Green Valley",
+    "mile": 478.2,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r023",
+    "name": "Lake Hughes",
+    "mile": 485.7,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r024",
+    "name": "Neenach",
+    "mile": 517.6,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r025",
+    "name": "Mojave",
+    "mile": 566.4,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r026",
+    "name": "Tehachapi",
+    "mile": 566.4,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r027",
+    "name": "Lake Isabella",
+    "mile": 652.0,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r028",
+    "name": "Inyokern",
+    "mile": 652.0,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r029",
+    "name": "Ridgecrest",
+    "mile": 652.0,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r030",
+    "name": "Kennedy Meadows South",
+    "mile": 702.2,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r031",
+    "name": "Lone Pine",
+    "mile": 744.5,
+    "state": "CA",
+    "note": "Side trail may be required"
+  },
+  {
+    "id": "r032",
+    "name": "Independence",
+    "mile": 789.1,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r033",
+    "name": "Bishop",
+    "mile": 789.1,
+    "state": "CA",
+    "note": "Side trail may be required"
+  },
+  {
+    "id": "r034",
+    "name": "Muir Trail Ranch",
+    "mile": 857.7,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r035",
+    "name": "Vermilion Valley Resort",
+    "mile": 874.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r036",
+    "name": "Red’s Meadow",
+    "mile": 906.6,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r037",
+    "name": "Mammoth Lakes",
+    "mile": 906.6,
+    "state": "CA",
+    "note": "Side trail may be required"
+  },
+  {
+    "id": "r038",
+    "name": "Tuolumne Meadows",
+    "mile": 942.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r039",
+    "name": "Bridgeport",
+    "mile": 1016.9,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r040",
+    "name": "Kennedy Meadows North",
+    "mile": 1016.9,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r041",
+    "name": "Markleeville",
+    "mile": 1048.4,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r042",
+    "name": "Kirkwood",
+    "mile": 1076.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r043",
+    "name": "Meyers / South Lake Tahoe",
+    "mile": 1090.8,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r044",
+    "name": "Echo Lake",
+    "mile": 1092.3,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r045",
+    "name": "Olympic Village",
+    "mile": 1135.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r046",
+    "name": "Donner Summit",
+    "mile": 1153.4,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r047",
+    "name": "Soda Springs",
+    "mile": 1153.4,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r048",
+    "name": "Truckee",
+    "mile": 1153.4,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r049",
+    "name": "Sierra City",
+    "mile": 1195.4,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r050",
+    "name": "Graeagle via Gold Lake",
+    "mile": 1211.6,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r051",
+    "name": "La Porte",
+    "mile": 1234.8,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r052",
+    "name": "Bucks Lake",
+    "mile": 1263.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r053",
+    "name": "Quincy",
+    "mile": 1267.9,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r054",
+    "name": "Belden",
+    "mile": 1286.8,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r055",
+    "name": "Chester",
+    "mile": 1331.1,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r056",
+    "name": "Old Station",
+    "mile": 1373.5,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r057",
+    "name": "Burney",
+    "mile": 1411.3,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r058",
+    "name": "Fall River Mills",
+    "mile": 1411.3,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r059",
+    "name": "McArthur-Burney Falls State Park",
+    "mile": 1419.0,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r060",
+    "name": "Castella",
+    "mile": 1501.1,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r061",
+    "name": "Dunsmuir",
+    "mile": 1501.1,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r062",
+    "name": "Mount Shasta",
+    "mile": 1501.1,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r063",
+    "name": "Callahan",
+    "mile": 1560.2,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r064",
+    "name": "Etna",
+    "mile": 1599.7,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r065",
+    "name": "Seiad Valley",
+    "mile": 1655.9,
+    "state": "CA",
+    "note": ""
+  },
+  {
+    "id": "r066",
+    "name": "Callahan’s Lodge",
+    "mile": 1718.7,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r067",
+    "name": "Ashland",
+    "mile": 1718.7,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r068",
+    "name": "Hyatt Lake",
+    "mile": 1742.7,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r069",
+    "name": "Fish Lake",
+    "mile": 1773.4,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r070",
+    "name": "Mazama Village at Crater Lake",
+    "mile": 1821.7,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r071",
+    "name": "Shelter Cove",
+    "mile": 1906.6,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r072",
+    "name": "Elk Lake",
+    "mile": 1952.6,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r073",
+    "name": "Sisters",
+    "mile": 1983.8,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r074",
+    "name": "Bend",
+    "mile": 1983.8,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r075",
+    "name": "Big Lake Youth Camp",
+    "mile": 1995.1,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r076",
+    "name": "Olallie Lake",
+    "mile": 2045.6,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r077",
+    "name": "Government Camp",
+    "mile": 2086.5,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r078",
+    "name": "Timberline Lodge",
+    "mile": 2097.0,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r079",
+    "name": "Cascade Locks",
+    "mile": 2146.7,
+    "state": "OR",
+    "note": ""
+  },
+  {
+    "id": "r080",
+    "name": "Stevenson",
+    "mile": 2147.2,
+    "state": "WA",
+    "note": ""
+  },
+  {
+    "id": "r081",
+    "name": "Trout Lake",
+    "mile": 2228.9,
+    "state": "WA",
+    "note": ""
+  },
+  {
+    "id": "r082",
+    "name": "White Pass",
+    "mile": 2294.9,
+    "state": "WA",
+    "note": ""
+  },
+  {
+    "id": "r083",
+    "name": "Snoqualmie Pass",
+    "mile": 2393.1,
+    "state": "WA",
+    "note": ""
+  },
+  {
+    "id": "r084",
+    "name": "Stevens Pass",
+    "mile": 2464.1,
+    "state": "WA",
+    "note": ""
+  },
+  {
+    "id": "r085",
+    "name": "Skykomish",
+    "mile": 2464.1,
+    "state": "WA",
+    "note": ""
+  },
+  {
+    "id": "r086",
+    "name": "Stehekin",
+    "mile": 2571.9,
+    "state": "WA",
+    "note": ""
+  },
+  {
+    "id": "r087",
+    "name": "Mazama",
+    "mile": 2591.1,
+    "state": "WA",
+    "note": ""
+  },
+  {
+    "id": "r088",
+    "name": "Manning Park Resort",
+    "mile": 2650.0,
+    "state": "Canada",
+    "note": "Approximate mile (2650+ in supplied list)"
+  }
+]
