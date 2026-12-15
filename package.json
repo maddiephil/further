@@ -1,0 +1,28 @@
+{
+  "name": "further-trail-planner",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js tests/*.test.mjs",
+    "data:build": "node scripts/build-pct-services.mjs",
+    "data:audit": "node scripts/audit-medications.mjs && node scripts/audit-pharmacies.mjs",
+    "data:medication-review": "node scripts/medication-review-queue.mjs",
+    "data:medication-labels": "node scripts/medication-review-queue.mjs --online --limit=25",
+    "data:pharmacy-review": "node scripts/stage-pharmacy-sheet.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "mapbox-gl": "^3.13.0",
+    "papaparse": "^5.5.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.2.0"
+  }
+}
