@@ -13,7 +13,9 @@
     width: 264px !important;
     flex: 0 0 264px !important;
     min-width: 264px !important;
-    padding: 28px 19px 28px !important;
+    /* Match the shared desktop page-heading position (v86 onward). */
+    padding: var(--further-desktop-title-y, 167px) 19px 28px !important;
+    overflow-y: auto;
     background: #073a26 !important;
   }
   body .app-layout > .sidebar > .sidebar-section-title,
